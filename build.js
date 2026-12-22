@@ -119,7 +119,6 @@ ${t.lang === ROOT_LANG ? `(function(){try{if(localStorage.getItem('naibaf-lang')
   <canvas id="pix" aria-hidden="true"></canvas>
   <div class="wrap hgrid">
     <div>
-      <div class="pill rv"><i></i>${esc(t.hero.pill)}</div>
       <h1 class="rv" style="--d:80">${t.hero.h1}</h1>
       <p class="lead rv" style="--d:160">${esc(t.hero.lead)}</p>
       <div class="cta rv" style="--d:240">
