@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 – Naibaf Web Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0B0C0F">
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0B0C0F;--win:#0E1014;--line:#23262E;--mut:#A9AEB8;--blue:#2F5BFF;--blue2:#8FA8FF}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.6 Inter,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.frame{position:fixed;inset:12px;border:1px solid var(--line);border-radius:22px;background:var(--win);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 120px -40px rgba(47,91,255,.25)}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);background:#14161C}
+.dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.dots i:nth-child(2){background:#FEBC2E}.dots i:nth-child(3){background:#28C840}
+.url{flex:1;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;background:#07080A;border:1px solid var(--line);border-radius:10px;padding:7px 14px;font:500 14px "JetBrains Mono",monospace;color:var(--mut);white-space:nowrap;overflow:hidden}
+.url b{color:#fff;font-weight:500}.url em{font-style:normal;color:#FF8A8A}
+.url svg{width:14px;height:14px;color:#28C840;flex:none}
+.stage{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(24px,5vw,72px);background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px}
+.copy small{font:500 14px "JetBrains Mono",monospace;color:var(--blue2)}
+h1{font:700 clamp(36px,5vw,64px)/1.04 "Space Grotesk",Arial,sans-serif;letter-spacing:-.025em;margin:14px 0 18px;text-wrap:balance}
+p{color:#C9CDD6;font-size:18px;max-width:30em;margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px;min-height:50px;padding:0 24px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 30px -10px rgba(47,91,255,.7);transition:transform .2s,box-shadow .3s}
+.btn:hover{box-shadow:0 14px 40px -8px rgba(47,91,255,.95)}
+.done .btn{animation:pop .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{40%{transform:scale(1.07)}}
+.btn:focus-visible,.fp:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.icon{position:relative;justify-self:center;width:min(360px,70vw);aspect-ratio:1;border-radius:24%;background:var(--blue);display:grid;grid-template-columns:repeat(5,1fr);gap:4.2%;padding:16.5%;box-shadow:0 40px 100px -30px rgba(47,91,255,.7);transition:box-shadow .6s,transform .6s}
+.done .icon{box-shadow:0 0 0 12px rgba(47,91,255,.15),0 40px 120px -20px rgba(47,91,255,1);transform:scale(1.03)}
+.cell{border-radius:22%;background:rgba(255,255,255,.16)}
+.cell.on{background:#fff}
+.cell.miss{background:transparent;outline:2px dashed rgba(255,255,255,.55);outline-offset:-3px}
+.fp{position:absolute;z-index:5;border-radius:22%;background:#fff;cursor:grab;touch-action:none;box-shadow:0 10px 24px rgba(0,0,0,.45);animation:float 4s ease-in-out infinite;animation-delay:var(--dl)}
+.fp:active{cursor:grabbing}
+.fp.fly{animation:none;transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1),transform .6s;cursor:default;box-shadow:none}
+.fp.drag{animation:none;transform:scale(1.12)}
+@keyframes float{50%{transform:translateY(-12px) rotate(8deg)}}
+.hint{margin-top:16px;font-size:14px;color:var(--mut)}
+@media(max-width:760px){body{overflow:auto}.frame{position:relative;inset:auto;margin:8px;min-height:calc(100% - 16px)}.stage{grid-template-columns:minmax(0,1fr);text-align:left}.icon{width:min(280px,72vw);order:-1;margin-top:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="bar">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="url" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a3.5 3.5 0 00-3.5 3.5V7H4a1.5 1.5 0 00-1.5 1.5v5A1.5 1.5 0 004 15h8a1.5 1.5 0 001.5-1.5v-5A1.5 1.5 0 0012 7h-.5V4.5A3.5 3.5 0 008 1zm2 6H6V4.5a2 2 0 114 0V7z"/></svg><span><b>naibaf.si</b><em id="p"></em></span></div>
+  </div>
+  <main class="stage" id="stage">
+    <div class="copy">
+      <small>404</small>
+      <h1 id="h">Ta stran se je razsula</h1>
+      <p id="t">Strani, ki jo iščete, ni. Zložite manjkajoče piksle nazaj na svoje mesto ali se vrnite na domačo stran.</p>
+      <a class="btn" id="home" href="/">Na domačo stran →</a>
+      <p class="hint" id="hint">Povlecite ali kliknite bele piksle.</p>
+    </div>
+    <div class="icon" id="icon" role="img" aria-label="Naibaf"></div>
+  </main>
+</div>
+<script>
+{
+  const L = location.pathname.startsWith('/en/') ? 'en' : location.pathname.startsWith('/de/') ? 'de' : 'sl';
+  const T = {
+    sl: { h: 'Ta stran se je razsula', t: 'Strani, ki jo iščete, ni. Zložite manjkajoče piksle nazaj na svoje mesto ali se vrnite na domačo stran.', b: 'Na domačo stran →', hint: 'Povlecite ali kliknite bele piksle.', dh: 'Popravljeno. Hvala!', dt: 'Znak N je spet cel. Zdaj pa nazaj na domačo stran.' },
+    en: { h: 'This page fell apart', t: 'The page you are looking for does not exist. Put the missing pixels back in place or head back home.', b: 'Back to home →', hint: 'Drag or click the white pixels.', dh: 'Fixed. Thank you!', dt: 'The N is whole again. Now, back to the home page.' },
+    de: { h: 'Diese Seite ist zerfallen', t: 'Die gesuchte Seite gibt es nicht. Setzen Sie die fehlenden Pixel wieder ein oder kehren Sie zur Startseite zurück.', b: 'Zur Startseite →', hint: 'Ziehen oder klicken Sie die weißen Pixel.', dh: 'Repariert. Danke!', dt: 'Das N ist wieder ganz. Und jetzt zurück zur Startseite.' }
+  }[L];
+  document.documentElement.lang = L;
+  const $ = (id) => document.getElementById(id);
+  $('h').textContent = T.h; $('t').textContent = T.t; $('home').textContent = T.b; $('hint').textContent = T.hint;
+  $('home').href = L === 'sl' ? '/' : '/' + L + '/';
+  $('p').textContent = location.pathname;
+
+  const N = '1000111001101011001110001';
+  const icon = $('icon'), stage = $('stage');
+  const cells = [...N].map((c) => { const d = document.createElement('div'); d.className = 'cell' + (c === '1' ? ' on' : ''); icon.append(d); return d; });
+  const onIdx = [...N].map((c, i) => (c === '1' ? i : -1)).filter((i) => i >= 0);
+  const missing = onIdx.sort(() => Math.random() - 0.5).slice(0, 5);
+  missing.forEach((i) => { cells[i].classList.remove('on'); cells[i].classList.add('miss'); });
+  const free = new Set(missing);
+  const sRect = () => stage.getBoundingClientRect();
+  const pieces = missing.map((_, k) => {
+    const p = document.createElement('button');
+    p.type = 'button'; p.className = 'fp'; p.setAttribute('aria-label', T.hint);
+    p.style.setProperty('--dl', (k * -0.7) + 's');
+    stage.append(p);
+    return p;
+  });
+  const place = () => {
+    const s = sRect(), c = cells[0].getBoundingClientRect(), ic = icon.getBoundingClientRect();
+    pieces.forEach((p, k) => {
+      if (p.dataset.home) return;
+      p.style.width = p.style.height = c.width + 'px';
+      const ang = (k / pieces.length) * Math.PI * 2 + 0.6;
+      const rx = ic.width * 0.78, ry = ic.height * 0.7;
+      let x = ic.left - s.left + ic.width / 2 + Math.cos(ang) * rx - c.width / 2;
+      let y = ic.top - s.top + ic.height / 2 + Math.sin(ang) * ry - c.height / 2;
+      x = Math.max(8, Math.min(s.width - c.width - 8, x));
+      y = Math.max(8, Math.min(s.height - c.height - 8, y));
+      p.style.left = x + 'px'; p.style.top = y + 'px';
+    });
+  };
+  const snapHome = (p, px, py) => {
+    if (!free.size) return;
+    const s = sRect();
+    let best = null, bd = Infinity;
+    for (const i of free) {
+      const r = cells[i].getBoundingClientRect();
+      const d = Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py);
+      if (d < bd) { bd = d; best = i; }
+    }
+    free.delete(best);
+    const r = cells[best].getBoundingClientRect();
+    p.dataset.home = best;
+    p.classList.remove('drag'); p.classList.add('fly');
+    p.style.left = (r.left - s.left) + 'px'; p.style.top = (r.top - s.top) + 'px';
+    p.disabled = true;
+    setTimeout(() => {
+      cells[best].classList.remove('miss'); cells[best].classList.add('on'); p.remove();
+      if (!free.size) {
+        document.body.classList.add('done');
+        $('h').textContent = T.dh; $('t').textContent = T.dt; $('hint').textContent = '';
+        $('home').focus({ preventScroll: true });
+      }
+    }, 620);
+  };
+  pieces.forEach((p) => {
+    let drag = null;
+    p.addEventListener('pointerdown', (e) => {
+      if (p.dataset.home) return;
+      const r = p.getBoundingClientRect();
+      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, moved: false };
+      p.setPointerCapture(e.pointerId); p.classList.add('drag');
+    });
+    p.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const s = sRect();
+      drag.moved = true;
+      p.style.left = (e.clientX - s.left - drag.dx) + 'px';
+      p.style.top = (e.clientY - s.top - drag.dy) + 'px';
+    });
+    p.addEventListener('pointerup', (e) => {
+      if (!drag) return;
+      drag = null;
+      const r = p.getBoundingClientRect();
+      snapHome(p, r.left + r.width / 2, r.top + r.height / 2);
+    });
+    p.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      const r = p.getBoundingClientRect();
+      snapHome(p, r.left + r.width / 2, r.top + r.height / 2);
+    });
+  });
+  addEventListener('resize', place);
+  if (document.fonts) document.fonts.ready.then(place);
+  place();
+}
+</script>
+</body>
+</html>

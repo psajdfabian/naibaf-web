@@ -1,0 +1,734 @@
+{
+  const cfg = JSON.parse(document.getElementById('cfg').textContent);
+  const root = document.documentElement;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE = matchMedia('(pointer: fine)').matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  /* ---------- naslovi: vsaka beseda zdrsne iz maske ---------- */
+  const split = (el) => {
+    let wi = 0;
+    const wrap = (node) => {
+      const out = document.createDocumentFragment();
+      if (node.nodeType === 3) {
+        node.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { out.append(part); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const i = document.createElement('span'); i.textContent = part; i.style.setProperty('--wi', wi++);
+          w.append(i); out.append(w);
+        });
+      } else {
+        const w = document.createElement('span'); w.className = 'w';
+        const i = document.createElement('span'); i.style.setProperty('--wi', wi++);
+        i.append(node.cloneNode(true)); w.append(i); out.append(w);
+      }
+      return out;
+    };
+    [...el.childNodes].forEach((n) => el.replaceChild(wrap(n), n));
+    el.classList.add('split');
+  };
+  if (!RM) $$('.hero h1, .head h2, .me h2, .contact h2, .fcta h2').forEach(split);
+
+  /* ---------- razkrivanje ob pomiku ---------- */
+  const rvObs = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  function startReveal() { $$('.rv').forEach((el) => rvObs.observe(el)); }
+  startReveal();
+
+  /* ---------- animacije zunaj zaslona mirujejo ---------- */
+  const offObs = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '100px' });
+  $$('[data-anim]').forEach((el) => offObs.observe(el));
+
+  /* ---------- gladko pomikanje (Lenis) ---------- */
+  let lenis = null;
+  if (!RM && window.Lenis && FINE) {
+    lenis = new window.Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+  document.addEventListener('click', (e) => {
+    if (root.classList.contains('pages')) return;
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || !lenis) return;
+    const id = a.getAttribute('href').slice(1);
+    const el = id ? document.getElementById(id) : null;
+    if (!el && id) return;
+    e.preventDefault();
+    lenis.scrollTo(el || 0, { offset: el ? -110 : 0, duration: 1.4 });
+  });
+
+  /* ---------- magnetni gumbi ---------- */
+  if (FINE && !RM) $$('.cta .b1, .fcta .btn, .crin .btn, .contact .btn').forEach((b) => {
+    b.classList.add('mag');
+    b.addEventListener('pointermove', (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--tx', ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px');
+      b.style.setProperty('--ty', ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px');
+    });
+    b.addEventListener('pointerleave', () => { b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); });
+  });
+
+  /* ---------- naslovna vrstica: pot se natipka, napredek branja ---------- */
+  const pathEl = $('#path');
+  const prog = $('#prog');
+  const navLinks = $$('.tabbar a');
+  const tabbar = $('#tabbar');
+  let curSlug = null, typeTimer = null;
+  const typePath = (slug) => {
+    const target = cfg.langPath + (slug ? '#' + slug : '');
+    if (!pathEl) return;
+    if (RM) { pathEl.textContent = target; return; }
+    clearInterval(typeTimer);
+    let txt = pathEl.textContent;
+    let common = 0;
+    while (common < txt.length && txt[common] === target[common]) common++;
+    typeTimer = setInterval(() => {
+      if (txt.length > common) txt = txt.slice(0, -1);
+      else if (txt.length < target.length) txt = target.slice(0, txt.length + 1);
+      else clearInterval(typeTimer);
+      pathEl.textContent = txt;
+    }, 22);
+  };
+  const secObs = new IntersectionObserver((es) => {
+    for (const e of es) {
+      if (!e.isIntersecting) continue;
+      const slug = e.target.dataset.slug;
+      if (slug === curSlug) continue;
+      curSlug = slug;
+      typePath(slug);
+      navLinks.forEach((a) => {
+        const on = a.dataset.s === slug;
+        a.classList.toggle('on', on);
+        if (on) { a.setAttribute('aria-current', 'location'); if (tabbar.scrollWidth > tabbar.clientWidth) tabbar.scrollTo({ left: a.offsetLeft - 40, behavior: RM ? 'auto' : 'smooth' }); }
+        else a.removeAttribute('aria-current');
+      });
+    }
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  $$('[data-slug]').forEach((s) => secObs.observe(s));
+
+  /* ---------- koraki postopka: črta se napolni ob pomiku ---------- */
+  const steps = $('#steps');
+  const stepEls = $$('.step', steps);
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const h = root.scrollHeight - innerHeight;
+    prog.style.setProperty('--p', h > 0 ? (scrollY / h).toFixed(4) : 0);
+    const r = steps.getBoundingClientRect();
+    const f = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / (r.height + innerHeight * 0.25)));
+    steps.style.setProperty('--fill', f.toFixed(3));
+    stepEls.forEach((s, i) => s.classList.toggle('lit', f >= i / stepEls.length + 0.02 || (RM && r.top < innerHeight)));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- pikselsko polje: odziva se na miško ---------- */
+  const pixelField = (canvas, host, opt) => {
+    const ctx = canvas.getContext('2d');
+    const base = document.createElement('canvas'), bctx = base.getContext('2d');
+    let W = 0, H = 0, cols = 0, rows = 0, cells = null, running = false, visible = false;
+    const active = new Set();
+    const S = opt.size, dpr = Math.min(devicePixelRatio || 1, 2);
+    const rr = (c, x, y, w, h, r) => { if (c.roundRect) { c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); } else c.fillRect(x, y, w, h); };
+    const resize = () => {
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      if (!W || !H) return;
+      for (const c of [canvas, base]) { c.width = W * dpr; c.height = H * dpr; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(W / S); rows = Math.ceil(H / S);
+      cells = new Float32Array(cols * rows); active.clear();
+      bctx.fillStyle = opt.cold;
+      const g = S * 0.38;
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) rr(bctx, x * S + g, y * S + g, S - 2 * g, S - 2 * g, 2);
+      draw();
+    };
+    const draw = () => {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(base, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const g = S * 0.18;
+      for (const i of active) {
+        const e = cells[i];
+        ctx.fillStyle = opt.hot(Math.min(1, e * opt.peak));
+        rr(ctx, (i % cols) * S + g, Math.floor(i / cols) * S + g, S - 2 * g, S - 2 * g, 3);
+        const n = e * opt.decay;
+        if (n < 0.02) { cells[i] = 0; active.delete(i); } else cells[i] = n;
+      }
+      return active.size > 0;
+    };
+    const loop = () => { if (draw() && visible) requestAnimationFrame(loop); else running = false; };
+    const kick = () => { if (!running && visible) { running = true; requestAnimationFrame(loop); } };
+    const touch = (px, py, r, amt) => {
+      if (!cells) return;
+      const cx = Math.floor(px / S), cy = Math.floor(py / S);
+      for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) {
+        if (x < 0 || y < 0 || x >= cols || y >= rows) continue;
+        const d = Math.hypot(x - cx, y - cy);
+        if (d > r) continue;
+        const i = y * cols + x, v = amt * (1 - d / (r + 0.5));
+        if (v > cells[i]) { cells[i] = v; active.add(i); }
+      }
+      kick();
+    };
+    let lastMove = 0;
+    host.addEventListener('pointermove', (e) => {
+      const now = performance.now();
+      if (now - lastMove < 16) return;
+      lastMove = now;
+      const b = canvas.getBoundingClientRect();
+      touch(e.clientX - b.left, e.clientY - b.top, opt.radius, 1);
+    });
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(host);
+    new ResizeObserver(resize).observe(canvas);
+    if (opt.idle && !RM) setInterval(() => {
+      if (!visible || !cols || document.hidden) return;
+      touch(Math.random() * W, Math.random() * H, 0, 0.3);
+    }, opt.idle);
+    return { touch };
+  };
+  if (!RM) {
+    pixelField($('#pix'), $('.hero'), {
+      size: 26, radius: 3, peak: 0.7, decay: 0.955, idle: 1100,
+      cold: 'rgba(255,255,255,.035)', hot: (a) => `rgba(47,91,255,${a.toFixed(3)})`
+    });
+    pixelField($('#idcv'), $('#idc'), {
+      size: 22, radius: 2, peak: 0.9, decay: 0.94, idle: 0,
+      cold: 'rgba(255,255,255,.08)', hot: (a) => `rgba(255,255,255,${a.toFixed(3)})`
+    });
+  }
+
+  /* ---------- graditelj: stran se sestavi v mini brskalniku ---------- */
+  const mini = $('#mini');
+  const stage = $('.stage', mini);
+  const cur = $('#cur');
+  const murl = $('#murl');
+  const logItems = $$('#log li');
+  const ltime = $('#ltime');
+  const devBtns = $$('.dev button', mini);
+  const setDev = (d) => {
+    mini.classList.toggle('phone', d === 'phone');
+    devBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dev === d)));
+  };
+  const setLog = (n, now) => logItems.forEach((li, i) => { li.classList.toggle('ok', i < n); li.classList.toggle('now', i === now); });
+  const moveCur = (el, dx = 0.5, dy = 0.5) => {
+    const s = stage.getBoundingClientRect(), b = el.getBoundingClientRect();
+    cur.style.left = (b.left - s.left + b.width * dx) + 'px';
+    cur.style.top = (b.top - s.top + b.height * dy) + 'px';
+  };
+  const click = async () => { cur.classList.remove('click'); void cur.offsetWidth; cur.classList.add('click'); await sleep(200); };
+  let paused = false, inView = false, userUntil = 0, t0 = 0, restartReq = false, demo = cfg.demo, personal = null;
+  const final = () => { mini.className = 'mini on styled done'; setLog(4, -1); murl.textContent = demo; if (personal) $('#mineCta').hidden = false; ltime.textContent = '✓'; cur.style.opacity = 0; };
+  devBtns.forEach((b) => b.addEventListener('click', () => {
+    userUntil = Date.now() + 9000;
+    if (!mini.classList.contains('styled')) final();
+    setDev(b.dataset.dev);
+  }));
+  new IntersectionObserver((es) => { inView = es[0].isIntersecting; }, { threshold: 0.3 }).observe(mini);
+  /* uporabnik se pomika po mini strani: animacija počaka */
+  const msEl = $('.ms', mini);
+  /* klik po mini strani: meni in gumbi peljejo do razdelkov */
+  const GO = ['.mcards', '.mrev', '.mloc'];
+  const goTo = (sel) => {
+    const el = sel && $(sel, mini); if (!el) { msEl.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); return; }
+    const top = el.offsetTop, vis = top >= msEl.scrollTop && top + el.offsetHeight <= msEl.scrollTop + msEl.clientHeight;
+    if (!vis) msEl.scrollTo({ top: Math.max(0, top - 14), behavior: RM ? 'auto' : 'smooth' });
+    el.classList.remove('mhl'); void el.offsetWidth; el.classList.add('mhl'); setTimeout(() => el.classList.remove('mhl'), 1400);
+  };
+  msEl.addEventListener('click', (e) => {
+    if (!mini.classList.contains('styled')) return;
+    const t = e.target.closest('[data-go], .mnb, #mbtn, .mbtn2, .mloc .mbtn, .mnav b'); if (!t) return;
+    userUntil = Date.now() + 8000; cur.style.opacity = 0;
+    if (t.dataset.go) goTo(GO[+t.dataset.go]);
+    else if (t.matches('.mnav b')) goTo(null);
+    else if (t.matches('.mbtn2')) goTo('.mcards');
+    else if (t.matches('.mloc .mbtn')) { const p = $('.mmap i', mini); p.classList.remove('jump'); void p.offsetWidth; p.classList.add('jump'); }
+    else goTo('.mloc');
+  });
+  ['wheel', 'touchmove'].forEach((ev) => msEl.addEventListener(ev, () => { if (msEl.scrollHeight > msEl.clientHeight + 4) { userUntil = Date.now() + 6000; cur.style.opacity = 0; } }, { passive: true }));
+  const wait = async (ms) => {
+    const end = Date.now() + ms;
+    while (Date.now() < end || !inView || Date.now() < userUntil) {
+      if (restartReq) throw new Error('restart');
+      ltime.textContent = mini.classList.contains('done') ? '✓' : ((Date.now() - t0) / 1000).toFixed(1) + ' s';
+      const tick = inView ? 100 : 400;
+      await sleep(tick);
+      if (!inView || Date.now() < userUntil) t0 += tick;
+    }
+  };
+  const run = async () => {
+    for (;;) {
+      t0 = Date.now();
+      mini.className = 'mini'; setDev('desk'); setLog(0, 0); msEl.scrollTo({ top: 0, behavior: 'smooth' });
+      murl.textContent = 'localhost:5500';
+      cur.style.opacity = 1;
+      cur.style.left = '78%'; cur.style.top = '80%';
+      await wait(900);
+      mini.classList.add('on');
+      moveCur($('.mnav b', mini)); await wait(700);
+      moveCur($('.mcards', mini), 0.8, 0.5); await wait(1100);
+      setLog(1, 1);
+      moveCur($('h4', mini), 0.3, 0.5); await wait(800); await click();
+      mini.classList.add('styled'); await wait(1500);
+      setLog(2, 2);
+      cur.style.left = (stage.clientWidth - 34) + 'px'; cur.style.top = '10px';
+      await wait(900);
+      await click(); setDev('phone'); await wait(2200);
+      setDev('desk'); setLog(3, 3); await wait(1000);
+      moveCur($('#mbtn'), 0.5, 0.6); await wait(900); await click();
+      murl.textContent = demo;
+      mini.classList.add('done');
+      if (personal) $('#mineCta').hidden = false; setLog(4, -1); await wait(3200);
+      cur.style.opacity = 0;
+      mini.classList.remove('done'); await wait(400);
+    }
+  };
+  const start = () => run().catch(() => { restartReq = false; userUntil = 0; start(); });
+  if (RM) final(); else start();
+
+
+  /* ---------- Oblikuj sam: barve, pisava, oblika mini strani ---------- */
+  const ms = $('.ms', mini);
+  const TH = [
+    { mbg: '#F5EEE4', mink: '#2B1D14', mmut: '#6E5A4A', macc: '#3E6B48', mbi: '#fff', mcard: '#fff', mcb: '#E8DCCB', mimg: '#E6D6C2' },
+    { mbg: '#14110F', mink: '#F3E9DA', mmut: '#A8977F', macc: '#C8A96A', mbi: '#14110F', mcard: '#1E1A17', mcb: '#2E2822', mimg: '#2A241F' },
+    { mbg: '#EAF3F8', mink: '#0F2A3D', mmut: '#4A6577', macc: '#1C7FB8', mbi: '#fff', mcard: '#fff', mcb: '#D3E3EE', mimg: '#CFE3EF' },
+    { mbg: '#FFF0F3', mink: '#3A0F1E', mmut: '#8A4A5C', macc: '#D6336C', mbi: '#fff', mcard: '#fff', mcb: '#F5D3DD', mimg: '#F9D7E0' }
+  ];
+  const FO = ['"Space Grotesk",Arial,sans-serif', 'Georgia,"Times New Roman",serif', '"JetBrains Mono",monospace'];
+  const layout = (i) => {
+    const go = () => { ms.classList.remove('l1', 'l2'); if (i) ms.classList.add('l' + i); };
+    if (document.startViewTransition && !RM) document.startViewTransition(go); else go();
+  };
+  const setVars = (o) => Object.entries(o).forEach(([k, v]) => ms.style.setProperty('--' + k, v));
+  const tune = (sel, attr, apply) => $$(sel).forEach((btn) => btn.addEventListener('click', () => {
+    userUntil = Date.now() + 15000;
+    if (!mini.classList.contains('styled')) final();
+    apply(+btn.dataset[attr]);
+    $$(sel).forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+  }));
+  tune('.tune .sw', 't', (i) => setVars(TH[i]));
+  tune('.tune .ft', 'f', (i) => ms.style.setProperty('--mf', FO[i]));
+  tune('.tune .sh', 's', layout);
+
+  /* ---------- mini stran: zadnja beseda naslova v poševnem poudarku ---------- */
+  const accent = (h, text) => {
+    const i = text.lastIndexOf(' ');
+    h.textContent = i > 0 ? text.slice(0, i + 1) : '';
+    const em = document.createElement('em'); em.textContent = i > 0 ? text.slice(i + 1) : text; h.append(em);
+  };
+  accent($('h4', mini), $('h4', mini).textContent);
+
+  /* ---------- Poglejte svojo stran: graditelj sestavi skico za obiskovalčevo podjetje ---------- */
+  {
+    const MI = cfg.mine;
+    const KTH = { salon: 1, food: 0, craft: 2, stay: 0, other: 3 };
+    const sv = (d) => '<svg class="k" viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+    const ICO = {
+      salon: sv('<circle cx="42" cy="72" r="11"/><circle cx="78" cy="72" r="11"/><path d="M49 63L84 16M71 63L36 16"/>'),
+      food: sv('<circle cx="64" cy="54" r="26"/><circle cx="64" cy="54" r="15" opacity=".45"/><path d="M24 24v16q0 8 6 8v32M36 24v16q0 8-6 8M30 24v14M102 24c-9 5-9 22 0 28v28"/>'),
+      craft: sv('<path d="M80 18a17 17 0 00-19 22L28 73a7 7 0 0010 10l33-33a17 17 0 0022-19l-11 11-9-3-3-9z"/>'),
+      stay: sv('<path d="M28 52L60 26l32 26M37 45v35h46V45"/><path d="M54 80V63h12v17"/><circle cx="98" cy="20" r="7"/>'),
+      other: sv('<path d="M60 16l9 22 23 2-18 15 6 23-20-13-20 13 6-23-18-15 23-2z"/>')
+    };
+    const tld = cfg.demo.slice(cfg.demo.lastIndexOf('.'));
+    const slug = (s) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/đ/g, 'd')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 28).replace(/-+$/, '') || MI.fallback;
+    const openB = $('#mineOpen'), form = $('#mineF'), nameI = $('#mineName'), kindS = $('#mineKind'), cta = $('#mineCta'), note = $('#mnote');
+    const photo = (k) => { const s = $('.mph', mini).getAttribute('src'); return s.slice(0, s.lastIndexOf('/') + 1) + k + '.jpg'; };
+    openB.addEventListener('click', () => { Object.keys(ICO).forEach((k) => { new Image().src = photo(k); }); openB.hidden = true; form.hidden = false; nameI.focus(); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = nameI.value.trim().replace(/\s+/g, ' ');
+      if (!name) { form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); nameI.focus(); return; }
+      const kind = kindS.value, S = MI.sites[kind];
+      const brand = $('.mnav b', mini); brand.lastChild.textContent = name;
+      $('.mnav span', mini).replaceChildren(...S.nav.split(' · ').flatMap((x, i) => { const u = document.createElement('u'); u.dataset.go = i; u.textContent = x; return i ? [' · ', u] : [u]; }));
+      accent($('h4', mini), S.h);
+      $('.mey', mini).textContent = S.ey;
+      $('.mnb', mini).textContent = S.btn;
+      $('.mbtn2', mini).textContent = S.more;
+      $('#mchip span').textContent = S.chip;
+      $('.mtx p', mini).textContent = S.p;
+      $('#mbtn').textContent = S.btn;
+      $$('.mcards > div', mini).forEach((d, i) => { d.firstChild.textContent = S.cards[i][0]; $('small', d).textContent = S.cards[i][1]; });
+      $('.mph', mini).src = photo(kind);
+      setVars(TH[KTH[kind]]);
+      $$('.tune .sw').forEach((x) => x.setAttribute('aria-pressed', String(+x.dataset.t === KTH[kind])));
+      demo = slug(name) + tld;
+      const toast = $('.toast span', mini); toast.textContent = toast.textContent.split(' · ')[0] + ' · ' + demo;
+      note.textContent = MI.note.replace('{name}', name);
+      personal = { name, kind: kindS.options[kindS.selectedIndex].text };
+      cta.hidden = true;
+      if (RM) final(); else { mini.classList.remove('done'); restartReq = true; userUntil = 0; }
+    });
+    $('#mineGo').addEventListener('click', () => {
+      if (!personal) return;
+      $('#podjetje').value = personal.name;
+      const sp = $('#sporocilo');
+      if (!sp.value.trim()) sp.value = MI.msg.replace('{name}', personal.name).replace('{kind}', personal.kind.toLowerCase());
+      setTimeout(() => $('#ime').focus({ preventScroll: true }), 700);
+    });
+  }
+
+  /* ---------- prehod: okno projekta se razširi v podstran ---------- */
+  $$('a[data-vt]').forEach((a) => a.addEventListener('click', () => {
+    $$('.pk-show, #show .desk').forEach((el) => { el.style.viewTransitionName = ''; });
+    const el = a.classList.contains('pk-show') ? a : $('#show .desk');
+    if (el) el.style.viewTransitionName = 'nova-win';
+  }));
+  addEventListener('pageshow', () => $$('.pk-show, #show .desk').forEach((el) => { el.style.viewTransitionName = ''; }));
+
+  /* ---------- kalkulator ---------- */
+  const C = cfg.calcCfg, CT = cfg.calc;
+  const LOC = { sl: 'sl-SI', en: 'en-GB', de: 'de-DE' }[cfg.lang];
+  const fmt = (n) => { const x = n.toLocaleString(LOC, { useGrouping: 'always' }); return cfg.lang === 'en' ? '€' + x : x + ' €'; };
+  const word = (n) => CT.weeks[n === 1 ? 0 : n === 2 ? 1 : n <= 4 ? 2 : 3];
+  const pages = $('#cpages'), cpo = $('#cpo'), cpi = $('#cpi'), ctotal = $('#ctotal');
+  const adds = $$('input[name=cadd]');
+  let shown = 0, anim = 0, last = null;
+  const tween = (to) => {
+    cancelAnimationFrame(anim);
+    if (RM) { shown = to; ctotal.textContent = fmt(to); return; }
+    const from = shown, t1 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t1) / 450), e = 1 - (1 - k) ** 3;
+      shown = Math.round(from + (to - from) * e);
+      ctotal.textContent = fmt(shown);
+      if (k < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  };
+  const calc = () => {
+    const type = $('input[name=ctype]:checked').value;
+    const ti = cfg.planKeys.indexOf(type);
+    const incl = C.vkljuceneStrani[type];
+    if (type === 'vizitka') { pages.value = 1; pages.disabled = true; } else pages.disabled = false;
+    const n = +pages.value;
+    pages.style.setProperty('--v', ((n - 1) / (+pages.max - 1) * 100) + '%');
+    cpo.textContent = n;
+    cpi.textContent = '· ' + CT.pagesIncl.replace('{n}', incl);
+    const langs = +$('input[name=clang]:checked').value;
+    const xPages = Math.max(0, n - incl), xLangs = Math.max(0, langs - C.vkljuceniJeziki[type]);
+    const rows = [[CT.base + ': ' + cfg.planNames[ti], fmt(cfg.cene[type]), '']];
+    let total = cfg.cene[type], paid = 0;
+    if (xPages) { rows.push([CT.extraPages + ' (' + xPages + '×)', '+' + fmt(xPages * C.dodatnaStran), '']); total += xPages * C.dodatnaStran; }
+    if (xLangs) { rows.push([CT.extraLangs + ' (' + xLangs + '×)', '+' + fmt(xLangs * C.dodatniJezik), '']); total += xLangs * C.dodatniJezik; }
+    adds.forEach((cb) => {
+      const k = cb.value, inc = C.vkljuceno[type].includes(k), em = $(`em[data-k=${k}]`);
+      if (inc) { if (!cb.disabled) cb.dataset.prev = cb.checked ? '1' : ''; cb.checked = true; cb.disabled = true; em.textContent = CT.included; }
+      else {
+        if (cb.disabled) { cb.checked = cb.dataset.prev === '1'; cb.disabled = false; }
+        em.textContent = '+' + fmt(C.dodatki[k]);
+      }
+      if (!cb.checked) return;
+      if (inc) rows.push([CT.names[k], CT.included, 'inc']);
+      else { rows.push([CT.names[k], '+' + fmt(C.dodatki[k]), '']); total += C.dodatki[k]; paid++; }
+    });
+    $('#cbreak').innerHTML = rows.map(([a, b, c]) => `<li class="${c}"><span>${a}</span><b>${b}</b></li>`).join('');
+    const run = [];
+    if ($('#chost').checked) run.push([cfg.extras[0][0], fmt(cfg.cene.gostovanje) + ' ' + cfg.extras[0][1]]);
+    if ($('#cmaint').checked) run.push([cfg.extras[1][0], fmt(cfg.cene.vzdrzevanje) + ' ' + cfg.extras[1][1]]);
+    $('#crun').innerHTML = run.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
+    const bump = (xPages > 3 ? 1 : 0) + (paid >= 2 ? 1 : 0) + (xLangs ? 1 : 0);
+    const [w1, w2] = C.tedni[type].map((w) => w + bump);
+    $('#ctime').textContent = `${w1}–${w2} ${word(w2)}`;
+    tween(total);
+    last = { type, ti, n, langs, total, rows, run };
+  };
+  $('#calc').addEventListener('input', calc);
+  $('#calc').addEventListener('change', calc);
+  calc();
+  $('#csend').addEventListener('click', () => {
+    if (!last) return;
+    $('#kaj').selectedIndex = 0;
+    paket.selectedIndex = last.ti + 1;
+    $('#sporocilo').value = [
+      CT.summary + ':',
+      ...last.rows.map(([a, b]) => '– ' + a + ': ' + b),
+      ...last.run.map(([a, b]) => '– ' + a + ': ' + b),
+      '– ' + CT.langs + ': ' + CT.langOpts[last.langs - 1],
+      CT.result + ': ' + cfg.from + ' ' + fmt(last.total),
+      ''
+    ].join('\n');
+    setTimeout(() => $('#ime').focus({ preventScroll: true }), 700);
+  });
+
+  /* ---------- animirana ikona v nogi ---------- */
+  const fico = $('.fico');
+  if (fico) {
+    if (RM) fico.addEventListener('loadedmetadata', () => { fico.currentTime = fico.duration * 0.8; }, { once: true });
+    else new IntersectionObserver((es) => { if (es[0].isIntersecting) fico.play().catch(() => {}); else fico.pause(); }).observe(fico);
+  }
+
+  /* ---------- brskalnik: puščice, ponovno nalaganje, celozaslonski način ---------- */
+  const secs = $$('[data-slug]');
+  const curIdx = () => { if (root.classList.contains('pages')) return Math.max(0, order.indexOf(pg)); let k = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) k = i; }); return k; };
+  const goSec = (k) => {
+    k = Math.max(0, Math.min(secs.length - 1, k));
+    if (root.classList.contains('pages')) { openPage(secs[k].dataset.slug); return; }
+    if (lenis) lenis.scrollTo(k ? secs[k] : 0, { offset: k ? -110 : 0, duration: 1.3 });
+    else if (k) secs[k].scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); else scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  };
+  /* ---------- namizje: vsak zavihek je svoja stran (telefon ostane ena dolga stran) ---------- */
+  const mainEl = $('main');
+  const DESK = matchMedia('(min-width: 921px)');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const order = secs.map((s) => s.dataset.slug);
+  let pg = null;
+  { let cur = ''; [...mainEl.children].forEach((el) => { if (el.dataset.slug !== undefined) cur = el.dataset.slug; el.dataset.pg = cur; }); }
+  const pageOf = (el) => { if (!el) return ''; const c = el.closest('main > *'); return c ? c.dataset.pg : null; };
+  const setTab = (slug) => navLinks.forEach((a) => {
+    const on = a.dataset.s === slug;
+    a.classList.toggle('on', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  const apply = (slug) => {
+    pg = slug;
+    [...mainEl.children].forEach((el) => el.classList.toggle('cur', el.dataset.pg === slug));
+    root.classList.add('pready');
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); else scrollTo(0, 0);
+    curSlug = slug; setTab(slug); typePath(slug);
+    dispatchEvent(new Event('resize'));
+  };
+  const scrollToEl = (el) => {
+    if (!el) { if (lenis) lenis.scrollTo(0, { duration: 1 }); else scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); return; }
+    if (lenis) lenis.scrollTo(el, { offset: -110, duration: 1.1 }); else el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+  };
+  function openPage(slug, push = true, target = null) {
+    if (!order.includes(slug)) slug = '';
+    if (push && slug !== pg) history.pushState(null, '', slug ? '#' + slug : location.pathname + location.search);
+    const inner = target && !target.matches('[data-slug]') ? target : null;
+    if (slug === pg) { scrollToEl(inner); return; }
+    pg = slug;
+    const go = () => { apply(slug); if (inner) requestAnimationFrame(() => scrollToEl(inner)); };
+    if (document.startViewTransition && !RM) { const vt = document.startViewTransition(go); for (const p of [vt.ready, vt.finished, vt.updateCallbackDone]) p.catch(() => {}); } else go();
+  }
+  const enablePages = () => {
+    root.classList.add('pages');
+    const el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const p = pageOf(el);
+    pg = null; apply(p || '');
+    if (el && !el.matches('[data-slug]') && p !== null) requestAnimationFrame(() => scrollToEl(el));
+  };
+  const disablePages = () => {
+    const back = pg ? secs[order.indexOf(pg)] : null;
+    root.classList.remove('pages', 'pready');
+    [...mainEl.children].forEach((el) => el.classList.remove('cur'));
+    pg = null;
+    if (back) requestAnimationFrame(() => back.scrollIntoView());
+  };
+  document.addEventListener('click', (e) => {
+    if (!root.classList.contains('pages') || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    const el = id ? document.getElementById(id) : null;
+    if (id && !el) return;
+    const p = pageOf(el);
+    if (p === null) return;
+    e.preventDefault();
+    openPage(p, true, el);
+  });
+  addEventListener('popstate', () => {
+    if (!root.classList.contains('pages')) return;
+    const el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    openPage(pageOf(el) || '', false, el);
+  });
+  /* ---------- meni na telefonu ---------- */
+  const mnu = $('#mnu'), chromeEl = $('.chrome');
+  const setMenu = (open) => { chromeEl.classList.toggle('open', open); mnu.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+  mnu.addEventListener('click', () => setMenu(!chromeEl.classList.contains('open')));
+  tabbar.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.chrome')) setMenu(false); });
+
+  /* ---------- pod pokrovom: način razvijalca ---------- */
+  const devBtn = $('#dev');
+  const layer = document.createElement('div'); layer.className = 'insp'; layer.setAttribute('aria-hidden', 'true');
+  const grid = document.createElement('div'); grid.className = 'igrid'; grid.setAttribute('aria-hidden', 'true');
+  grid.innerHTML = '<i></i>'.repeat(12);
+  const hov = document.createElement('div'); hov.className = 'ihov'; hov.setAttribute('aria-hidden', 'true');
+  const hovLabel = document.createElement('span'); hov.append(hovLabel);
+  document.body.append(layer, grid, hov);
+  const SEL = '.hero h1, .head h2, .me h2, .contact h2, h3:not(.ms h3), .lead, .cta .btn, .card, .plan, .desk, .ph, .mini, .tune, .log, .cl, .crin, form, .fcta, .prep, .idc, .chips span, .extra, details';
+  const hex = (c) => {
+    const m = c.match(/[\d.]+/g);
+    if (!m || (m[3] !== undefined && +m[3] === 0)) return '';
+    return '#' + m.slice(0, 3).map((x) => Math.round(+x).toString(16).padStart(2, '0')).join('').toUpperCase();
+  };
+  const nameOf = (el) => {
+    const c = [...el.classList].find((x) => !['rv', 'in', 'split', 'off', 'mag', 'b1', 'b2', 'top'].includes(x));
+    return el.tagName.toLowerCase() + (c ? '.' + c : '');
+  };
+  const labelOf = (el, r) => {
+    const cs = getComputedStyle(el);
+    if (/^H[1-4]$/.test(el.tagName) || el.classList.contains('lead')) {
+      return `${nameOf(el)} · ${cs.fontFamily.split(',')[0].replace(/["']/g, '')} ${cs.fontWeight} · ${Math.round(parseFloat(cs.fontSize))}px`;
+    }
+    if (el.classList.contains('btn')) return `${nameOf(el)} · ${Math.round(r.height)}px · ${hex(cs.backgroundColor) || 'outline'}`;
+    return `${nameOf(el)} · ${Math.round(r.width)} × ${Math.round(r.height)}`;
+  };
+  const buildInsp = () => {
+    layer.style.height = root.scrollHeight + 'px';
+    const frag = document.createDocumentFragment();
+    $$(SEL).forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) return;
+      const box = document.createElement('div'); box.className = 'ib';
+      box.style.cssText = `left:${r.left + scrollX}px;top:${r.top + scrollY}px;width:${r.width}px;height:${r.height}px`;
+      const lab = document.createElement('span'); lab.textContent = labelOf(el, r);
+      box.append(lab); frag.append(box);
+    });
+    layer.replaceChildren(frag);
+    const w = $('.wrap').getBoundingClientRect();
+    grid.style.left = w.left + 'px'; grid.style.width = w.width + 'px';
+  };
+  let devTimer = 0;
+  const setDevMode = (on) => {
+    root.classList.toggle('inspect', on);
+    devBtn.setAttribute('aria-pressed', String(on));
+    clearInterval(devTimer);
+    hov.style.display = 'none';
+    if (on) { $$('.rv').forEach((el) => el.classList.add('in')); buildInsp(); devTimer = setInterval(buildInsp, 1200); }
+    else layer.replaceChildren();
+  };
+  devBtn.addEventListener('click', () => setDevMode(!root.classList.contains('inspect')));
+  $('#devx').addEventListener('click', () => setDevMode(false));
+  addEventListener('resize', () => { if (root.classList.contains('inspect')) buildInsp(); });
+  document.addEventListener('pointermove', (e) => {
+    if (!root.classList.contains('inspect')) return;
+    const el = e.target;
+    if (!el || el === document.body || el === root || el.closest('.chrome, .devbar, main > section, .frame') === el) { hov.style.display = 'none'; return; }
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    const pad = ['Top', 'Right', 'Bottom', 'Left'].map((k) => parseFloat(cs['padding' + k]) || 0);
+    hov.style.cssText = `display:block;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-width:${pad.map((p) => p + 'px').join(' ')}`;
+    hovLabel.textContent = `${nameOf(el)}  ${Math.round(r.width)}×${Math.round(r.height)}` + (pad.some(Boolean) ? `  ·  padding ${pad.map(Math.round).join(' ')}` : '') + (hex(cs.color) ? `  ·  ${hex(cs.color)}` : '');
+  }, { passive: true });
+
+  /* ---------- skrivnost: natipkajte »fabian« ---------- */
+  let typed = '', eggT = 0;
+  const eggmsg = $('#eggmsg');
+  const burst = () => {
+    const o = $('.navbar .logo img').getBoundingClientRect();
+    const cx = o.left + o.height / 2, cy = o.top + o.height / 2;
+    const cols = ['#2F5BFF', '#8FA8FF', '#FFFFFF', '#2F5BFF'];
+    for (let i = 0; i < 46; i++) {
+      const p = document.createElement('i'); p.className = 'px-burst';
+      p.style.cssText = `left:${cx - 5}px;top:${cy - 5}px;background:${cols[i % 4]}`;
+      document.body.append(p);
+      const a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 420;
+      const dx = Math.cos(a) * v, dy = Math.sin(a) * v * 0.6 + 40;
+      p.animate([
+        { transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 },
+        { transform: `translate(${dx * 0.7}px,${dy * 0.5 - 60}px) rotate(${a * 90}deg) scale(1)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(${dx}px,${dy + 260}px) rotate(${a * 200}deg) scale(.4)`, opacity: 0 }
+      ], { duration: 1300 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => p.remove();
+    }
+  };
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && root.classList.contains('inspect')) { setDevMode(false); return; }
+    if (e.target.closest && e.target.closest('input, textarea, select')) return;
+    if (e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-6);
+    if (typed !== 'fabian') return;
+    typed = '';
+    clearTimeout(eggT);
+    root.classList.add('egg');
+    eggmsg.classList.add('show');
+    if (!RM) burst();
+    eggT = setTimeout(() => { root.classList.remove('egg'); eggmsg.classList.remove('show'); }, 3200);
+  });
+
+  /* ---------- ročna izbira jezika ima prednost pred samodejno ---------- */
+  $$('a[hreflang]').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('naibaf-lang', a.hreflang); } catch (e) { /* zasebni način */ } }));
+
+  /* ---------- kartice storitev: luč sledi miški, piksli se premešajo ---------- */
+  $$('.card').forEach((c) => {
+    c.addEventListener('pointermove', (e) => {
+      const b = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - b.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - b.top) + 'px');
+    });
+    const px = $$('.ico i', c);
+    const orig = px.map((p) => p.classList.contains('o'));
+    let busy = false;
+    c.addEventListener('pointerenter', async () => {
+      if (busy || RM) return; busy = true;
+      for (let k = 0; k < 4; k++) { px.forEach((p) => p.classList.toggle('o', Math.random() > 0.5)); await sleep(90); }
+      px.forEach((p, i) => p.classList.toggle('o', orig[i]));
+      busy = false;
+    });
+  });
+
+  /* ---------- projekt: nagib okna in pomikanje posnetkov ---------- */
+  const show = $('#show'), tilt = $('#tilt');
+  const fitShots = () => $$('.vp', show).forEach((vp) => {
+    const img = $('img', vp);
+    const set = () => { const d = img.offsetHeight - vp.offsetHeight; img.style.setProperty('--sy', (d > 0 ? -d : 0) + 'px'); };
+    if (img.complete) set(); else img.addEventListener('load', set, { once: true });
+  });
+  fitShots();
+  addEventListener('resize', fitShots);
+  if (FINE && !RM) {
+    show.addEventListener('pointermove', (e) => {
+      const b = show.getBoundingClientRect();
+      const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+      tilt.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
+      tilt.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
+    });
+    show.addEventListener('pointerleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
+  }
+
+  /* ---------- kartica naibaf ⇄ fabian ---------- */
+  const rev = $('#rev');
+  const words = ['naibaf', 'fabian'];
+  let wi = 0, scr = false;
+  const scramble = async () => {
+    if (scr) return; scr = true;
+    wi = 1 - wi;
+    const target = words[wi], chars = 'abfin▪▫■□';
+    for (let f = 0; f <= 12; f++) {
+      rev.textContent = [...target].map((ch, i) => (f / 12 > i / target.length ? ch : chars[Math.floor(Math.random() * chars.length)])).join('');
+      await sleep(45);
+    }
+    rev.textContent = target; scr = false;
+  };
+  if (!RM) {
+    $('#idc').addEventListener('pointerenter', scramble);
+    setInterval(() => { const b = rev.getBoundingClientRect(); if (b.top < innerHeight && b.bottom > 0) scramble(); }, 4000);
+  }
+
+  /* ---------- paket iz cenika se izbere v obrazcu ---------- */
+  const paket = $('#paket');
+  $$('[data-plan]').forEach((a) => a.addEventListener('click', () => {
+    paket.selectedIndex = +a.dataset.plan;
+    const r = $(`input[name=ctype][value=${cfg.planKeys[+a.dataset.plan - 1]}]`);
+    if (r) { r.checked = true; calc(); }
+  }));
+
+  /* ---------- obrazec ---------- */
+  const f = $('#f'), msg = $('#msg'), J = cfg.js;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (id) => $('#' + id).value.trim();
+    if (!v('ime')) { msg.textContent = J.needName; msg.className = 'msg err'; $('#ime').focus(); return; }
+    if (!cfg.email) { msg.textContent = J.noMail; msg.className = 'msg err'; return; }
+    const body = [
+      J.hello.replace('{name}', v('ime')) + (v('podjetje') ? ' (' + v('podjetje') + ')' : '') + '.',
+      J.want + ': ' + v('kaj') + '.',
+      paket.selectedIndex > 0 ? J.plan + ': ' + v('paket') + '.' : '',
+      '', v('sporocilo')
+    ].filter((x, i) => x || i === 3).join('\n');
+    location.href = `mailto:${cfg.email}?subject=${encodeURIComponent(J.subject)}&body=${encodeURIComponent(body)}`;
+    msg.className = 'msg';
+    msg.textContent = J.open.replace('{email}', cfg.email);
+  });
+
+  $('#leto').textContent = new Date().getFullYear();
+}
