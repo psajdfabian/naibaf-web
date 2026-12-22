@@ -139,7 +139,7 @@ const sl = {
     need: 'Kaj potrebujete?', needs: ['Novo spletno stran', 'Prenovo obstoječe strani', 'Domeno in gostovanje', 'Vzdrževanje strani', 'Še ne vem, želim nasvet'],
     plan: 'Paket', plans: ['Še ne vem', 'Vizitka', 'Predstavitvena', 'Po meri'],
     msg: 'Sporočilo', msgPh: 'Na kratko opišite dejavnost in kaj naj stran vsebuje.', send: 'Pošlji povpraševanje',
-    js: { needName: 'Prosimo, vpišite ime.', noMail: 'Obrazec še ni povezan z e-poštnim naslovom.', open: 'Odpira se vaša e-pošta s pripravljenim sporočilom. Če se ne odpre, je sporočilo že kopirano: prilepite ga v e-pošto na {email}.', copied: 'Naslov kopiran: {email}',
+    js: { needName: 'Prosimo, vpišite ime.', noMail: 'Obrazec še ni povezan z e-poštnim naslovom.', open: 'Odpira se vaša e-pošta s pripravljenim sporočilom. Če se ne odpre, je sporočilo že kopirano: prilepite ga v e-pošto na {email}.', copied: 'Naslov kopiran: {email}', pick: 'Pišite prek', app: 'E-poštni program', copy: 'Kopiraj naslov',
       subject: 'Povpraševanje za spletno stran', hello: 'Pozdravljeni, sem {name}', want: 'Zanima me', plan: 'Paket' }
   },
   footer: { tag: 'Izdelava spletnih strani', top: 'Na vrh', h: 'Naslednja stran je lahko vaša.', p: 'V ponudbi dobite vse črno na belem.', cta: 'Pošljite povpraševanje' }
@@ -243,7 +243,7 @@ const en = {
     need: 'What do you need?', needs: ['A new website', 'A redesign of my website', 'Domain and hosting', 'Website maintenance', 'Not sure yet, I’d like advice'],
     plan: 'Plan', plans: ['Not sure yet', 'One-pager', 'Business', 'Custom'],
     msg: 'Message', msgPh: 'Briefly describe your business and what the website should include.', send: 'Send enquiry',
-    js: { needName: 'Please enter your name.', noMail: 'The form is not connected to an email address yet.', open: 'Your email app is opening with a prepared message. If it doesn’t, the message is already copied: paste it into an email to {email}.', copied: 'Address copied: {email}',
+    js: { needName: 'Please enter your name.', noMail: 'The form is not connected to an email address yet.', open: 'Your email app is opening with a prepared message. If it doesn’t, the message is already copied: paste it into an email to {email}.', copied: 'Address copied: {email}', pick: 'Write via', app: 'Email app', copy: 'Copy address',
       subject: 'Website enquiry', hello: 'Hello, I am {name}', want: 'I am interested in', plan: 'Plan' }
   },
   footer: { tag: 'Website design and development', top: 'Back to top', h: 'Your website could be next.', p: 'Send an enquiry and get everything in writing in a quote.', cta: 'Send an enquiry' }
@@ -347,7 +347,7 @@ const de = {
     need: 'Was brauchen Sie?', needs: ['Eine neue Website', 'Eine Überarbeitung meiner Website', 'Domain und Hosting', 'Website-Wartung', 'Noch unklar, ich möchte Beratung'],
     plan: 'Paket', plans: ['Noch unklar', 'Visitenkarte', 'Business', 'Individuell'],
     msg: 'Nachricht', msgPh: 'Beschreiben Sie kurz Ihr Geschäft und was die Website enthalten soll.', send: 'Anfrage senden',
-    js: { needName: 'Bitte geben Sie Ihren Namen ein.', noMail: 'Das Formular ist noch mit keiner E-Mail-Adresse verbunden.', open: 'Ihr E-Mail-Programm öffnet sich mit einer vorbereiteten Nachricht. Falls nicht, ist die Nachricht bereits kopiert: Fügen Sie sie in eine E-Mail an {email} ein.', copied: 'Adresse kopiert: {email}',
+    js: { needName: 'Bitte geben Sie Ihren Namen ein.', noMail: 'Das Formular ist noch mit keiner E-Mail-Adresse verbunden.', open: 'Ihr E-Mail-Programm öffnet sich mit einer vorbereiteten Nachricht. Falls nicht, ist die Nachricht bereits kopiert: Fügen Sie sie in eine E-Mail an {email} ein.', copied: 'Adresse kopiert: {email}', pick: 'Schreiben über', app: 'E-Mail-Programm', copy: 'Adresse kopieren',
       subject: 'Anfrage für eine Website', hello: 'Guten Tag, ich bin {name}', want: 'Ich interessiere mich für', plan: 'Paket' }
   },
   footer: { tag: 'Webdesign und Webentwicklung', top: 'Nach oben', h: 'Ihre Website könnte die nächste sein.', p: 'Senden Sie eine Anfrage und erhalten Sie alles schriftlich im Angebot.', cta: 'Anfrage senden' }

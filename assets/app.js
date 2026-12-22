@@ -728,7 +728,53 @@
     el.textContent = txt; el.classList.add('on');
     clearTimeout(ping.t); ping.t = setTimeout(() => el.classList.remove('on'), 2600);
   };
-  $$('a[href^="mailto:"]').forEach((l) => l.addEventListener('click', () => { copy(cfg.email); ping(J.copied.replace('{email}', cfg.email)); }));
+  /* izbira e-pošte: na računalniku Gmail / Outlook / program / kopiraj, na telefonu neposredno aplikacija */
+  const touch = matchMedia('(hover: none)').matches;
+  let pick = null;
+  const closePick = () => { if (pick) { pick.remove(); pick = null; document.removeEventListener('pointerdown', outside, true); document.removeEventListener('keydown', onEsc); } };
+  const outside = (e) => { if (pick && !pick.contains(e.target)) closePick(); };
+  const onEsc = (e) => { if (e.key === 'Escape') closePick(); };
+  const openMail = (anchor, subject, body) => {
+    const q = (o) => Object.entries(o).filter(([, v]) => v).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+    const mailto = 'mailto:' + cfg.email + (subject ? '?' + q({ subject, body }) : '');
+    if (touch) { location.href = mailto; return; }
+    closePick();
+    const opts = [
+      ['Gmail', 'https://mail.google.com/mail/?' + q({ view: 'cm', fs: '1', to: cfg.email, su: subject, body })],
+      ['Outlook', 'https://outlook.live.com/mail/0/deeplink/compose?' + q({ to: cfg.email, subject, body })],
+      [J.app, mailto],
+      [J.copy, null]
+    ];
+    pick = document.createElement('div');
+    pick.className = 'mpick';
+    pick.setAttribute('role', 'menu');
+    pick.innerHTML = '<small></small>';
+    pick.firstChild.textContent = J.pick;
+    opts.forEach(([label, href]) => {
+      const el = document.createElement(href ? 'a' : 'button');
+      el.setAttribute('role', 'menuitem');
+      el.textContent = label;
+      if (href) { el.href = href; if (href.startsWith('http')) { el.target = '_blank'; el.rel = 'noopener'; } }
+      else el.type = 'button';
+      el.addEventListener('click', () => { if (!href) { copy(cfg.email); ping(J.copied.replace('{email}', cfg.email)); } setTimeout(closePick, 0); });
+      pick.appendChild(el);
+    });
+    document.body.appendChild(pick);
+    const r = anchor.getBoundingClientRect(), w = pick.offsetWidth, h = pick.offsetHeight;
+    const left = Math.max(12, Math.min(r.left, innerWidth - w - 12));
+    const below = r.bottom + 8 + h < innerHeight;
+    pick.style.left = left + 'px';
+    pick.style.top = (below ? r.bottom + 8 : r.top - h - 8) + 'px';
+    pick.style.transformOrigin = (below ? 'top ' : 'bottom ') + (r.left - left + 20) + 'px';
+    requestAnimationFrame(() => pick && pick.classList.add('on'));
+    pick.querySelector('a').focus({ preventScroll: true });
+    setTimeout(() => { document.addEventListener('pointerdown', outside, true); document.addEventListener('keydown', onEsc); }, 0);
+  };
+  addEventListener('scroll', closePick, { passive: true });
+  $$('a[href^="mailto:"]').forEach((l) => l.addEventListener('click', (e) => {
+    if (touch) { copy(cfg.email); return; }
+    e.preventDefault(); openMail(l);
+  }));
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = (id) => $('#' + id).value.trim();
@@ -741,7 +787,7 @@
       '', v('sporocilo')
     ].filter((x, i) => x || i === 3).join('\n');
     copy(body);
-    location.href = `mailto:${cfg.email}?subject=${encodeURIComponent(J.subject)}&body=${encodeURIComponent(body)}`;
+    openMail(f.querySelector('button[type=submit], .btn') || f, J.subject, body);
     msg.className = 'msg';
     msg.textContent = J.open.replace('{email}', cfg.email);
   });
