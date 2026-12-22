@@ -28,11 +28,11 @@ const NASTAVITVE = {
   cene: { vizitka: 490, predstavitvena: 990, meri: 1890, gostovanje: 90, vzdrzevanje: 39 },
   // Kalkulator »Sestavi svojo stran«
   kalkulator: {
-    dodatnaStran: 90,          // € za vsako podstran nad vključenimi
-    dodatniJezik: 290,         // € za vsak dodatni jezik
+    dodatnaStran: 50,          // € za vsako podstran nad vključenimi
+    dodatniJezik: 150,         // € za vsak dodatni jezik
     vkljuceneStrani: { vizitka: 1, predstavitvena: 5, meri: 8 },
     maxStrani: 15,
-    dodatki: { rezervacije: 390, galerija: 140, novice: 290, animacije: 390, besedila: 190 },
+    dodatki: { rezervacije: 190, galerija: 70, novice: 150, animacije: 190, besedila: 90 },
     // dodatki, ki so v paketu že vključeni (brez doplačila)
     vkljuceno: { vizitka: [], predstavitvena: ['galerija'], meri: ['galerija', 'rezervacije', 'novice', 'animacije'] },
     vkljuceniJeziki: { vizitka: 1, predstavitvena: 1, meri: 3 },
