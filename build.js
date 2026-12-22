@@ -251,6 +251,7 @@ ${t.lang === ROOT_LANG ? `(function(){try{if(localStorage.getItem('naibaf-lang')
         <div class="tags">${t.work.tags.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
         <p>${esc(t.work.text)}</p>
         <ul class="feat">${t.work.feats.map((x) => `<li>${I.check}${esc(x)}</li>`).join('')}</ul>
+        ${t.work.val ? `<p class="val"><span>${esc(t.work.val)}</span><b>${esc(t.pricing.cur(N.cene.predstavitvena + N.kalkulator.dodatki.rezervacije + N.kalkulator.dodatki.animacije))}</b><small>${esc(t.work.valNote)}</small></p>` : ''}
         ${N.mnenje && N.mnenje.odobreno ? `<figure class="quote"><blockquote>»${esc(N.mnenje.besedilo[t.lang])}«</blockquote><figcaption><span class="av" aria-hidden="true">${esc(N.mnenje.ime[0])}</span><span><b>${esc(N.mnenje.ime)}</b><small>${esc(N.mnenje.vloga[t.lang])}</small></span></figcaption></figure>` : ''}
         <div class="pbtns"><a class="btn b1" href="${CASE[t.lang].slug}/" data-vt>${esc(CASE[t.lang].link)}${I.arrow}</a><a class="btn b2" href="https://frizerskistudionova.si" target="_blank" rel="noopener">${esc(t.work.link)}</a></div>
       </div>

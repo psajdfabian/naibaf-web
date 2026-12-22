@@ -891,3 +891,10 @@ p{text-wrap:pretty}
   .chrome .lang a{min-height:44px;min-width:36px;display:inline-flex;align-items:center;justify-content:center}
   .mnu{width:44px;height:44px}
 }
+
+/* Vrednost projekta po ceniku */
+.val{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--s1)}
+.val span{font-size:14px;color:var(--mut)}
+.val b{font:700 22px "Space Grotesk",Arial,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.val small{flex-basis:100%;font-size:13px;color:var(--mut2)}
+.val{margin-bottom:16px}
