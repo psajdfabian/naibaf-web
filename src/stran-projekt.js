@@ -53,7 +53,7 @@ ${jeziki.map((j) => `<link rel="alternate" hreflang="${j.lang}" href="https://${
     <p class="cs-kick rv">${esc(P.kicker)}</p>
     <h1 class="rv" style="--d:60">${esc(P.title)}</h1>
     <p class="lead rv" style="--d:120">${esc(P.lead)}</p>
-    <dl class="cs-meta rv" style="--d:180">${P.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v === '{vrednost}' ? t.pricing.cur(N.cene.predstavitvena) : v)}</dd></div>`).join('')}</dl>
+    <dl class="cs-meta rv" style="--d:180">${P.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v === '{vrednost}' ? t.pricing.cur(N.cene.vizitka + N.kalkulator.dodatki.galerija) : v)}</dd></div>`).join('')}</dl>
     <a class="btn b1 rv" style="--d:240" href="${live}" target="_blank" rel="noopener">${esc(P.visit)}${ext}</a>
     ${P.note ? `<p class="cs-note rv" style="--d:260">${esc(P.note)}</p>` : ''}
   </div>
