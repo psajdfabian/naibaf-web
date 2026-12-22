@@ -981,10 +981,48 @@
       }
       ball.put();
     };
+    /* ---- božična kapa na znaku N ---- */
+    if (h.k === 'bozic') {
+      const logo = $('.navbar .logo');
+      if (logo && !logo.querySelector('.kapa')) {
+        const HAT = ['..........WW', '........RRWW', '......RRRR..', '.....RRRRR..', '....RRRRRR..', '...RRRRRRR..', '..RRRRRRRR..', '.WWWWWWWWWW.', '.WWWWWWWWWW.'];
+        const C = { R: '#E3262F', W: '#FFFFFF' };
+        let r = '';
+        HAT.forEach((row, y) => [...row].forEach((ch, x) => { if (C[ch]) r += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + C[ch] + '"/>'; }));
+        logo.insertAdjacentHTML('beforeend', '<svg class="kapa" viewBox="0 0 12 9" shape-rendering="crispEdges" aria-hidden="true">' + r + '</svg>');
+      }
+    }
+    /* ---- Božiček s sanmi občasno preleti ozadje ---- */
+    const SLEIGH = ['....RRW.........', '...RRR..........', '...FFF..........', '..WWWW..........', 'SSRRRRSSSSSS....', 'SSSSSSSSSSSSS...', '.SSSSSSSSSSSS..G', '..G..G....G..GG.', 'GGGGGGGGGGGGGG..'];
+    const DEER = [
+      ['........A..A', '.........AA.', '........BBB.', '........BBBN', '.BBBBBBBBB..', 'BBBBBBBBB...', '.BBBBBBBB...', '.B.B...B.B..', '.B..B.B..B..'],
+      ['........A..A', '.........AA.', '........BBB.', '........BBBN', '.BBBBBBBBB..', 'BBBBBBBBB...', '.BBBBBBBB...', '..B.B.B.B...', '.B...B...B..']
+    ];
+    const PAL = { R: '#E3262F', W: '#FFFFFF', F: '#F2C9A0', S: '#C81E3A', G: '#FFD25A', A: '#C8A06A', B: '#8B5A2B', N: '#FF3B3B' };
+    const sprite = (map, x, y, k) => { for (let r = 0; r < map.length; r++) for (let c = 0; c < map[r].length; c++) { const col = PAL[map[r][c]]; if (col) { ctx.fillStyle = col; ctx.fillRect(x + c * k, y + r * k, k, k); } } };
+    let sl = null, slWait = 6;
+    const stepSleigh = (dt) => {
+      if (h.k !== 'bozic' || RM) return;
+      if (!sl) { if ((slWait -= dt) > 0) return; const k = W < 600 ? 2 : W < 1200 ? 3 : 4; sl = { x: -60 * k, y: W < 600 ? 10 : Math.round(Math.min(Hh * 0.08, 80)), k, t: 0 }; }
+      sl.t += dt; sl.x += (W < 600 ? 90 : 150) * dt;
+      const k = sl.k, bob = Math.round(Math.sin(sl.t * 3) * 3), fr = Math.floor(sl.t * 6) % 2;
+      const sx = Math.round(sl.x), sy = sl.y + bob;
+      ctx.globalAlpha = 0.92;
+      sprite(SLEIGH, sx, sy, k);
+      ctx.fillStyle = PAL.G;
+      const d1 = sx + 19 * k, d2 = d1 + 14 * k, dy = sy - 2 * k + Math.round(Math.sin(sl.t * 3 + 0.6) * 2);
+      ctx.fillRect(sx + 13 * k, sy + 5 * k, d1 - (sx + 13 * k) + k, k);
+      ctx.fillRect(d1 + 9 * k, dy + 5 * k, 5 * k, k);
+      sprite(DEER[fr], d1, dy, k);
+      sprite(DEER[1 - fr], d2, dy + Math.round(Math.sin(sl.t * 3 + 1.2) * 2), k);
+      ctx.globalAlpha = 1;
+      if (sx > W + 20) { sl = null; slWait = 30 + Math.random() * 15; }
+    };
     const reset = () => { size(); measure(); P = Array.from({ length: h.fx === 'fireworks' ? 0 : count() }, () => spawn(rnd(0, Hh))); };
     const frame = (t) => {
       const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
       ctx.clearRect(0, 0, W, Hh);
+      stepSleigh(dt);
       for (const p of P) {
         const py0 = p.y;
         p.ph += dt * 2; p.y += p.vy * dt; p.x += (p.vx + Math.sin(p.ph) * 10) * dt;
