@@ -42,8 +42,8 @@ const NASTAVITVE = {
 
 const sl = {
   lang: 'sl', locale: 'sl_SI',
-  title: 'Naibaf Web Studio – izdelava spletnih strani',
-  desc: 'Izdelava spletnih strani za mala podjetja, obrtnike in samostojne podjetnike. Hitre, pregledne strani z domeno, gostovanjem in vzdrževanjem.',
+  title: 'Izdelava spletnih strani za mala podjetja | Naibaf Web Studio',
+  desc: 'Izdelava spletnih strani za mala podjetja in obrtnike po Sloveniji, od 440 €. Hitre strani, prilagojene telefonom, z domeno, gostovanjem in vzdrževanjem.',
   ids: { top: '', services: 'storitve', work: 'projekti', process: 'postopek', pricing: 'cenik', faq: 'vprasanja', about: 'o-meni', contact: 'kontakt' },
   nav: { services: 'Storitve', work: 'Projekti', process: 'Postopek', pricing: 'Cenik', faq: 'Vprašanja', about: 'O meni', cta: 'Povpraševanje' },
   skip: 'Preskoči', skipMain: 'Preskoči na vsebino',
@@ -57,7 +57,7 @@ const sl = {
   hero: {
     pill: 'Sprejemam nove projekte',
     h1: 'Izdelava spletnih strani, ki <i>pripeljejo stranke</i>',
-    lead: 'Za mala podjetja, obrtnike in samostojne podjetnike. Pregledna, hitra stran, ki odlično deluje na telefonu. Domeno, gostovanje in poznejše spremembe uredim jaz, vi pa imate za vse eno osebo.',
+    lead: 'Pregledne, hitre strani za mala podjetja in obrtnike, ki odlično delujejo na telefonu. Domeno, gostovanje in spremembe uredim jaz.',
     cta1: 'Pošljite povpraševanje', cta2: 'Poglejte cenik',
     chips: ['Od ideje do objave', 'Prilagojeno telefonom', 'SL · EN · DE']
   },
@@ -71,35 +71,35 @@ const sl = {
   marquee: ['Frizerski saloni', 'Restavracije', 'Obrtniki', 'Apartmaji', 'Fotografi', 'Kozmetični saloni', 'Osebni trenerji', 'Avtoservisi'],
   services: {
     h: 'Stran, domena in skrb zanjo pri eni osebi',
-    p: 'Izberete lahko samo izdelavo ali pa meni prepustite tudi domeno, gostovanje in skrb za stran. Natančen obseg in ceno zapišem v ponudbo, preden začnemo.',
+    p: 'Samo izdelava ali vse skupaj, tudi domena in poznejše spremembe.',
     items: [
-      ['Izdelava spletne strani', 'Brez kupljene predloge: barve, postavitev in besedila naredim za vašo dejavnost.', ['Oblikovanje po vaši podobi', 'Prilagojeno telefonom', 'Krogi popravkov vključeni']],
-      ['Domena in gostovanje', 'Uredim domeno, gostovanje in varno povezavo, da vam ni treba.', ['Katerakoli prosta domena (.si, .com …)', 'Varna povezava HTTPS', 'Hitro nalaganje']],
-      ['Vzdrževanje', 'Spremembe cen, fotografij, urnika ali novic, ko jih potrebujete.', ['Mesečno ali po potrebi', 'Hitri popravki', 'Varnostne kopije']],
-      ['Najdljivost na Googlu', 'Osnovna optimizacija, da vas najdejo, ko iščejo vašo storitev v svojem kraju.', ['Osnovna SEO optimizacija', 'Naslovi in opisi strani', 'Povezava z Google profilom']]
+      ['Izdelava spletne strani', 'Narejena za vašo dejavnost, brez kupljene predloge.', ['Oblikovanje po vaši podobi', 'Prilagojeno telefonom', 'Krogi popravkov vključeni']],
+      ['Domena in gostovanje', 'Domena, gostovanje in varna povezava HTTPS.', ['Katerakoli prosta domena (.si, .com …)', 'Varna povezava HTTPS', 'Hitro nalaganje']],
+      ['Vzdrževanje', 'Spremembe cen, slik ali urnika, ko jih potrebujete.', ['Mesečno ali po potrebi', 'Hitri popravki', 'Varnostne kopije']],
+      ['Najdljivost na Googlu', 'Da vas najdejo, ko iščejo vašo storitev v svojem kraju.', ['Osnovna SEO optimizacija', 'Naslovi in opisi strani', 'Povezava z Google profilom']]
     ]
   },
   work: {
-    h: 'Projekti', p: 'Vsaka stran je narejena posebej za stranko, brez kupljenih predlog.', hint: 'Premaknite miško čez okno.',
+    h: 'Projekti', p: 'Vsaka stran je narejena po meri.', hint: 'Premaknite miško čez okno.',
     live: 'V živo', title: 'Frizerski studio Nova', tags: ['Frizerski salon', 'Ptuj', '2026'],
-    text: 'Stran za frizerski salon v temnih in zlatih tonih, usklajena z njihovo vizitko.',
-    feats: ['Naročanje z enim dotikom na klic ali SMS', 'Galerija frizur z ilustracijami po meri', 'Lastna domena z varno povezavo', 'Prilagojeno telefonom, s spodnjo vrstico za hitro naročanje'],
+    text: 'Elegantna stran v temnih in zlatih tonih, usklajena z vizitko salona.',
+    feats: ['Naročanje z enim dotikom na klic ali SMS', 'Galerija frizur z ilustracijami po meri', 'Lastna domena z varno povezavo'],
     link: 'Odprite frizerskistudionova.si', val: 'Vrednost po ceniku', valNote: 'Vizitka + galerija',
-    ex: { badge: 'Primer', small: 'Konceptni projekt · izmišljeno podjetje', title: 'Linden Café', text: 'Celotna spletna stran za izmišljeno kavarno, ki pokaže, kaj dobite: meni z zavihki, rezervacijo mize v nekaj klikih in urnik, ki sam ve, ali je odprto.', tags: ['Kavarna', 'Rezervacije', 'Angleščina'], link: 'Odprite primer' },
-    next: { badge: 'V izdelavi', small: 'Naslednji projekt', title: 'Nova stran že nastaja', text: 'Ta trenutek izdelujem stran za novo stranko. Ko bo objavljena, jo boste videli tukaj.', cta: 'Bi bili naslednji vi?' }
+    ex: { badge: 'Primer', small: 'Konceptni projekt · izmišljeno podjetje', title: 'Linden Café', text: 'Izmišljena kavarna, ki pokaže, kaj dobite: meni, rezervacijo mize in urnik.', tags: ['Kavarna', 'Rezervacije', 'Angleščina'], link: 'Odprite primer' },
+    next: { badge: 'V izdelavi', small: 'Naslednji projekt', title: 'Nova stran že nastaja', text: 'Ko bo objavljena, jo boste videli tukaj.', cta: 'Bi bili naslednji vi?' }
   },
   process: {
     h: 'Kako poteka sodelovanje', p: 'Štirje jasni koraki. Ves čas imate enega sogovornika in veste, kaj sledi.',
     steps: [
-      ['Povpraševanje', 'Pošljete kratko sporočilo: s čim se ukvarjate in kaj naj stran doseže.'],
-      ['Ponudba', 'Pripravim pisno ponudbo z obsegom, ceno, rokom in pogoji plačila.'],
-      ['Izdelava', 'Oblikujem in izdelam stran. Pregledate jo na povezavi za predogled in poveste, kaj spremeniti.'],
-      ['Objava', 'Stran objavim na vaši domeni in vam pokažem, kako naprej.']
+      ['Povpraševanje', 'Napišete, s čim se ukvarjate.'],
+      ['Ponudba', 'Dobite pisno ponudbo s ceno in rokom.'],
+      ['Izdelava', 'Stran pregledate na predogledu in poveste, kaj spremeniti.'],
+      ['Objava', 'Stran objavim na vaši domeni.']
     ],
     prep: '<b>Kaj pripravite vi?</b> Besedila o podjetju, cenik, fotografije in logotip, če ga imate. Če česa nimate, vam pomagam pri pripravi.'
   },
   pricing: {
-    h: 'Cenik', p: 'Okvirne cene za lažjo odločitev. Točen znesek zapišem v ponudbo, ko vem, kaj potrebujete.',
+    h: 'Cenik', p: 'Točen znesek dobite v pisni ponudbi.',
     from: 'od', cur: (n) => `${n.toLocaleString('sl-SI', { useGrouping: 'always' })} €`, top: 'Priporočam', choose: 'Izberi paket',
     plans: [
       ['Vizitka', 'Ena pregledna stran z vsem bistvenim o vas.', 'vizitka', ['Ena stran z do 6 razdelki', 'Prilagojeno telefonom', 'Kontaktni obrazec in zemljevid', 'Do 3 jeziki', 'Osnovna SEO optimizacija', '2 kroga popravkov']],
@@ -110,41 +110,39 @@ const sl = {
     note: 'Cene so okvirne. Končno ceno dobite v pisni ponudbi pred začetkom dela.'
   },
   calc: {
-    h: 'Sestavi svojo stran', p: 'Izberite, kaj potrebujete, in takoj vidite okvirno ceno. Izbor lahko pošljete kot povpraševanje.',
+    h: 'Sestavi svojo stran', p: 'Izberite, kaj potrebujete, in takoj vidite okvirno ceno.',
     type: 'Vrsta strani', pages: 'Število podstrani', pagesIncl: 'vključenih {n}', langs: 'Jeziki', langOpts: ['Do 3 jeziki', '4 jeziki', '5 jezikov'],
     addons: 'Dodatki', names: { rezervacije: 'Rezervacije ali naročila', galerija: 'Galerija fotografij', novice: 'Novice ali blog', animacije: 'Animacije po meri', besedila: 'Pomoč pri pisanju besedil' },
     included: 'vključeno', after: 'Po objavi', result: 'Okvirna cena izdelave', base: 'Osnova', extraPages: 'Dodatne podstrani', extraLangs: 'Dodatni jeziki',
     time: 'Okvirni rok', weeks: ['teden', 'tedna', 'tedne', 'tednov'], send: 'Pošlji to povpraševanje', note: 'Okvirni izračun, ne zavezujoča ponudba.', summary: 'Izračun s strani'
   },
   faq: {
-    h: 'Pogosta vprašanja', p: 'Ne najdete odgovora? Pošljite povpraševanje in vprašajte.',
+    h: 'Pogosta vprašanja', p: 'Ne najdete odgovora? Vprašajte me.',
     items: [
-      ['Koliko časa traja izdelava?', 'Običajno od dveh do štirih tednov od trenutka, ko imam vsa gradiva. Vizitka je lahko gotova tudi prej. Točen rok zapišem v ponudbo.'],
-      ['Kaj moram pripraviti?', 'Besedila o podjetju, seznam storitev s cenami, fotografije in logotip. Če besedil nimate, vam pomagam pri pisanju.'],
-      ['Ali bo stran res moja?', 'Da. Domena je registrirana na vaše ime, stran in vsa vsebina pa sta vaši.'],
-      ['Ali lahko stran pozneje spreminjam?', 'Seveda. Spremembe uredim v okviru vzdrževanja ali po dogovoru za posamezen popravek.'],
-      ['Kako poteka plačilo?', 'Polovica pred objavo, polovica po objavi strani. Pogoje zapišemo v ponudbo.'],
-      ['Ali bom na Googlu prvi?', 'Tega nihče pošten ne more obljubiti. Poskrbim pa za dobre temelje: hitro stran, pravilne naslove in opise ter povezavo z Google profilom podjetja.'],
-      ['Imam že staro stran. Jo lahko prenovite?', 'Da. Pregledam obstoječo stran, ohranim, kar deluje, in jo prenesem na sodoben, hiter videz.']
+      ['Koliko časa traja izdelava?', 'Običajno 2 do 4 tedne, ko imam vsa gradiva. Vizitka je lahko gotova prej.'],
+      ['Kaj moram pripraviti?', 'Besedila, cenik, fotografije in logotip. Pri besedilih vam lahko pomagam.'],
+      ['Ali lahko stran pozneje spreminjam?', 'Seveda, v okviru vzdrževanja ali za posamezen popravek.'],
+      ['Ali bom na Googlu prvi?', 'Tega nihče pošten ne more obljubiti. Poskrbim pa za dobre temelje: hitro stran, prave naslove in Google profil.'],
+      ['Imam že staro stran. Jo lahko prenovite?', 'Da. Ohranim, kar deluje, in jo prenovim.']
     ]
   },
   about: {
     h: 'Za studiem stoji ena oseba',
-    p1: 'Sem <b>Fabian Pšajd</b>, spletni razvijalec. Naibaf je moje ime, zapisano nazaj, znak pa je črka N, sestavljena iz pikslov. Tak je tudi moj način dela: natančno, sodobno in do zadnjega piksla.',
-    p2: 'Ker delam sam, se pogovarjate neposredno z osebo, ki vašo stran tudi izdela. Ko kaj vprašate, odgovorim jaz, ker vem, kako je vaša stran narejena.',
+    p1: 'Sem <b>Fabian Pšajd</b>, spletni razvijalec. Naibaf je moje ime, zapisano nazaj.',
+    p2: 'Delam sam, zato se vedno pogovarjate z mano, ki stran tudi izdelam.',
     card: 'Premaknite miško čez kartico.', cardTouch: 'Dotaknite se kartice.'
   },
   contact: {
     h: 'Povejte, kaj potrebujete',
-    lead: 'Izpolnite obrazec in pripravi se e-poštno sporočilo z vašimi podatki. Odgovorim osebno.',
+    lead: 'Obrazec pripravi e-pošto z vašimi podatki. Odgovorim osebno.',
     name: 'Ime in priimek', namePh: 'Ana Novak', company: 'Podjetje ali dejavnost', companyPh: 'Frizerski salon',
     need: 'Kaj potrebujete?', needs: ['Novo spletno stran', 'Prenovo obstoječe strani', 'Domeno in gostovanje', 'Vzdrževanje strani', 'Še ne vem, želim nasvet'],
     plan: 'Paket', plans: ['Še ne vem', 'Vizitka', 'Predstavitvena', 'Po meri'],
     msg: 'Sporočilo', msgPh: 'Na kratko opišite dejavnost in kaj naj stran vsebuje.', send: 'Pošlji povpraševanje',
-    js: { needName: 'Prosimo, vpišite ime.', noMail: 'Obrazec še ni povezan z e-poštnim naslovom.', open: 'Odpira se vaša e-pošta s pripravljenim sporočilom. Če se ne odpre, pišite na {email}.',
+    js: { needName: 'Prosimo, vpišite ime.', noMail: 'Obrazec še ni povezan z e-poštnim naslovom.', open: 'Odpira se vaša e-pošta s pripravljenim sporočilom. Če se ne odpre, je sporočilo že kopirano: prilepite ga v e-pošto na {email}.', copied: 'Naslov kopiran: {email}',
       subject: 'Povpraševanje za spletno stran', hello: 'Pozdravljeni, sem {name}', want: 'Zanima me', plan: 'Paket' }
   },
-  footer: { tag: 'Izdelava spletnih strani', top: 'Na vrh', h: 'Naslednja stran je lahko vaša.', p: 'Pošljite povpraševanje in v ponudbi dobite vse črno na belem.', cta: 'Pošljite povpraševanje' }
+  footer: { tag: 'Izdelava spletnih strani', top: 'Na vrh', h: 'Naslednja stran je lahko vaša.', p: 'V ponudbi dobite vse črno na belem.', cta: 'Pošljite povpraševanje' }
 };
 
 const en = {
@@ -227,9 +225,7 @@ const en = {
     items: [
       ['How long does it take?', 'Usually two to four weeks from the moment I have all the materials. A one-pager can be ready sooner. The exact timeline is in the quote.'],
       ['What do I need to prepare?', 'Text about your business, a list of services with prices, photos and a logo. If you don’t have the text, I will help you write it.'],
-      ['Will the website really be mine?', 'Yes. The domain is registered in your name, and the site and all its content belong to you.'],
       ['Can I change the website later?', 'Of course. I make changes as part of maintenance or as agreed per update.'],
-      ['How does payment work?', 'Half before launch, the other half after launch. The terms are written into the quote.'],
       ['Will I be first on Google?', 'Nobody honest can promise that. I do lay good foundations: a fast site, correct titles and descriptions, and a linked Google Business Profile.'],
       ['I already have an old website. Can you redo it?', 'Yes. I review the existing site, keep what works and move it to a modern, fast design.']
     ]
@@ -247,7 +243,7 @@ const en = {
     need: 'What do you need?', needs: ['A new website', 'A redesign of my website', 'Domain and hosting', 'Website maintenance', 'Not sure yet, I’d like advice'],
     plan: 'Plan', plans: ['Not sure yet', 'One-pager', 'Business', 'Custom'],
     msg: 'Message', msgPh: 'Briefly describe your business and what the website should include.', send: 'Send enquiry',
-    js: { needName: 'Please enter your name.', noMail: 'The form is not connected to an email address yet.', open: 'Your email app is opening with a prepared message. If it doesn’t, write to {email}.',
+    js: { needName: 'Please enter your name.', noMail: 'The form is not connected to an email address yet.', open: 'Your email app is opening with a prepared message. If it doesn’t, the message is already copied: paste it into an email to {email}.', copied: 'Address copied: {email}',
       subject: 'Website enquiry', hello: 'Hello, I am {name}', want: 'I am interested in', plan: 'Plan' }
   },
   footer: { tag: 'Website design and development', top: 'Back to top', h: 'Your website could be next.', p: 'Send an enquiry and get everything in writing in a quote.', cta: 'Send an enquiry' }
@@ -333,9 +329,7 @@ const de = {
     items: [
       ['Wie lange dauert die Erstellung?', 'Meist zwei bis vier Wochen ab dem Zeitpunkt, an dem alle Unterlagen vorliegen. Eine Visitenkarten-Seite geht oft schneller. Den genauen Termin nenne ich im Angebot.'],
       ['Was muss ich vorbereiten?', 'Texte über Ihr Unternehmen, Leistungen mit Preisen, Fotos und ein Logo. Fehlen die Texte, helfe ich beim Schreiben.'],
-      ['Gehört die Website wirklich mir?', 'Ja. Die Domain wird auf Ihren Namen registriert, die Website und alle Inhalte gehören Ihnen.'],
       ['Kann ich die Website später ändern?', 'Natürlich. Änderungen übernehme ich im Rahmen der Wartung oder nach Absprache.'],
-      ['Wie läuft die Bezahlung?', 'Die Hälfte vor der Veröffentlichung, die andere Hälfte danach. Die Bedingungen stehen im Angebot.'],
       ['Bin ich dann bei Google auf Platz eins?', 'Das kann niemand seriös versprechen. Ich sorge aber für ein solides Fundament: eine schnelle Website, korrekte Titel und Beschreibungen und ein verknüpftes Google-Unternehmensprofil.'],
       ['Ich habe schon eine alte Website. Können Sie sie erneuern?', 'Ja. Ich prüfe die bestehende Website, behalte, was funktioniert, und bringe sie in ein modernes, schnelles Design.']
     ]
@@ -353,7 +347,7 @@ const de = {
     need: 'Was brauchen Sie?', needs: ['Eine neue Website', 'Eine Überarbeitung meiner Website', 'Domain und Hosting', 'Website-Wartung', 'Noch unklar, ich möchte Beratung'],
     plan: 'Paket', plans: ['Noch unklar', 'Visitenkarte', 'Business', 'Individuell'],
     msg: 'Nachricht', msgPh: 'Beschreiben Sie kurz Ihr Geschäft und was die Website enthalten soll.', send: 'Anfrage senden',
-    js: { needName: 'Bitte geben Sie Ihren Namen ein.', noMail: 'Das Formular ist noch mit keiner E-Mail-Adresse verbunden.', open: 'Ihr E-Mail-Programm öffnet sich mit einer vorbereiteten Nachricht. Falls nicht, schreiben Sie an {email}.',
+    js: { needName: 'Bitte geben Sie Ihren Namen ein.', noMail: 'Das Formular ist noch mit keiner E-Mail-Adresse verbunden.', open: 'Ihr E-Mail-Programm öffnet sich mit einer vorbereiteten Nachricht. Falls nicht, ist die Nachricht bereits kopiert: Fügen Sie sie in eine E-Mail an {email} ein.', copied: 'Adresse kopiert: {email}',
       subject: 'Anfrage für eine Website', hello: 'Guten Tag, ich bin {name}', want: 'Ich interessiere mich für', plan: 'Paket' }
   },
   footer: { tag: 'Webdesign und Webentwicklung', top: 'Nach oben', h: 'Ihre Website könnte die nächste sein.', p: 'Senden Sie eine Anfrage und erhalten Sie alles schriftlich im Angebot.', cta: 'Anfrage senden' }

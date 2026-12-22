@@ -90,7 +90,8 @@ ${jeziki.map((j) => `<link rel="alternate" hreflang="${j.lang}" href="${absUrl(j
 <link rel="preload" href="${base}assets/fonts/inter-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}assets/fonts/space-grotesk-500-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/style.css?v=${VER}">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Naibaf Web Studio', url: absUrl(t.lang), logo: 'https://' + dom + '/android-chrome-512x512.png', image: 'https://' + dom + '/img/og.png', description: t.desc, founder: { '@type': 'Person', name: 'Fabian Pšajd' }, knowsLanguage: ['sl', 'en', 'de'], ...(N.email ? { email: N.email } : {}) }).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Naibaf Web Studio', url: absUrl(t.lang), logo: 'https://' + dom + '/android-chrome-512x512.png', image: 'https://' + dom + '/img/og.png', description: t.desc, founder: { '@type': 'Person', name: 'Fabian Pšajd' }, knowsLanguage: ['sl', 'en', 'de'], areaServed: { '@type': 'Country', name: 'Slovenia' }, priceRange: t.pricing.cur(N.cene.vizitka) + ' – ' + t.pricing.cur(N.cene.meri) + '+', hasOfferCatalog: { '@type': 'OfferCatalog', name: t.pricing.h, itemListElement: t.pricing.plans.map(([h, d, key]) => ({ '@type': 'Offer', name: h, description: d, priceCurrency: 'EUR', price: N.cene[key], priceSpecification: { '@type': 'PriceSpecification', minPrice: N.cene[key], priceCurrency: 'EUR' } })) }, ...(N.email ? { email: N.email } : {}) }).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }).replace(/</g, '\\u003c')}</script>
 <script>
 ${t.lang === ROOT_LANG ? `(function(){try{if(localStorage.getItem('naibaf-lang')||/bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent))return;var z=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'';var L=!z||z==='Europe/Ljubljana'?'':/^Europe\\/(Berlin|Busingen|Vienna|Zurich|Vaduz)$/.test(z)?'de/':'en/';if(L)location.replace(L)}catch(e){}})();` : ''}
 (function(){var d=document.documentElement;d.classList.add('js');})();
@@ -125,7 +126,6 @@ ${t.lang === ROOT_LANG ? `(function(){try{if(localStorage.getItem('naibaf-lang')
         <a class="btn b1" href="#${id.contact}">${esc(t.hero.cta1)}${I.arrow}</a>
         <a class="btn b2" href="#${id.pricing}">${esc(t.hero.cta2)}</a>
       </div>
-      <div class="chips rv" style="--d:320">${t.hero.chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div>
     </div>
 
     <div class="build rv" style="--d:200">
@@ -226,7 +226,7 @@ ${t.lang === ROOT_LANG ? `(function(){try{if(localStorage.getItem('naibaf-lang')
   <div class="wrap">
     <div class="head"><h2 class="rv">${esc(t.services.h)}</h2><p class="rv" style="--d:100">${esc(t.services.p)}</p></div>
     <div class="grid4">
-      ${t.services.items.map(([h, p, li], i) => `<article class="card rv" style="--d:${i * 90}">${ico(ICONS[i])}<h3>${esc(h)}</h3><p>${esc(p)}</p><ul>${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('\n      ')}
+      ${t.services.items.map(([h, p, li], i) => `<article class="card rv" style="--d:${i * 90}">${ico(ICONS[i])}<h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('\n      ')}
     </div>
   </div>
 </section>
@@ -287,11 +287,10 @@ ${t.lang === ROOT_LANG ? `(function(){try{if(localStorage.getItem('naibaf-lang')
 
 <section class="band" id="${id.process}" data-slug="${id.process}">
   <div class="wrap">
-    <div class="head"><h2 class="rv">${esc(t.process.h)}</h2><p class="rv" style="--d:100">${esc(t.process.p)}</p></div>
+    <div class="head"><h2 class="rv">${esc(t.process.h)}</h2></div>
     <div class="steps" id="steps">
       ${t.process.steps.map(([h, p], i) => `<div class="step rv" style="--d:${i * 100}"><div class="n">${i + 1}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('\n      ')}
     </div>
-    <p class="prep rv">${I.box}<span>${t.process.prep}</span></p>
   </div>
 </section>
 
@@ -303,12 +302,11 @@ ${t.lang === ROOT_LANG ? `(function(){try{if(localStorage.getItem('naibaf-lang')
     </div>
     <div class="guar rv">
       <div class="gh"><small>${esc(t.guar.label)}</small><h3>${esc(t.guar.h)}</h3></div>
-      <ul>${t.guar.items.map(([h, p], i) => `<li><i aria-hidden="true">${["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l3 3M14 9l2 2\"/></svg>"][i]}</i><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join('')}</ul>
+      <ul>${t.guar.items.map(([h, p], i) => `<li><i aria-hidden="true">${["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6\"/></svg>","<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l8-8M16 7l3 3M14 9l2 2\"/></svg>"][i]}</i><b>${esc(h)}</b></li>`).join('')}</ul>
     </div>
     <div class="extras">
       ${t.pricing.extras.map(([h, d, key, per]) => `<div class="extra rv"><div><h3>${esc(h)}</h3><p>${esc(d)}</p></div><b>${priceTxt(key)} <small>${esc(per)}</small></b></div>`).join('')}
     </div>
-    <p class="pnote">${esc(t.pricing.note)}</p>
     <div class="calc rv" id="calc">
       <div class="cl">
         <h3 class="ch">${esc(t.calc.h)}</h3>
@@ -507,4 +505,35 @@ for (const t of jeziki) {
 if (!N.email) console.log('! Opozorilo: v src/besedila.js ni e-poštnega naslova (obrazec in stran o zasebnosti ga potrebujeta).');
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: https://${N.domena}/sitemap.xml\n`);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${jeziki.map((j) => `  <url><loc>https://${N.domena}/${j.lang === ROOT_LANG ? '' : j.lang + '/'}</loc></url>\n  <url><loc>https://${N.domena}/${j.lang === ROOT_LANG ? '' : j.lang + '/'}${CASE[j.lang].slug}/</loc></url>\n  <url><loc>https://${N.domena}/${j.lang === ROOT_LANG ? '' : j.lang + '/'}${PRIV[j.lang].slug}/</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log('✓ robots.txt, sitemap.xml, assets/');
+{
+  const t = jeziki.find((j) => j.lang === 'sl'), c = (n) => t.pricing.cur(n);
+  const llms = [
+    '# Naibaf Web Studio',
+    '',
+    '> ' + t.desc,
+    '',
+    'Studio vodi Fabian Pšajd, spletni razvijalec iz Slovenije. Dela sam: stranka se vedno pogovarja z osebo, ki stran izdela. Stranke so mala podjetja, obrtniki in samostojni podjetniki v Sloveniji. Spletnih trgovin ne izdeluje.',
+    '',
+    '## Storitve',
+    ...t.services.items.map(([h, p]) => '- ' + h + ': ' + p),
+    '',
+    '## Cenik (končne cene za stranko)',
+    ...t.pricing.plans.map(([h, d, key, li]) => '- ' + h + ', od ' + c(N.cene[key]) + ': ' + d + ' Vključeno: ' + li.join(', ') + '.'),
+    '- Domena in gostovanje: od ' + c(N.cene.gostovanje) + ' na leto',
+    '- Vzdrževanje: od ' + c(N.cene.vzdrzevanje) + ' na mesec',
+    '- Plačilo: polovica pred objavo, polovica po objavi strani.',
+    '',
+    '## Pogosta vprašanja',
+    ...t.faq.items.map(([q, a]) => '- ' + q + ' ' + a),
+    '',
+    '## Povezave',
+    '- [Domača stran](https://' + N.domena + '/)',
+    '- [Projekt: Frizerski studio Nova, Ptuj](https://' + N.domena + '/projekti/nova/)',
+    '- [English](https://' + N.domena + '/en/)',
+    '- [Deutsch](https://' + N.domena + '/de/)',
+    '- Kontakt: ' + N.email,
+    ''
+  ].join('\n');
+  fs.writeFileSync(path.join(ROOT, 'llms.txt'), llms);
+}
+console.log('✓ robots.txt, sitemap.xml, llms.txt, assets/');

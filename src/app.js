@@ -717,6 +717,18 @@
 
   /* ---------- obrazec ---------- */
   const f = $('#f'), msg = $('#msg'), J = cfg.js;
+  const copy = (txt) => {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).catch(() => {});
+    const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove();
+  };
+  const ping = (txt) => {
+    let el = $('.ctoast');
+    if (!el) { el = document.createElement('div'); el.className = 'ctoast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.textContent = txt; el.classList.add('on');
+    clearTimeout(ping.t); ping.t = setTimeout(() => el.classList.remove('on'), 2600);
+  };
+  $$('a[href^="mailto:"]').forEach((l) => l.addEventListener('click', () => { copy(cfg.email); ping(J.copied.replace('{email}', cfg.email)); }));
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = (id) => $('#' + id).value.trim();
@@ -728,6 +740,7 @@
       paket.selectedIndex > 0 ? J.plan + ': ' + v('paket') + '.' : '',
       '', v('sporocilo')
     ].filter((x, i) => x || i === 3).join('\n');
+    copy(body);
     location.href = `mailto:${cfg.email}?subject=${encodeURIComponent(J.subject)}&body=${encodeURIComponent(body)}`;
     msg.className = 'msg';
     msg.textContent = J.open.replace('{email}', cfg.email);

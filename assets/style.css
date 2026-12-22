@@ -925,3 +925,16 @@ p{text-wrap:pretty}
 @media (max-width:600px){
   form .btn,.proj .btn,.exa .btn{width:100%;justify-content:center}
 }
+@media (max-width:600px){.guar ul{gap:14px}.guar li{flex-direction:row;align-items:center;gap:14px}.guar li i{margin-bottom:0;flex:none}}
+
+/* obvestilo ob kopiranju e-naslova */
+.ctoast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));z-index:9999;transform:translate(-50%,12px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:12px;background:#151B31;border:1px solid rgba(80,112,255,.45);box-shadow:0 10px 30px rgba(0,0,0,.45);color:#fff;font-size:14.5px;white-space:nowrap;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+.ctoast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:600px){.nxt-win{display:none}}
+/* vrstica »Oblikuj sam« na telefonu: dve poravnani vrstici brez lukenj */
+@media (max-width:600px){
+  .tune{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:0;padding:6px}
+  .tune .tg{padding:0;border:0;justify-content:space-around;gap:0}
+  .tune .tg:nth-of-type(1){grid-column:1/-1;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #2A2E38}
+  .tune .tg:nth-of-type(3){border-left:1px solid #2A2E38}
+}
