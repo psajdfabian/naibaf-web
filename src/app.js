@@ -812,14 +812,10 @@
       { k: 'bozic', from: d(12, 1), to: d(12, 25), fx: 'snow', col: ['#FFFFFF', '#CFE0FF', '#9FB8FF'], t: { sl: 'Vesele božične praznike', en: 'Merry Christmas', de: 'Frohe Weihnachten' } },
       { k: 'samostojnost', from: d(12, 26), to: d(12, 26), fx: 'confetti', col: FLAG, t: { sl: 'Vesel dan samostojnosti in enotnosti', en: 'Happy Independence and Unity Day', de: 'Schönen Tag der Unabhängigkeit und Einheit' } },
       { k: 'novoleto', from: d(12, 27), to: d(1, 2, Y + 1), alt: [d(12, 27, Y - 1), d(1, 2)], fx: 'fireworks', col: ['#FFD25A', '#5B8CFF', '#FF6FA8', '#7CFFB2', '#FFFFFF'], t: { sl: 'Srečno novo leto ' + ny, en: 'Happy New Year ' + ny, de: 'Frohes neues Jahr ' + ny } },
-      { k: 'presern', from: d(2, 7), to: d(2, 8), fx: 'dust', col: ['#FFD25A', '#FFFFFF'], t: { sl: 'Lep slovenski kulturni praznik', en: 'Happy Slovenian Culture Day', de: 'Schönen slowenischen Kulturfeiertag' } },
       { k: 'valentinovo', from: d(2, 12), to: d(2, 14), fx: 'hearts', col: ['#FF4F7B', '#FF8FAB', '#E3262F'], t: { sl: 'Vesel valentinov dan', en: 'Happy Valentine’s Day', de: 'Schönen Valentinstag' } },
       { k: 'pust', from: add(E, -52), to: add(E, -47), fx: 'confetti', col: ['#FFD25A', '#5B8CFF', '#FF6FA8', '#7CFFB2', '#FF8A3D'], t: { sl: 'Vesel pust', en: 'Happy Carnival', de: 'Fröhlichen Fasching' } },
       { k: 'velikanoc', from: add(E, -3), to: add(E, 1), fx: 'dust', col: ['#FFE08A', '#B9F2C8', '#C9D8FF', '#FFC2D6'], t: { sl: 'Vesele velikonočne praznike', en: 'Happy Easter', de: 'Frohe Ostern' } },
-      { k: 'upor', from: d(4, 27), to: d(4, 27), fx: null, t: { sl: 'Ob dnevu upora proti okupatorju', en: 'Day of Uprising Against Occupation', de: 'Tag des Widerstands gegen die Besatzung' } },
-      { k: 'delo', from: d(5, 1), to: d(5, 2), fx: 'petals', col: ['#E3262F', '#FF5A5A'], t: { sl: 'Vesel praznik dela', en: 'Happy Labour Day', de: 'Schönen Tag der Arbeit' } },
-      { k: 'drzavnost', from: d(6, 24), to: d(6, 25), fx: 'confetti', col: FLAG, t: { sl: 'Vesel dan državnosti', en: 'Happy Statehood Day', de: 'Schönen Tag der Staatlichkeit' } },
-      { k: 'martinovo', from: d(11, 10), to: d(11, 11), fx: 'petals', col: ['#7B3FA0', '#B07CD6', '#FFD25A'], t: { sl: 'Vesel martinov dan', en: 'Happy St. Martin’s Day', de: 'Schönen Martinstag' } }
+      { k: 'drzavnost', from: d(6, 24), to: d(6, 25), fx: 'confetti', col: FLAG, t: { sl: 'Vesel dan državnosti', en: 'Happy Statehood Day', de: 'Schönen Tag der Staatlichkeit' } }
     ];
     const day = d(now.getMonth() + 1, now.getDate());
     const inR = (f, t) => day >= f && day <= t;
