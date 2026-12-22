@@ -57,7 +57,7 @@ const sl = {
   hero: {
     pill: 'Sprejemam nove projekte',
     h1: 'Izdelava spletnih strani, ki <i>pripeljejo stranke</i>',
-    lead: 'Za mala podjetja, obrtnike in samostojne podjetnike. Pregledna, hitra stran, ki dobro deluje na telefonu, z domeno, gostovanjem in vzdrževanjem na enem mestu.',
+    lead: 'Za mala podjetja, obrtnike in samostojne podjetnike. Pregledna, hitra stran, ki dobro deluje na telefonu. Domeno, gostovanje in poznejše spremembe uredim jaz, vi pa imate za vse eno osebo.',
     cta1: 'Pošljite povpraševanje', cta2: 'Poglejte cenik',
     chips: ['Od ideje do objave', 'Prilagojeno telefonom', 'SL · EN · DE']
   },
@@ -70,10 +70,10 @@ const sl = {
   },
   marquee: ['Frizerski saloni', 'Restavracije', 'Obrtniki', 'Apartmaji', 'Fotografi', 'Kozmetični saloni', 'Osebni trenerji', 'Avtoservisi'],
   services: {
-    h: 'Vse za vaš nastop na spletu',
+    h: 'Stran, domena in skrb zanjo pri eni osebi',
     p: 'Izberete lahko samo izdelavo ali pa meni prepustite tudi domeno, gostovanje in skrb za stran. Natančen obseg in ceno zapišem v ponudbo, preden začnemo.',
     items: [
-      ['Izdelava spletne strani', 'Stran po meri, oblikovana za vašo dejavnost in vaše stranke.', ['Oblikovanje po vaši podobi', 'Prilagojeno telefonom', 'Krogi popravkov vključeni']],
+      ['Izdelava spletne strani', 'Brez kupljene predloge: barve, postavitev in besedila naredim za vašo dejavnost.', ['Oblikovanje po vaši podobi', 'Prilagojeno telefonom', 'Krogi popravkov vključeni']],
       ['Domena in gostovanje', 'Uredim domeno, gostovanje in varno povezavo, da vam ni treba.', ['Katerakoli prosta domena (.si, .com …)', 'Varna povezava HTTPS', 'Hitro nalaganje']],
       ['Vzdrževanje', 'Spremembe cen, fotografij, urnika ali novic, ko jih potrebujete.', ['Mesečno ali po potrebi', 'Hitri popravki', 'Varnostne kopije']],
       ['Najdljivost na Googlu', 'Osnovna optimizacija, da vas najdejo, ko iščejo vašo storitev v svojem kraju.', ['Osnovna SEO optimizacija', 'Naslovi in opisi strani', 'Povezava z Google profilom']]
@@ -131,7 +131,7 @@ const sl = {
   about: {
     h: 'Za studiem stoji ena oseba',
     p1: 'Sem <b>Fabian Pšajd</b>, spletni razvijalec. Naibaf je moje ime, zapisano nazaj, znak pa je črka N, sestavljena iz pikslov. Tak je tudi moj način dela: natančno, sodobno in do zadnjega piksla.',
-    p2: 'Ker delam sam, se pogovarjate neposredno z osebo, ki vašo stran tudi izdela. Brez posrednikov in brez čakanja na odgovor iz pete roke.',
+    p2: 'Ker delam sam, se pogovarjate neposredno z osebo, ki vašo stran tudi izdela. Ko kaj vprašate, odgovorim jaz, ker vem, kako je vaša stran narejena.',
     card: 'Premaknite miško čez kartico.'
   },
   contact: {
