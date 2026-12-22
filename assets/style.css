@@ -898,3 +898,30 @@ p{text-wrap:pretty}
 .val b{font:700 22px "Space Grotesk",Arial,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
 .val small{flex-basis:100%;font-size:13px;color:var(--mut2)}
 .val{margin-bottom:16px}
+
+/* ---------- telefon: dotik, namigi, kalkulator ---------- */
+.tch{display:none}
+.extra b>small:first-child{margin-right:5px}
+.cbar{display:none}
+@media (hover:none){
+  .hov{display:none}.tch{display:inline}
+  footer .devbtn{display:none}
+}
+@media (max-width:920px){
+  .cbar{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:12px 18px;min-height:52px;border-radius:14px;background:#151B31;border:1px solid rgba(80,112,255,.45);box-shadow:0 10px 30px rgba(0,0,0,.45);color:#C9CDD6;font-size:14px;text-decoration:none;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+  .cbar b{font:700 20px "Space Grotesk",Arial,sans-serif;color:#fff;white-space:nowrap}
+  .cbar b small{font:500 13px Inter,Arial,sans-serif;color:var(--mut)}
+  .cbar.gone{opacity:0;transform:translateY(8px);pointer-events:none}
+  .adds{display:grid;grid-template-columns:minmax(0,1fr)}
+  .add span{display:flex;min-height:48px}.add span em{margin-left:auto}
+  .tune button{width:40px;height:40px}
+  .frow nav a,.frow nav button{min-height:44px;display:inline-flex;align-items:center}
+  .mail{padding:8px 0}
+  .mlk{min-height:44px;align-items:center}
+  .nxt-a{min-height:44px;display:inline-flex;align-items:center}
+  .dev button{min-width:40px;min-height:36px}
+  .frow nav a{padding-inline:8px}
+}
+@media (max-width:600px){
+  form .btn,.proj .btn,.exa .btn{width:100%;justify-content:center}
+}

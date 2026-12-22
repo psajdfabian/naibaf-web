@@ -389,11 +389,14 @@
   const LOC = { sl: 'sl-SI', en: 'en-GB', de: 'de-DE' }[cfg.lang];
   const fmt = (n) => { const x = n.toLocaleString(LOC, { useGrouping: 'always' }); return cfg.lang === 'en' ? '€' + x : x + ' €'; };
   const word = (n) => CT.weeks[n === 1 ? 0 : n === 2 ? 1 : n <= 4 ? 2 : 3];
-  const pages = $('#cpages'), cpo = $('#cpo'), cpi = $('#cpi'), ctotal = $('#ctotal');
+  const pages = $('#cpages'), cpo = $('#cpo'), cpi = $('#cpi'), ctotal = $('#ctotal'), cbarv = $('#cbarv');
   const adds = $$('input[name=cadd]');
   let shown = 0, anim = 0, last = null;
+  const cbar = $('.cbar');
+  if (cbar) new IntersectionObserver((es) => cbar.classList.toggle('gone', es[0].isIntersecting)).observe($('#cres'));
   const tween = (to) => {
     cancelAnimationFrame(anim);
+    if (cbarv) cbarv.textContent = fmt(to);
     if (RM) { shown = to; ctotal.textContent = fmt(to); return; }
     const from = shown, t1 = performance.now();
     const step = (now) => {

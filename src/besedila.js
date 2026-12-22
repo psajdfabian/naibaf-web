@@ -80,7 +80,7 @@ const sl = {
     ]
   },
   work: {
-    h: 'Projekti', p: 'Vsaka stran je narejena posebej za stranko, brez kupljenih predlog. Premaknite miško čez okno.',
+    h: 'Projekti', p: 'Vsaka stran je narejena posebej za stranko, brez kupljenih predlog.', hint: 'Premaknite miško čez okno.',
     live: 'V živo', title: 'Frizerski studio Nova', tags: ['Frizerski salon', 'Ptuj', '2026'],
     text: 'Stran za frizerski salon v temnih in zlatih tonih, usklajena z njihovo vizitko.',
     feats: ['Naročanje z enim dotikom na klic ali SMS', 'Galerija frizur z ilustracijami po meri', 'Lastna domena z varno povezavo', 'Prilagojeno telefonom, s spodnjo vrstico za hitro naročanje'],
@@ -132,7 +132,7 @@ const sl = {
     h: 'Za studiem stoji ena oseba',
     p1: 'Sem <b>Fabian Pšajd</b>, spletni razvijalec. Naibaf je moje ime, zapisano nazaj, znak pa je črka N, sestavljena iz pikslov. Tak je tudi moj način dela: natančno, sodobno in do zadnjega piksla.',
     p2: 'Ker delam sam, se pogovarjate neposredno z osebo, ki vašo stran tudi izdela. Ko kaj vprašate, odgovorim jaz, ker vem, kako je vaša stran narejena.',
-    card: 'Premaknite miško čez kartico.'
+    card: 'Premaknite miško čez kartico.', cardTouch: 'Dotaknite se kartice.'
   },
   contact: {
     h: 'Povejte, kaj potrebujete',
@@ -186,7 +186,7 @@ const en = {
     ]
   },
   work: {
-    h: 'Work', p: 'Every website is made for its client, no bought templates. Move your mouse over the window.',
+    h: 'Work', p: 'Every website is made for its client, no bought templates.', hint: 'Move your mouse over the window.',
     live: 'Live', title: 'Frizerski studio Nova', tags: ['Hair salon', 'Ptuj, Slovenia', '2026'],
     text: 'A website for a hair salon in dark and gold tones, matched to their business card.',
     feats: ['One-tap booking by call or text', 'Hairstyle gallery with custom illustrations', 'Own domain with a secure connection', 'Built for phones, with a quick-booking bar'],
@@ -238,7 +238,7 @@ const en = {
     h: 'One person behind the studio',
     p1: 'I am <b>Fabian Pšajd</b>, a web developer. Naibaf is my name spelled backwards, and the mark is the letter N built from pixels. That is how I work: precise, modern and down to the last pixel.',
     p2: 'Because I work alone, you talk directly to the person who builds your website. No middlemen, no second-hand answers.',
-    card: 'Move your mouse over the card.'
+    card: 'Move your mouse over the card.', cardTouch: 'Tap the card.'
   },
   contact: {
     h: 'Tell me what you need',
@@ -292,7 +292,7 @@ const de = {
     ]
   },
   work: {
-    h: 'Projekte', p: 'Jede Website entsteht eigens für den Kunden, ohne gekaufte Vorlagen. Bewegen Sie die Maus über das Fenster.',
+    h: 'Projekte', p: 'Jede Website entsteht eigens für den Kunden, ohne gekaufte Vorlagen.', hint: 'Bewegen Sie die Maus über das Fenster.',
     live: 'Online', title: 'Frizerski studio Nova', tags: ['Friseursalon', 'Ptuj, Slowenien', '2026'],
     text: 'Eine Website für einen Friseursalon in dunklen und goldenen Tönen, abgestimmt auf die Visitenkarte.',
     feats: ['Terminbuchung mit einem Tipp per Anruf oder SMS', 'Frisurengalerie mit eigenen Illustrationen', 'Eigene Domain mit sicherer Verbindung', 'Für Smartphones optimiert, mit Schnellbuchungsleiste'],
@@ -344,7 +344,7 @@ const de = {
     h: 'Hinter dem Studio steht eine Person',
     p1: 'Ich bin <b>Fabian Pšajd</b>, Webentwickler. Naibaf ist mein Name rückwärts geschrieben, das Zeichen ist der Buchstabe N aus Pixeln. So arbeite ich auch: präzise, modern und bis zum letzten Pixel.',
     p2: 'Da ich allein arbeite, sprechen Sie direkt mit der Person, die Ihre Website baut. Ohne Vermittler und ohne Antworten aus zweiter Hand.',
-    card: 'Bewegen Sie die Maus über die Karte.'
+    card: 'Bewegen Sie die Maus über die Karte.', cardTouch: 'Tippen Sie auf die Karte.'
   },
   contact: {
     h: 'Sagen Sie mir, was Sie brauchen',

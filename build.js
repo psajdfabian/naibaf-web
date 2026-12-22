@@ -234,7 +234,7 @@ ${t.lang === ROOT_LANG ? `(function(){try{if(localStorage.getItem('naibaf-lang')
 
 <section class="band" id="${id.work}" data-slug="${id.work}" style="background:#0A0B0E;border-block:1px solid var(--line)">
   <div class="wrap">
-    <div class="head"><h2 class="rv">${esc(t.work.h)}</h2><p class="rv" style="--d:100">${esc(t.work.p)}</p></div>
+    <div class="head"><h2 class="rv">${esc(t.work.h)}</h2><p class="rv" style="--d:100">${esc(t.work.p)}${t.work.hint ? ` <span class="hov">${esc(t.work.hint)}</span>` : ""}</p></div>
     <div class="proj">
       <div class="show rv" id="show" data-anim>
         <div class="tilt" id="tilt">
@@ -332,9 +332,10 @@ ${t.lang === ROOT_LANG ? `(function(){try{if(localStorage.getItem('naibaf-lang')
             <label class="add"><input type="checkbox" id="cmaint"><span><i aria-hidden="true">${I.check}</i>${esc(t.pricing.extras[1][0])}<em>${t.pricing.cur(N.cene.vzdrzevanje)} ${esc(t.pricing.extras[1][3])}</em></span></label>
           </div>
         </fieldset>
+        <a class="cbar" href="#cres"><span>${esc(t.calc.result)}</span><b><small>${t.pricing.from}</small> <span id="cbarv">0</span></b></a>
       </div>
       <aside class="cr">
-        <div class="crin">
+        <div class="crin" id="cres">
           <small>${esc(t.calc.result)}</small>
           <div class="total"><span class="from">${t.pricing.from}</span> <span id="ctotal">0</span></div>
           <ul id="cbreak"></ul>
@@ -363,7 +364,7 @@ ${t.lang === ROOT_LANG ? `(function(){try{if(localStorage.getItem('naibaf-lang')
       <canvas id="idcv" aria-hidden="true"></canvas>
       <small>WEB STUDIO</small>
       <div class="rev" id="rev" aria-label="naibaf = fabian">naibaf</div>
-      <p>${esc(t.about.card)}</p>
+      <p><span class="hov">${esc(t.about.card)}</span>${t.about.cardTouch ? `<span class="tch">${esc(t.about.cardTouch)}</span>` : ""}</p>
     </div>
     <div>
       <h2 class="rv">${esc(t.about.h)}</h2>
