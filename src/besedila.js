@@ -84,7 +84,7 @@ const sl = {
     live: 'V živo', title: 'Frizerski studio Nova', tags: ['Frizerski salon', 'Ptuj', '2026'],
     text: 'Stran za frizerski salon v temnih in zlatih tonih, usklajena z njihovo vizitko.',
     feats: ['Naročanje z enim dotikom na klic ali SMS', 'Galerija frizur z ilustracijami po meri', 'Lastna domena z varno povezavo', 'Prilagojeno telefonom, s spodnjo vrstico za hitro naročanje'],
-    link: 'Odprite frizerskistudionova.si', val: 'Vrednost po ceniku', valNote: 'Predstavitvena + naročanje + animacije',
+    link: 'Odprite frizerskistudionova.si', val: 'Vrednost po ceniku', valNote: 'Predstavitvena + naročanje',
     ex: { badge: 'Primer', small: 'Konceptni projekt · izmišljeno podjetje', title: 'Linden Café', text: 'Celotna spletna stran za izmišljeno kavarno, ki pokaže, kaj dobite: meni z zavihki, rezervacijo mize v nekaj klikih in urnik, ki sam ve, ali je odprto.', tags: ['Kavarna', 'Rezervacije', 'Angleščina'], link: 'Odprite primer' },
     next: { badge: 'V izdelavi', small: 'Naslednji projekt', title: 'Nova stran že nastaja', text: 'Ta trenutek izdelujem stran za novo stranko. Ko bo objavljena, jo boste videli tukaj.', cta: 'Bi bili naslednji vi?' }
   },
@@ -190,7 +190,7 @@ const en = {
     live: 'Live', title: 'Frizerski studio Nova', tags: ['Hair salon', 'Ptuj, Slovenia', '2026'],
     text: 'A website for a hair salon in dark and gold tones, matched to their business card.',
     feats: ['One-tap booking by call or text', 'Hairstyle gallery with custom illustrations', 'Own domain with a secure connection', 'Built for phones, with a quick-booking bar'],
-    link: 'Open frizerskistudionova.si', val: 'Value at my prices', valNote: 'Business + bookings + animations',
+    link: 'Open frizerskistudionova.si', val: 'Value at my prices', valNote: 'Business + bookings',
     ex: { badge: 'Concept', small: 'Example project · fictional business', title: 'Linden Café', text: 'A complete website for a made-up café, showing what you get: a tabbed menu, table booking in a few taps and opening hours that know whether you are open right now.', tags: ['Café', 'Bookings', 'English'], link: 'Open the live example' },
     next: { badge: 'In progress', small: 'Next project', title: 'A new website is on the way', text: 'I am building a website for a new client right now. Once it goes live, you will find it here.', cta: 'Could you be next?' }
   },
@@ -296,7 +296,7 @@ const de = {
     live: 'Online', title: 'Frizerski studio Nova', tags: ['Friseursalon', 'Ptuj, Slowenien', '2026'],
     text: 'Eine Website für einen Friseursalon in dunklen und goldenen Tönen, abgestimmt auf die Visitenkarte.',
     feats: ['Terminbuchung mit einem Tipp per Anruf oder SMS', 'Frisurengalerie mit eigenen Illustrationen', 'Eigene Domain mit sicherer Verbindung', 'Für Smartphones optimiert, mit Schnellbuchungsleiste'],
-    link: 'frizerskistudionova.si öffnen', val: 'Wert laut Preisliste', valNote: 'Business + Buchung + Animationen',
+    link: 'frizerskistudionova.si öffnen', val: 'Wert laut Preisliste', valNote: 'Business + Buchung',
     ex: { badge: 'Konzept', small: 'Beispielprojekt · fiktives Unternehmen', title: 'Linden Café', text: 'Eine komplette Website für ein erfundenes Café: Speisekarte mit Reitern, Tischreservierung mit wenigen Klicks und Öffnungszeiten, die wissen, ob gerade geöffnet ist.', tags: ['Café', 'Reservierungen', 'Englisch'], link: 'Beispiel öffnen' },
     next: { badge: 'In Arbeit', small: 'Nächstes Projekt', title: 'Eine neue Website entsteht', text: 'Gerade baue ich eine Website für einen neuen Kunden. Sobald sie online ist, finden Sie sie hier.', cta: 'Sind Sie die Nächsten?' }
   },
