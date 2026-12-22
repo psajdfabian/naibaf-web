@@ -8,6 +8,7 @@ const NASTAVITVE = {
   email: 'fabian@naibafweb.com',
   // Domena, ki se prikazuje v naslovni vrstici okna (in za SEO, ko bo stran objavljena).
   domena: 'naibafweb.com',
+  indexnow: '2487167437faf203d5aa826c0e38c3c1', // ključ za IndexNow (Bing, Yandex)
   // Ponudnik gostovanja (navedeno na strani o zasebnosti).
   gostovanje: 'GitHub Pages (GitHub, Inc.)',
   // Povezave na družbena omrežja. Prazne se ne prikažejo.
