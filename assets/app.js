@@ -452,7 +452,7 @@
       CT.summary + ':',
       ...last.rows.map(([a, b]) => '– ' + a + ': ' + b),
       ...last.run.map(([a, b]) => '– ' + a + ': ' + b),
-      '– ' + CT.langs + ': ' + CT.langOpts[last.langs - 1],
+      '– ' + CT.langs + ': ' + CT.langOpts[last.langs - 3],
       CT.result + ': ' + cfg.from + ' ' + fmt(last.total),
       ''
     ].join('\n');

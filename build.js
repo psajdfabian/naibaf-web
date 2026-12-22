@@ -321,7 +321,7 @@ ${t.lang === ROOT_LANG ? `(function(){try{if(localStorage.getItem('naibaf-lang')
           <input type="range" id="cpages" min="1" max="${N.kalkulator.maxStrani}" value="5" aria-label="${esc(t.calc.pages)}">
         </fieldset>
         <fieldset><legend>${esc(t.calc.langs)}</legend>
-          <div class="seg">${t.calc.langOpts.map((n, i) => `<label><input type="radio" name="clang" value="${i + 1}"${i === 0 ? ' checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div>
+          <div class="seg">${t.calc.langOpts.map((n, i) => `<label><input type="radio" name="clang" value="${i + 3}"${i === 0 ? ' checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div>
         </fieldset>
         <fieldset><legend>${esc(t.calc.addons)}</legend>
           <div class="adds">${Object.keys(N.kalkulator.dodatki).map((k) => `<label class="add"><input type="checkbox" name="cadd" value="${k}"><span><i aria-hidden="true">${I.check}</i>${esc(t.calc.names[k])}<em data-k="${k}"></em></span></label>`).join('')}</div>

@@ -25,17 +25,17 @@ const NASTAVITVE = {
     }
   },
   // Cene (številke), uporabljene v vseh jezikih.
-  cene: { vizitka: 490, predstavitvena: 990, meri: 1890, gostovanje: 90, vzdrzevanje: 39 },
+  cene: { vizitka: 440, predstavitvena: 840, meri: 1540, gostovanje: 79, vzdrzevanje: 29 },
   // Kalkulator »Sestavi svojo stran«
   kalkulator: {
-    dodatnaStran: 50,          // € za vsako podstran nad vključenimi
-    dodatniJezik: 150,         // € za vsak dodatni jezik
+    dodatnaStran: 60,          // € za vsako podstran nad vključenimi
+    dodatniJezik: 100,         // € za vsak dodatni jezik
     vkljuceneStrani: { vizitka: 1, predstavitvena: 5, meri: 8 },
     maxStrani: 15,
     dodatki: { rezervacije: 190, galerija: 70, novice: 150, animacije: 190, besedila: 90 },
     // dodatki, ki so v paketu že vključeni (brez doplačila)
     vkljuceno: { vizitka: [], predstavitvena: ['galerija'], meri: ['galerija', 'rezervacije', 'novice', 'animacije'] },
-    vkljuceniJeziki: { vizitka: 1, predstavitvena: 1, meri: 3 },
+    vkljuceniJeziki: { vizitka: 3, predstavitvena: 3, meri: 3 },
     tedni: { vizitka: [1, 2], predstavitvena: [2, 4], meri: [4, 6] }
   }
 };
@@ -102,16 +102,16 @@ const sl = {
     h: 'Cenik', p: 'Okvirne cene za lažjo odločitev. Točen znesek zapišem v ponudbo, ko vem, kaj potrebujete.',
     from: 'od', cur: (n) => `${n.toLocaleString('sl-SI', { useGrouping: 'always' })} €`, top: 'Priporočam', choose: 'Izberi paket',
     plans: [
-      ['Vizitka', 'Ena pregledna stran z vsem bistvenim o vas.', 'vizitka', ['Ena stran z do 6 razdelki', 'Prilagojeno telefonom', 'Kontaktni obrazec in zemljevid', 'Osnovna SEO optimizacija', '2 kroga popravkov']],
-      ['Predstavitvena', 'Za podjetja, ki želijo pokazati več storitev in del.', 'predstavitvena', ['Do 5 podstrani', 'Galerija in cenik', 'Povezava z Google profilom', 'Merjenje obiska', '3 krogi popravkov']],
-      ['Po meri', 'Za posebne želje, več jezikov in napredne funkcije.', 'meri', ['Več jezikov', 'Rezervacije ali naročila', 'Novice ali blog', 'Animacije in interaktivni elementi', 'Prednostna podpora']]
+      ['Vizitka', 'Ena pregledna stran z vsem bistvenim o vas.', 'vizitka', ['Ena stran z do 6 razdelki', 'Prilagojeno telefonom', 'Kontaktni obrazec in zemljevid', 'Do 3 jeziki', 'Osnovna SEO optimizacija', '2 kroga popravkov']],
+      ['Predstavitvena', 'Za podjetja, ki želijo pokazati več storitev in del.', 'predstavitvena', ['Do 5 podstrani', 'Do 3 jeziki', 'Galerija in cenik', 'Povezava z Google profilom', 'Merjenje obiska', '3 krogi popravkov']],
+      ['Po meri', 'Za posebne želje, rezervacije in napredne funkcije.', 'meri', ['Do 8 podstrani in 3 jeziki', 'Rezervacije ali naročila', 'Novice ali blog', 'Animacije in interaktivni elementi', 'Prednostna podpora']]
     ],
-    extras: [['Domena in gostovanje', 'Domena, gostovanje in varna povezava.', 'gostovanje', '/ leto'], ['Vzdrževanje', 'Spremembe in posodobitve, ko jih potrebujete.', 'vzdrzevanje', '/ mesec']],
+    extras: [['Domena in gostovanje', 'Domena, gostovanje in varna povezava.', 'gostovanje', '/ leto'], ['Vzdrževanje', 'Do 1 ure sprememb na mesec. Brez vzdrževanja: 25 € na popravek.', 'vzdrzevanje', '/ mesec']],
     note: 'Cene so okvirne. Končno ceno dobite v pisni ponudbi pred začetkom dela.'
   },
   calc: {
     h: 'Sestavi svojo stran', p: 'Izberite, kaj potrebujete, in takoj vidite okvirno ceno. Izbor lahko pošljete kot povpraševanje.',
-    type: 'Vrsta strani', pages: 'Število podstrani', pagesIncl: 'vključenih {n}', langs: 'Jeziki', langOpts: ['1 jezik', '2 jezika', '3 jeziki'],
+    type: 'Vrsta strani', pages: 'Število podstrani', pagesIncl: 'vključenih {n}', langs: 'Jeziki', langOpts: ['Do 3 jeziki', '4 jeziki', '5 jezikov'],
     addons: 'Dodatki', names: { rezervacije: 'Rezervacije ali naročila', galerija: 'Galerija fotografij', novice: 'Novice ali blog', animacije: 'Animacije po meri', besedila: 'Pomoč pri pisanju besedil' },
     included: 'vključeno', after: 'Po objavi', result: 'Okvirna cena izdelave', base: 'Osnova', extraPages: 'Dodatne podstrani', extraLangs: 'Dodatni jeziki',
     time: 'Okvirni rok', weeks: ['teden', 'tedna', 'tedne', 'tednov'], send: 'Pošlji to povpraševanje', note: 'Okvirni izračun, ne zavezujoča ponudba.', summary: 'Izračun s strani'
@@ -208,16 +208,16 @@ const en = {
     h: 'Pricing', p: 'Guide prices to help you decide. The exact amount goes into the quote once I know what you need.',
     from: 'from', cur: (n) => `€${n.toLocaleString('en-GB')}`, top: 'Recommended', choose: 'Choose this plan',
     plans: [
-      ['One-pager', 'A single clear page with everything essential about you.', 'vizitka', ['One page with up to 6 sections', 'Built for phones', 'Contact form and map', 'Basic SEO', '2 revision rounds']],
-      ['Business', 'For businesses that want to show more services and work.', 'predstavitvena', ['Up to 5 subpages', 'Gallery and price list', 'Linked Google Business Profile', 'Visitor statistics', '3 revision rounds']],
-      ['Custom', 'For special requests, several languages and advanced features.', 'meri', ['Multiple languages', 'Bookings or orders', 'News or blog', 'Animations and interactive elements', 'Priority support']]
+      ['One-pager', 'A single clear page with everything essential about you.', 'vizitka', ['One page with up to 6 sections', 'Built for phones', 'Contact form and map', 'Up to 3 languages', 'Basic SEO', '2 revision rounds']],
+      ['Business', 'For businesses that want to show more services and work.', 'predstavitvena', ['Up to 5 subpages', 'Up to 3 languages', 'Gallery and price list', 'Linked Google Business Profile', 'Visitor statistics', '3 revision rounds']],
+      ['Custom', 'For special requests, bookings and advanced features.', 'meri', ['Up to 8 pages and 3 languages', 'Bookings or orders', 'News or blog', 'Animations and interactive elements', 'Priority support']]
     ],
-    extras: [['Domain and hosting', 'Domain, hosting and secure connection.', 'gostovanje', '/ year'], ['Maintenance', 'Changes and updates whenever you need them.', 'vzdrzevanje', '/ month']],
+    extras: [['Domain and hosting', 'Domain, hosting and secure connection.', 'gostovanje', '/ year'], ['Maintenance', 'Up to 1 hour of changes a month. Without a plan: €25 per change.', 'vzdrzevanje', '/ month']],
     note: 'Prices are a guide. You get the final price in a written quote before any work starts.'
   },
   calc: {
     h: 'Build your website', p: 'Pick what you need and see a guide price straight away. You can send your selection as an enquiry.',
-    type: 'Type of website', pages: 'Number of pages', pagesIncl: '{n} included', langs: 'Languages', langOpts: ['1 language', '2 languages', '3 languages'],
+    type: 'Type of website', pages: 'Number of pages', pagesIncl: '{n} included', langs: 'Languages', langOpts: ['Up to 3', '4 languages', '5 languages'],
     addons: 'Extras', names: { rezervacije: 'Bookings or orders', galerija: 'Photo gallery', novice: 'News or blog', animacije: 'Custom animations', besedila: 'Help with writing the text' },
     included: 'included', after: 'After launch', result: 'Guide price', base: 'Base', extraPages: 'Extra pages', extraLangs: 'Extra languages',
     time: 'Timeline', weeks: ['week', 'weeks', 'weeks', 'weeks'], send: 'Send this enquiry', note: 'A guide calculation, not a binding quote.', summary: 'Calculator selection'
@@ -314,16 +314,16 @@ const de = {
     h: 'Preise', p: 'Richtpreise zur Orientierung. Den genauen Betrag nenne ich im Angebot, sobald ich weiß, was Sie brauchen.',
     from: 'ab', cur: (n) => `${n.toLocaleString('de-DE')} €`, top: 'Empfehlung', choose: 'Paket wählen',
     plans: [
-      ['Visitenkarte', 'Eine übersichtliche Seite mit allem Wichtigen über Sie.', 'vizitka', ['Eine Seite mit bis zu 6 Abschnitten', 'Für Smartphones optimiert', 'Kontaktformular und Karte', 'Grundlegende SEO', '2 Korrekturschleifen']],
-      ['Business', 'Für Unternehmen, die mehr Leistungen und Arbeiten zeigen möchten.', 'predstavitvena', ['Bis zu 5 Unterseiten', 'Galerie und Preisliste', 'Verknüpftes Google-Profil', 'Besucherstatistik', '3 Korrekturschleifen']],
-      ['Individuell', 'Für besondere Wünsche, mehrere Sprachen und erweiterte Funktionen.', 'meri', ['Mehrere Sprachen', 'Reservierungen oder Bestellungen', 'News oder Blog', 'Animationen und interaktive Elemente', 'Bevorzugter Support']]
+      ['Visitenkarte', 'Eine übersichtliche Seite mit allem Wichtigen über Sie.', 'vizitka', ['Eine Seite mit bis zu 6 Abschnitten', 'Für Smartphones optimiert', 'Kontaktformular und Karte', 'Bis zu 3 Sprachen', 'Grundlegende SEO', '2 Korrekturschleifen']],
+      ['Business', 'Für Unternehmen, die mehr Leistungen und Arbeiten zeigen möchten.', 'predstavitvena', ['Bis zu 5 Unterseiten', 'Bis zu 3 Sprachen', 'Galerie und Preisliste', 'Verknüpftes Google-Profil', 'Besucherstatistik', '3 Korrekturschleifen']],
+      ['Individuell', 'Für besondere Wünsche, Reservierungen und erweiterte Funktionen.', 'meri', ['Bis zu 8 Seiten und 3 Sprachen', 'Reservierungen oder Bestellungen', 'News oder Blog', 'Animationen und interaktive Elemente', 'Bevorzugter Support']]
     ],
-    extras: [['Domain und Hosting', 'Domain, Hosting und sichere Verbindung.', 'gostovanje', '/ Jahr'], ['Wartung', 'Änderungen und Updates, wann immer Sie sie brauchen.', 'vzdrzevanje', '/ Monat']],
+    extras: [['Domain und Hosting', 'Domain, Hosting und sichere Verbindung.', 'gostovanje', '/ Jahr'], ['Wartung', 'Bis zu 1 Stunde Änderungen pro Monat. Ohne Wartung: 25 € pro Änderung.', 'vzdrzevanje', '/ Monat']],
     note: 'Richtpreise. Den endgültigen Preis erhalten Sie vor Arbeitsbeginn in einem schriftlichen Angebot.'
   },
   calc: {
     h: 'Ihre Website zusammenstellen', p: 'Wählen Sie aus, was Sie brauchen, und sehen Sie sofort einen Richtpreis. Ihre Auswahl können Sie als Anfrage senden.',
-    type: 'Art der Website', pages: 'Anzahl der Unterseiten', pagesIncl: '{n} inklusive', langs: 'Sprachen', langOpts: ['1 Sprache', '2 Sprachen', '3 Sprachen'],
+    type: 'Art der Website', pages: 'Anzahl der Unterseiten', pagesIncl: '{n} inklusive', langs: 'Sprachen', langOpts: ['Bis zu 3', '4 Sprachen', '5 Sprachen'],
     addons: 'Extras', names: { rezervacije: 'Reservierungen oder Bestellungen', galerija: 'Fotogalerie', novice: 'News oder Blog', animacije: 'Individuelle Animationen', besedila: 'Hilfe beim Texten' },
     included: 'inklusive', after: 'Nach dem Start', result: 'Richtpreis', base: 'Basis', extraPages: 'Zusätzliche Unterseiten', extraLangs: 'Zusätzliche Sprachen',
     time: 'Zeitrahmen', weeks: ['Woche', 'Wochen', 'Wochen', 'Wochen'], send: 'Diese Anfrage senden', note: 'Unverbindliche Schätzung, kein verbindliches Angebot.', summary: 'Auswahl aus dem Rechner'
