@@ -824,6 +824,7 @@
     if (!h) return;
     document.documentElement.dataset.praznik = h.k;
 
+    let finaleT = 0, cardSpan = null, cardHide = null;
     /* voščilo: enkrat na obisk, samo se skrije */
     const key = 'naibaf-fest-' + h.k + '-' + Y;
     if (force || !sessionStorage.getItem(key)) {
@@ -832,13 +833,36 @@
       card.className = 'fest-hi';
       card.setAttribute('role', 'status');
       card.innerHTML = '<i aria-hidden="true"></i><span></span><button type="button" aria-label="' + ({ sl: 'Zapri', en: 'Close', de: 'Schließen' }[cfg.lang] || 'Zapri') + '">×</button>';
-      card.querySelector('span').textContent = h.t[cfg.lang] || h.t.sl;
+      card.querySelector('span').textContent = h.t[cfg.lang] || h.t.sl; cardSpan = card.querySelector('span');
       if (h.col) { const ic = card.querySelector('i'); ic.style.background = h.col[0]; ic.style.color = h.col[1] || h.col[0]; }
       document.body.appendChild(card);
       const hide = () => { card.classList.remove('on'); setTimeout(() => card.remove(), 300); };
       card.querySelector('button').addEventListener('click', hide);
       setTimeout(() => card.classList.add('on'), 1400);
-      setTimeout(hide, 9000);
+      cardHide = hide;
+      if (h.k !== 'novoleto' || now >= new Date(ny, 0, 1)) setTimeout(hide, 9000);
+    }
+    if (h.k === 'novoleto') {
+      const target = new Date(ny, 0, 1).getTime();
+      const L = cfg.lang;
+      const dni = (n) => L === 'en' ? n + (n === 1 ? ' day' : ' days') : L === 'de' ? n + (n === 1 ? ' Tag' : ' Tage') : n + ' ' + (n % 100 === 1 ? 'dan' : n % 100 === 2 ? 'dneva' : n % 100 === 3 || n % 100 === 4 ? 'dnevi' : 'dni');
+      const two = (n) => String(n).padStart(2, '0');
+      const tick = () => {
+        const left = target - Date.now();
+        if (left <= 0) {
+          clearInterval(cd); finaleT = performance.now() + 12000;
+          if (cardSpan) cardSpan.textContent = ({ sl: 'Srečno ', en: 'Happy ', de: 'Frohes ' }[L] || 'Srečno ') + ny + '!';
+          if (cardHide) setTimeout(cardHide, 15000);
+          return;
+        }
+        if (!cardSpan) return;
+        const s = Math.floor(left / 1000), dd = Math.floor(s / 86400);
+        if (dd >= 1 && new Date().getDate() !== 31) { cardSpan.textContent = L === 'en' ? dni(dd + 1) + ' until ' + ny : L === 'de' ? 'Noch ' + dni(dd + 1) + ' bis ' + ny : 'Do leta ' + ny + ' še ' + dni(dd + 1); return; }
+        const t = two(Math.floor(s / 3600)) + ':' + two(Math.floor(s / 60) % 60) + ':' + two(s % 60);
+        cardSpan.textContent = L === 'en' ? ny + ' in ' + t : L === 'de' ? 'Noch ' + t + ' bis ' + ny : 'Do leta ' + ny + ' še ' + t;
+      };
+      let cd = 0;
+      if (Date.now() < target) { tick(); cd = setInterval(tick, 1000); if (cardHide && new Date().getDate() !== 31) setTimeout(cardHide, 12000); }
     }
     if (!h.fx) return;
 
@@ -859,7 +883,35 @@
       return { x: rnd(0, W), y: y ?? (up ? Hh + 10 : -10), s, c: pick(), vy: (up ? -1 : 1) * rnd(h.fx === 'snow' ? 14 : 22, h.fx === 'snow' ? 34 : 48), vx: rnd(-8, 8), ph: rnd(0, 6.28), a: rnd(0.45, 0.9), r: Math.random() < 0.5 };
     };
     const bursts = [];
-    const burst = () => { const x = rnd(W * 0.15, W * 0.85), y = rnd(Hh * 0.12, Hh * 0.5), c = pick(), n = 32; for (let i = 0; i < n; i++) { const an = (i / n) * 6.283, sp = rnd(60, 120); bursts.push({ x, y, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp, life: 1, c }); } };
+    const rockets = [];
+    const explode = (x, y) => {
+      if (bursts.length > 1600) return;
+      const type = Math.random(), c = pick(), c2 = pick();
+      const ring = (n, sp, col, s, tw) => { for (let i = 0; i < n; i++) { const an = (i / n) * 6.283 + rnd(-0.04, 0.04), v = sp * rnd(0.92, 1.06); bursts.push({ x, y, vx: Math.cos(an) * v, vy: Math.sin(an) * v, life: 1, dec: rnd(0.55, 0.75), c: col, s, tw }); } };
+      if (type < 0.4) ring(36, rnd(90, 130), c, 4, false);
+      else if (type < 0.7) { ring(32, rnd(110, 140), c, 4, false); ring(18, rnd(45, 65), c2, 3, false); }
+      else { for (let i = 0; i < 60; i++) { const an = rnd(0, 6.283), v = rnd(20, 140); bursts.push({ x, y, vx: Math.cos(an) * v, vy: Math.sin(an) * v, life: 1, dec: rnd(0.4, 0.6), c: Math.random() < 0.5 ? '#FFFFFF' : c, s: 3, tw: true }); } }
+      bursts.push({ x: x - 3, y: y - 3, vx: 0, vy: 0, life: 1, dec: 6, c: '#FFFFFF', s: 7, flash: true });
+    };
+    const burst = () => explode(rnd(W * 0.15, W * 0.85), rnd(Hh * 0.12, Hh * 0.5));
+    const launch = (tx, ty) => {
+      const x = tx ?? rnd(W * 0.1, W * 0.9), y = ty ?? rnd(Hh * 0.08, Math.min(Hh * 0.45, 520));
+      rockets.push({ x: x + rnd(-40, 40), y: Hh + 6, tx: x, ty: y, sp: rnd(560, 720) });
+    };
+    const stepRockets = (dt) => {
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i], dx = r.tx - r.x, dy = r.ty - r.y, dist = Math.hypot(dx, dy);
+        if (dist < r.sp * dt + 2) { explode(r.tx, r.ty); rockets.splice(i, 1); continue; }
+        r.x += dx / dist * r.sp * dt; r.y += dy / dist * r.sp * dt;
+        bursts.push({ x: r.x + rnd(-1, 1), y: r.y + 2, vx: rnd(-6, 6), vy: rnd(10, 30), life: 0.7, dec: 1.8, c: '#FFE8A3', s: 2 });
+        ctx.globalAlpha = 1; ctx.fillStyle = '#FFFFFF'; ctx.fillRect(Math.round(r.x) - 1, Math.round(r.y) - 1, 3, 3);
+      }
+    };
+    /* klik na prazen del uvoda izstreli raketo */
+    if (h.fx === 'fireworks' && !RM) hero.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a,button,input,select,textarea,label,.build,.kepa')) return;
+      const hr = hero.getBoundingClientRect(); launch(e.clientX - hr.left, e.clientY - hr.top);
+    });
     const draw = (p) => {
       ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
       const x = Math.round(p.x), y = Math.round(p.y);
@@ -981,15 +1033,26 @@
       }
       ball.put();
     };
+    /* ---- novoletna kapa na znaku N ---- */
+    if (h.k === 'novoleto') {
+      const logo = $('.navbar .logo');
+      if (logo && !logo.querySelector('.kapa')) {
+        const HAT = ['....W....', '...WWW...', '....G....', '...GBG...', '...BGG...', '..GGBGG..', '..GBGGB..', '.GGGBGGG.', '.BGGGBGG.', 'WWWWWWWWW'];
+        const C = { G: '#FFD25A', B: '#5B8CFF', W: '#FFFFFF' };
+        let r = '';
+        HAT.forEach((row, y) => [...row].forEach((ch, x) => { if (C[ch]) r += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + C[ch] + '"/>'; }));
+        logo.insertAdjacentHTML('beforeend', '<svg class="kapa party" viewBox="0 0 9 10" shape-rendering="crispEdges" aria-hidden="true">' + r + '</svg>');
+      }
+    }
     /* ---- božična kapa na znaku N ---- */
     if (h.k === 'bozic') {
       const logo = $('.navbar .logo');
       if (logo && !logo.querySelector('.kapa')) {
-        const HAT = ['..........WW', '........RRWW', '......RRRR..', '.....RRRRR..', '....RRRRRR..', '...RRRRRRR..', '..RRRRRRRR..', '.WWWWWWWWWW.', '.WWWWWWWWWW.'];
+        const HAT = ['......RRRR......', '....RRRRRRRR....', '...RRRRRRRRRRR..', '..RRRRRRRRRRRRR.', '..RRRRRRRR..RRR.', '.RRRRRRRR....RWW', '.RRRRRRRR.....WW', 'WWWWWWWWWWW.....', 'WWWWWWWWWWW.....'];
         const C = { R: '#E3262F', W: '#FFFFFF' };
         let r = '';
         HAT.forEach((row, y) => [...row].forEach((ch, x) => { if (C[ch]) r += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + C[ch] + '"/>'; }));
-        logo.insertAdjacentHTML('beforeend', '<svg class="kapa" viewBox="0 0 12 9" shape-rendering="crispEdges" aria-hidden="true">' + r + '</svg>');
+        logo.insertAdjacentHTML('beforeend', '<svg class="kapa" viewBox="0 0 16 9" shape-rendering="crispEdges" aria-hidden="true">' + r + '</svg>');
       }
     }
     /* ---- Božiček s sanmi občasno preleti ozadje ---- */
@@ -1031,8 +1094,15 @@
         draw(p);
       }
       if (h.fx === 'fireworks') {
-        if (!bursts.length || Math.random() < dt * 1.6) burst();
-        for (let i = bursts.length - 1; i >= 0; i--) { const b = bursts[i]; b.life -= dt * 0.7; if (b.life <= 0) { bursts.splice(i, 1); continue; } b.vy += 40 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 0.985; ctx.globalAlpha = Math.max(0, b.life); ctx.fillStyle = b.c; ctx.fillRect(Math.round(b.x), Math.round(b.y), 4, 4); }
+        const fin = performance.now() < finaleT;
+        if ((!rockets.length && bursts.length < 40) || Math.random() < dt * (fin ? 8 : 0.9)) launch();
+        stepRockets(dt);
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i]; b.life -= dt * (b.dec || 0.7); if (b.life <= 0) { bursts.splice(i, 1); continue; }
+          if (!b.flash) { b.vy += 45 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 0.982; b.vy *= 0.99; }
+          if (b.tw && Math.random() < 0.35) continue;
+          ctx.globalAlpha = Math.max(0, Math.min(1, b.life * 1.3)); ctx.fillStyle = b.c; const s = b.s || 4; ctx.fillRect(Math.round(b.x), Math.round(b.y), s, s);
+        }
       }
       if (piles) { follow(); drawPiles(); stepPuffs(dt); stepBall(dt); if ((mt += dt) > 0.5) { mt = 0; measure(); } }
       ctx.globalAlpha = 1;

@@ -958,3 +958,13 @@ p{text-wrap:pretty}
 .navbar .logo{position:relative}
 .kapa{position:absolute;left:-7px;top:-7px;width:27px;height:20px;pointer-events:none;transform:rotate(-14deg);transform-origin:70% 100%}
 @media (max-width:600px){.kapa{left:-6px;top:-9px;width:30px;height:22px}}
+
+/* novoletna kapa */
+.kapa.party{left:-4px;top:-14px;width:20px;height:22px;transform:rotate(-16deg)}
+@media (max-width:600px){.kapa.party{left:-4px;top:-12px;width:20px;height:22px}}
+
+/* kapi: pokončni, velikost glede na znak */
+.kapa,.kapa.party{transform:none;width:auto}
+.kapa{left:1px;top:-24%;height:46%;aspect-ratio:16/9}
+.kapa.party{left:9px;top:-44%;height:52%;aspect-ratio:9/10}
+@media (max-width:600px){.kapa{left:1px;top:-24%;height:46%;width:auto}.kapa.party{left:9px;top:-44%;height:52%;width:auto}}
