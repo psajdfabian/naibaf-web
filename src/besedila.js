@@ -5,7 +5,7 @@
 
 const NASTAVITVE = {
   // E-poštni naslov za povpraševanja. Dokler je prazen, obrazec izpiše, da še ni povezan.
-  email: '',
+  email: 'fabian@naibafweb.com',
   // Domena, ki se prikazuje v naslovni vrstici okna (in za SEO, ko bo stran objavljena).
   domena: 'naibafweb.com',
   // Ponudnik gostovanja (navedeno na strani o zasebnosti).
