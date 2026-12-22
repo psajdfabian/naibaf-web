@@ -848,7 +848,7 @@
     const pix = $('#pix', hero); hero.insertBefore(cv, pix ? pix.nextSibling : hero.firstChild);
     const ctx = cv.getContext('2d');
     const HEART = ['01010', '11111', '11111', '01110', '00100'];
-    let W = 0, Hh = 0, dpr = 1, P = [], run = true, raf = 0, last = 0;
+    let W = 0, Hh = 0, dpr = 1, P = [], run = true, raf = 0, last = 0, mt = 0;
     const rnd = (a, b) => a + Math.random() * (b - a);
     const pick = () => h.col[Math.floor(Math.random() * h.col.length)];
     const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = hero.clientWidth; Hh = hero.clientHeight; cv.width = W * dpr; cv.height = Hh * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingEnabled = false; };
@@ -867,12 +867,128 @@
       else if (h.fx === 'confetti' || h.fx === 'petals') { const w = p.r ? p.s : p.s * 0.5 + 1; ctx.fillRect(x, y, Math.round(w * (0.6 + 0.4 * Math.abs(Math.sin(p.ph)))) || 1, p.s); }
       else ctx.fillRect(x, y, p.s, p.s);
     };
-    const reset = () => { size(); P = Array.from({ length: h.fx === 'fireworks' ? 0 : count() }, () => spawn(rnd(0, Hh))); };
+    /* ---- sneg se nabira na robovih; miška ga razpiha; kepa za metanje ---- */
+    const COL = 3, piles = h.fx === 'snow' ? [] : null, puffs = [];
+    const SURF = ['.hero .cta .btn', '.hero .tune', '#mini'];
+    const measure = () => {
+      if (!piles) return;
+      const hr = hero.getBoundingClientRect(), list = [];
+      SURF.forEach((sel) => $$(sel, hero).forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (!r.width || getComputedStyle(el).visibility === 'hidden') return;
+        const rad = Math.min(16, parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0) * 0.6;
+        const x0 = Math.round(r.left - hr.left + rad), n = Math.max(1, Math.floor((r.width - rad * 2) / COL));
+        const old = piles.find((p) => p.el === el);
+        let hs = old ? old.h : Array.from({ length: n }, (_, i) => 6.5 + 2 * Math.sin(i * 0.09 + n) + 1.2 * Math.sin(i * 0.31));
+        if (hs.length !== n) hs = Array.from({ length: n }, (_, i) => hs[Math.floor(i * hs.length / n)] || 0);
+        list.push({ el, x0, n, rad, top: Math.round(r.top - hr.top), max: el.id === 'mini' ? 9 : 13, h: hs });
+      }));
+      piles.length = 0; piles.push(...list);
+      piles.forEach(smoothAll);
+    };
+    const follow = () => { const hr = hero.getBoundingClientRect(); for (const s of piles) { const r = s.el.getBoundingClientRect(); s.x0 = Math.round(r.left - hr.left + s.rad + (r.width - s.rad * 2 - s.n * COL) / 2); s.top = Math.round(r.top - hr.top); } };
+    const capAt = (s, i) => Math.min(s.max, 3 + Math.min(i, s.n - 1 - i) * 1.6);
+    const smooth = (s, i) => { for (const j of [i - 1, i + 1]) { if (j < 0 || j >= s.n) continue; const d = s.h[i] - s.h[j]; if (d > 0.9) { const m = (d - 0.9) / 2; s.h[i] -= m; s.h[j] += m; } } };
+    const smoothAll = (s) => { for (let k = 0; k < 6; k++) for (let i = 0; i < s.n; i++) { smooth(s, i); s.h[i] = Math.min(s.h[i], capAt(s, i)); } };
+    const pileAt = (x) => { if (!piles) return null; for (const s of piles) { const i = Math.floor((x - s.x0) / COL); if (i >= 0 && i < s.n) return [s, i]; } return null; };
+    const land = (p, py) => {
+      const hit = pileAt(p.x + p.s / 2); if (!hit) return false;
+      const [s, i] = hit, surf = s.top - s.h[i];
+      if (p.y + p.s >= surf && py + p.s <= surf + 2 + Math.abs(p.vy) * 0.05) {
+        s.h[i] = Math.min(capAt(s, i), s.h[i] + p.s * 0.45); for (let k = -2; k <= 2; k++) { const j = i + k; if (j >= 0 && j < s.n) smooth(s, j); } return true;
+      }
+      return false;
+    };
+    const kick = (s, i, amt, vx, vy) => {
+      const take = Math.min(s.h[i], amt); if (take <= 0.2) return; s.h[i] -= take;
+      const n = Math.min(4, Math.ceil(take / 1.5));
+      for (let k = 0; k < n; k++) puffs.push({ x: s.x0 + i * COL + rnd(0, COL), y: s.top - s.h[i] - rnd(0, 4), vx: vx * rnd(0.3, 0.9) + rnd(-30, 30), vy: vy * rnd(0.2, 0.6) - rnd(60, 160), s: Math.random() < 0.5 ? 2 : 3 });
+    };
+    const drawPiles = () => {
+      ctx.globalAlpha = 1;
+      for (const s of piles) for (let i = 0; i < s.n; i++) {
+        const hh = Math.round(s.h[i]); if (hh < 1) continue;
+        const x = s.x0 + i * COL;
+        ctx.fillStyle = '#E9F0FF'; ctx.fillRect(x, s.top - hh, COL, hh);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x, s.top - hh, COL, Math.min(2, hh));
+      }
+    };
+    const stepPuffs = (dt) => {
+      ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = 0.95;
+      for (let i = puffs.length - 1; i >= 0; i--) {
+        const q = puffs[i], py = q.y; q.vy += 520 * dt; q.vx *= 0.98; q.x += q.vx * dt; q.y += q.vy * dt;
+        if (q.vy > 0 && land(q, py)) { puffs.splice(i, 1); continue; }
+        if (q.y > Hh + 10 || q.x < -10 || q.x > W + 10) { puffs.splice(i, 1); continue; }
+        ctx.fillRect(Math.round(q.x), Math.round(q.y), q.s, q.s);
+      }
+    };
+    /* miška razpiha sneg */
+    let lpx = null, lpy = 0, lpt = 0;
+    if (piles) hero.addEventListener('pointermove', (e) => {
+      const hr = hero.getBoundingClientRect(), x = e.clientX - hr.left, y = e.clientY - hr.top, t = performance.now();
+      const vx = lpx === null ? 0 : (x - lpx) / Math.max(8, t - lpt) * 1000, vy = lpx === null ? 0 : (y - lpy) / Math.max(8, t - lpt) * 1000;
+      lpx = x; lpy = y; lpt = t;
+      const sp = Math.hypot(vx, vy); if (sp < 60) return;
+      for (const s of piles) {
+        if (y < s.top - s.max - 14 || y > s.top + 8) continue;
+        const i0 = Math.floor((x - 14 - s.x0) / COL), i1 = Math.floor((x + 14 - s.x0) / COL);
+        for (let i = Math.max(0, i0); i <= Math.min(s.n - 1, i1); i++) kick(s, i, Math.min(6, sp / 260), vx * 0.35, vy * 0.35);
+      }
+    }, { passive: true });
+    /* kepa */
+    let ball = null;
+    if (piles && !RM) {
+      const R = 12, el = document.createElement('div');
+      el.className = 'kepa'; el.setAttribute('aria-hidden', 'true'); hero.appendChild(el);
+      ball = { el, x: 0, y: -100, vx: 0, vy: 0, drag: false, touched: false, R };
+      const put = () => { el.style.transform = 'translate(' + Math.round(ball.x - R) + 'px,' + Math.round(ball.y - R) + 'px)'; };
+      ball.put = put;
+      let gx = 0, gy = 0, hist = [];
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); el.setPointerCapture(e.pointerId); ball.drag = true; ball.touched = true; el.classList.add('grab');
+        const hr = hero.getBoundingClientRect(); gx = e.clientX - hr.left - ball.x; gy = e.clientY - hr.top - ball.y; hist = [];
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!ball.drag) return;
+        const hr = hero.getBoundingClientRect(), t = performance.now();
+        ball.x = Math.max(R, Math.min(W - R, e.clientX - hr.left - gx)); ball.y = Math.max(R, Math.min(Hh - R, e.clientY - hr.top - gy));
+        hist.push([ball.x, ball.y, t]); if (hist.length > 6) hist.shift(); put();
+      });
+      const release = () => {
+        if (!ball.drag) return; ball.drag = false; el.classList.remove('grab');
+        if (hist.length > 1) { const [x0, y0, t0] = hist[0], [x1, y1, t1] = hist[hist.length - 1], dtt = Math.max(16, t1 - t0) / 1000; ball.vx = Math.max(-1400, Math.min(1400, (x1 - x0) / dtt)); ball.vy = Math.max(-1400, Math.min(1400, (y1 - y0) / dtt)); }
+      };
+      el.addEventListener('pointerup', release); el.addEventListener('pointercancel', release);
+    }
+    const stepBall = (dt) => {
+      if (!ball) return;
+      const R = ball.R;
+      if (!ball.touched) { const t = piles.find((s) => s.el.classList.contains('tune')) || piles[0]; if (!t) return; const i = Math.min(t.n - 1, 8); ball.x = t.x0 + i * COL + COL / 2; ball.y = t.top - t.h[i] - R + 2; ball.vx = ball.vy = 0; ball.put(); return; }
+      if (ball.drag) return;
+      const py = ball.y;
+      ball.vy += 1500 * dt; ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+      if (ball.x < R) { ball.x = R; ball.vx = Math.abs(ball.vx) * 0.5; }
+      if (ball.x > W - R) { ball.x = W - R; ball.vx = -Math.abs(ball.vx) * 0.5; }
+      let floor = Hh - R, onPile = null;
+      const hit = pileAt(ball.x);
+      if (hit) { const [s, i] = hit, top = s.top - s.h[i] - R; if (py <= top + 2 && ball.y >= top) { floor = top; onPile = hit; } }
+      if (ball.y >= floor) {
+        ball.y = floor;
+        if (ball.vy > 220) { ball.vy = -ball.vy * 0.32; if (onPile) for (let k = -3; k <= 3; k++) { const j = onPile[1] + k; if (j >= 0 && j < onPile[0].n) kick(onPile[0], j, 2.5, ball.vx * 0.3, -120); } }
+        else ball.vy = 0;
+        ball.vx *= Math.pow(0.12, dt);
+        if (onPile && Math.abs(ball.vx) > 40) { const [s, i] = onPile; for (let k = -2; k <= 2; k++) { const j = i + k; if (j >= 0 && j < s.n) kick(s, j, Math.min(3, Math.abs(ball.vx) / 300), ball.vx * 0.4, -40); } }
+      }
+      ball.put();
+    };
+    const reset = () => { size(); measure(); P = Array.from({ length: h.fx === 'fireworks' ? 0 : count() }, () => spawn(rnd(0, Hh))); };
     const frame = (t) => {
       const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
       ctx.clearRect(0, 0, W, Hh);
       for (const p of P) {
+        const py0 = p.y;
         p.ph += dt * 2; p.y += p.vy * dt; p.x += (p.vx + Math.sin(p.ph) * 10) * dt;
+        if (piles && land(p, py0)) { Object.assign(p, spawn()); continue; }
         if (p.y > Hh + 12 || p.y < -14 || p.x < -12 || p.x > W + 12) Object.assign(p, spawn());
         draw(p);
       }
@@ -880,11 +996,12 @@
         if (!bursts.length || Math.random() < dt * 1.6) burst();
         for (let i = bursts.length - 1; i >= 0; i--) { const b = bursts[i]; b.life -= dt * 0.7; if (b.life <= 0) { bursts.splice(i, 1); continue; } b.vy += 40 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 0.985; ctx.globalAlpha = Math.max(0, b.life); ctx.fillStyle = b.c; ctx.fillRect(Math.round(b.x), Math.round(b.y), 4, 4); }
       }
+      if (piles) { follow(); drawPiles(); stepPuffs(dt); stepBall(dt); if ((mt += dt) > 0.5) { mt = 0; measure(); } }
       ctx.globalAlpha = 1;
       if (run) raf = requestAnimationFrame(frame);
     };
     reset();
-    if (RM) { if (h.fx === 'fireworks') { burst(); bursts.forEach((b) => { b.x += b.vx * 0.5; b.y += b.vy * 0.5; }); } for (const p of P) draw(p); bursts.forEach((b) => { ctx.fillStyle = b.c; ctx.fillRect(Math.round(b.x), Math.round(b.y), 3, 3); }); return; }
+    if (RM) { if (h.fx === 'fireworks') { burst(); bursts.forEach((b) => { b.x += b.vx * 0.5; b.y += b.vy * 0.5; }); } for (const p of P) draw(p); if (piles) drawPiles(); bursts.forEach((b) => { ctx.fillStyle = b.c; ctx.fillRect(Math.round(b.x), Math.round(b.y), 3, 3); }); return; }
     const start = () => { if (!run) { run = true; last = 0; raf = requestAnimationFrame(frame); } };
     const stop = () => { run = false; cancelAnimationFrame(raf); };
     raf = requestAnimationFrame(frame);

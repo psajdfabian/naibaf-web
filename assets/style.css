@@ -955,3 +955,7 @@ p{text-wrap:pretty}
 .fest-hi i{width:10px;height:10px;flex:none;box-shadow:12px 0 0 0 currentColor;color:#5B8CFF;margin-right:12px}
 .fest-hi button{all:unset;box-sizing:border-box;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--mut);font-size:20px;cursor:var(--c-hand)}
 .fest-hi button:hover{background:#20242E;color:#fff}
+
+/* kepa (božič) */
+.kepa{position:absolute;left:0;top:0;z-index:3;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 45%,#E3EBFA 75%,#C7D3EA 100%);box-shadow:0 3px 6px rgba(0,0,0,.35);touch-action:none;cursor:grab;will-change:transform}
+.kepa.grab{cursor:grabbing}
