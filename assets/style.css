@@ -946,3 +946,12 @@ p{text-wrap:pretty}
 .mpick a,.mpick button{all:unset;box-sizing:border-box;display:block;padding:9px 10px;border-radius:9px;font-size:15px;color:#E6E8EE;cursor:var(--c-hand)}
 .mpick a:hover,.mpick button:hover,.mpick a:focus-visible,.mpick button:focus-visible{background:#20242E;color:#fff}
 .mpick button{border-top:1px solid #2A2E38;border-radius:0 0 9px 9px;margin-top:2px}
+
+/* prazniki */
+.fest-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero .hgrid{z-index:1}
+.fest-hi{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:10px 8px 10px 14px;border-radius:14px;background:#151820;border:1px solid #2A2E38;box-shadow:0 14px 36px rgba(0,0,0,.45);color:#fff;font-size:15px;font-weight:600;opacity:0;transform:translateY(10px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.fest-hi.on{opacity:1;transform:none}
+.fest-hi i{width:10px;height:10px;flex:none;box-shadow:12px 0 0 0 currentColor;color:#5B8CFF;margin-right:12px}
+.fest-hi button{all:unset;box-sizing:border-box;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--mut);font-size:20px;cursor:var(--c-hand)}
+.fest-hi button:hover{background:#20242E;color:#fff}

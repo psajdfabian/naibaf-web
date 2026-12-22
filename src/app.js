@@ -797,4 +797,103 @@
   });
 
   $('#leto').textContent = new Date().getFullYear();
+
+  /* ---------- prazniki: pikselski okraski v uvodu + voščilo (datumi se izračunajo sami) ---------- */
+  (() => {
+    const hero = $('.hero');
+    if (!hero) return;
+    const now = new Date(), Y = now.getFullYear();
+    const d = (m, day, y = Y) => new Date(y, m - 1, day);
+    const easter = (y) => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, dd = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - dd - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + i + h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 114); return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1); };
+    const add = (dt, n) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n);
+    const E = easter(Y), ny = now.getMonth() === 11 ? Y + 1 : Y;
+    const FLAG = ['#FFFFFF', '#1F4FD8', '#E3262F'];
+    const H = [
+      { k: 'bozic', from: d(12, 1), to: d(12, 25), fx: 'snow', col: ['#FFFFFF', '#CFE0FF', '#9FB8FF'], t: { sl: 'Vesele božične praznike', en: 'Merry Christmas', de: 'Frohe Weihnachten' } },
+      { k: 'samostojnost', from: d(12, 26), to: d(12, 26), fx: 'confetti', col: FLAG, t: { sl: 'Vesel dan samostojnosti in enotnosti', en: 'Happy Independence and Unity Day', de: 'Schönen Tag der Unabhängigkeit und Einheit' } },
+      { k: 'novoleto', from: d(12, 27), to: d(1, 2, Y + 1), alt: [d(12, 27, Y - 1), d(1, 2)], fx: 'fireworks', col: ['#FFD25A', '#5B8CFF', '#FF6FA8', '#7CFFB2', '#FFFFFF'], t: { sl: 'Srečno novo leto ' + ny, en: 'Happy New Year ' + ny, de: 'Frohes neues Jahr ' + ny } },
+      { k: 'presern', from: d(2, 7), to: d(2, 8), fx: 'dust', col: ['#FFD25A', '#FFFFFF'], t: { sl: 'Lep slovenski kulturni praznik', en: 'Happy Slovenian Culture Day', de: 'Schönen slowenischen Kulturfeiertag' } },
+      { k: 'valentinovo', from: d(2, 12), to: d(2, 14), fx: 'hearts', col: ['#FF4F7B', '#FF8FAB', '#E3262F'], t: { sl: 'Vesel valentinov dan', en: 'Happy Valentine’s Day', de: 'Schönen Valentinstag' } },
+      { k: 'pust', from: add(E, -52), to: add(E, -47), fx: 'confetti', col: ['#FFD25A', '#5B8CFF', '#FF6FA8', '#7CFFB2', '#FF8A3D'], t: { sl: 'Vesel pust', en: 'Happy Carnival', de: 'Fröhlichen Fasching' } },
+      { k: 'velikanoc', from: add(E, -3), to: add(E, 1), fx: 'dust', col: ['#FFE08A', '#B9F2C8', '#C9D8FF', '#FFC2D6'], t: { sl: 'Vesele velikonočne praznike', en: 'Happy Easter', de: 'Frohe Ostern' } },
+      { k: 'upor', from: d(4, 27), to: d(4, 27), fx: null, t: { sl: 'Ob dnevu upora proti okupatorju', en: 'Day of Uprising Against Occupation', de: 'Tag des Widerstands gegen die Besatzung' } },
+      { k: 'delo', from: d(5, 1), to: d(5, 2), fx: 'petals', col: ['#E3262F', '#FF5A5A'], t: { sl: 'Vesel praznik dela', en: 'Happy Labour Day', de: 'Schönen Tag der Arbeit' } },
+      { k: 'drzavnost', from: d(6, 24), to: d(6, 25), fx: 'confetti', col: FLAG, t: { sl: 'Vesel dan državnosti', en: 'Happy Statehood Day', de: 'Schönen Tag der Staatlichkeit' } },
+      { k: 'martinovo', from: d(11, 10), to: d(11, 11), fx: 'petals', col: ['#7B3FA0', '#B07CD6', '#FFD25A'], t: { sl: 'Vesel martinov dan', en: 'Happy St. Martin’s Day', de: 'Schönen Martinstag' } }
+    ];
+    const day = d(now.getMonth() + 1, now.getDate());
+    const inR = (f, t) => day >= f && day <= t;
+    const force = new URLSearchParams(location.search).get('praznik');
+    const h = force ? H.find((x) => x.k === force) : H.find((x) => inR(x.from, x.to) || (x.alt && inR(x.alt[0], x.alt[1])));
+    if (!h) return;
+    document.documentElement.dataset.praznik = h.k;
+
+    /* voščilo: enkrat na obisk, samo se skrije */
+    const key = 'naibaf-fest-' + h.k + '-' + Y;
+    if (force || !sessionStorage.getItem(key)) {
+      sessionStorage.setItem(key, '1');
+      const card = document.createElement('div');
+      card.className = 'fest-hi';
+      card.setAttribute('role', 'status');
+      card.innerHTML = '<i aria-hidden="true"></i><span></span><button type="button" aria-label="' + ({ sl: 'Zapri', en: 'Close', de: 'Schließen' }[cfg.lang] || 'Zapri') + '">×</button>';
+      card.querySelector('span').textContent = h.t[cfg.lang] || h.t.sl;
+      if (h.col) { const ic = card.querySelector('i'); ic.style.background = h.col[0]; ic.style.color = h.col[1] || h.col[0]; }
+      document.body.appendChild(card);
+      const hide = () => { card.classList.remove('on'); setTimeout(() => card.remove(), 300); };
+      card.querySelector('button').addEventListener('click', hide);
+      setTimeout(() => card.classList.add('on'), 1400);
+      setTimeout(hide, 9000);
+    }
+    if (!h.fx) return;
+
+    /* pikselski delci v uvodu: ostri kvadratki, brez zamegljenosti */
+    const cv = document.createElement('canvas');
+    cv.className = 'fest-cv'; cv.setAttribute('aria-hidden', 'true');
+    const pix = $('#pix', hero); hero.insertBefore(cv, pix ? pix.nextSibling : hero.firstChild);
+    const ctx = cv.getContext('2d');
+    const HEART = ['01010', '11111', '11111', '01110', '00100'];
+    let W = 0, Hh = 0, dpr = 1, P = [], run = true, raf = 0, last = 0;
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const pick = () => h.col[Math.floor(Math.random() * h.col.length)];
+    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = hero.clientWidth; Hh = hero.clientHeight; cv.width = W * dpr; cv.height = Hh * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingEnabled = false; };
+    const count = () => Math.round(Math.min(70, W / 22) * (h.fx === 'hearts' ? 0.45 : h.fx === 'dust' ? 0.6 : 1));
+    const spawn = (y) => {
+      const s = h.fx === 'snow' ? [3, 4, 5][Math.floor(Math.random() * 3)] : h.fx === 'hearts' ? 2 : h.fx === 'dust' ? 2 : 4;
+      const up = h.fx === 'hearts' || h.fx === 'dust';
+      return { x: rnd(0, W), y: y ?? (up ? Hh + 10 : -10), s, c: pick(), vy: (up ? -1 : 1) * rnd(h.fx === 'snow' ? 14 : 22, h.fx === 'snow' ? 34 : 48), vx: rnd(-8, 8), ph: rnd(0, 6.28), a: rnd(0.45, 0.9), r: Math.random() < 0.5 };
+    };
+    const bursts = [];
+    const burst = () => { const x = rnd(W * 0.15, W * 0.85), y = rnd(Hh * 0.12, Hh * 0.5), c = pick(), n = 32; for (let i = 0; i < n; i++) { const an = (i / n) * 6.283, sp = rnd(60, 120); bursts.push({ x, y, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp, life: 1, c }); } };
+    const draw = (p) => {
+      ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
+      const x = Math.round(p.x), y = Math.round(p.y);
+      if (h.fx === 'hearts') { for (let r = 0; r < 5; r++) for (let q = 0; q < 5; q++) if (HEART[r][q] === '1') ctx.fillRect(x + q * p.s, y + r * p.s, p.s, p.s); }
+      else if (h.fx === 'confetti' || h.fx === 'petals') { const w = p.r ? p.s : p.s * 0.5 + 1; ctx.fillRect(x, y, Math.round(w * (0.6 + 0.4 * Math.abs(Math.sin(p.ph)))) || 1, p.s); }
+      else ctx.fillRect(x, y, p.s, p.s);
+    };
+    const reset = () => { size(); P = Array.from({ length: h.fx === 'fireworks' ? 0 : count() }, () => spawn(rnd(0, Hh))); };
+    const frame = (t) => {
+      const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+      ctx.clearRect(0, 0, W, Hh);
+      for (const p of P) {
+        p.ph += dt * 2; p.y += p.vy * dt; p.x += (p.vx + Math.sin(p.ph) * 10) * dt;
+        if (p.y > Hh + 12 || p.y < -14 || p.x < -12 || p.x > W + 12) Object.assign(p, spawn());
+        draw(p);
+      }
+      if (h.fx === 'fireworks') {
+        if (!bursts.length || Math.random() < dt * 1.6) burst();
+        for (let i = bursts.length - 1; i >= 0; i--) { const b = bursts[i]; b.life -= dt * 0.7; if (b.life <= 0) { bursts.splice(i, 1); continue; } b.vy += 40 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 0.985; ctx.globalAlpha = Math.max(0, b.life); ctx.fillStyle = b.c; ctx.fillRect(Math.round(b.x), Math.round(b.y), 4, 4); }
+      }
+      ctx.globalAlpha = 1;
+      if (run) raf = requestAnimationFrame(frame);
+    };
+    reset();
+    if (RM) { if (h.fx === 'fireworks') { burst(); bursts.forEach((b) => { b.x += b.vx * 0.5; b.y += b.vy * 0.5; }); } for (const p of P) draw(p); bursts.forEach((b) => { ctx.fillStyle = b.c; ctx.fillRect(Math.round(b.x), Math.round(b.y), 3, 3); }); return; }
+    const start = () => { if (!run) { run = true; last = 0; raf = requestAnimationFrame(frame); } };
+    const stop = () => { run = false; cancelAnimationFrame(raf); };
+    raf = requestAnimationFrame(frame);
+    new IntersectionObserver((es) => (es[0].isIntersecting && !document.hidden ? start() : stop())).observe(hero);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(reset, 200); });
+  })();
 }
