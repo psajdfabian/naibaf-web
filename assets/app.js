@@ -771,10 +771,14 @@
     setTimeout(() => { document.addEventListener('pointerdown', outside, true); document.addEventListener('keydown', onEsc); }, 0);
   };
   addEventListener('scroll', closePick, { passive: true });
-  $$('a[href^="mailto:"]').forEach((l) => l.addEventListener('click', (e) => {
-    if (touch) { copy(cfg.email); return; }
-    e.preventDefault(); openMail(l);
-  }));
+  $$('a[href^="mailto:"]').forEach((l) => {
+    if (!touch) { l.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(cfg.email); l.target = '_blank'; l.rel = 'noopener'; }
+    l.addEventListener('click', (e) => {
+      if (touch) { copy(cfg.email); return; }
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; /* nov zavihek: Gmail */
+      e.preventDefault(); openMail(l);
+    });
+  });
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = (id) => $('#' + id).value.trim();
