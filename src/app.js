@@ -1059,27 +1059,100 @@
     const SLEIGH = ['....RRW.........', '...RRR..........', '...FFF..........', '..WWWW..........', 'SSRRRRSSSSSS....', 'SSSSSSSSSSSSS...', '.SSSSSSSSSSSS..G', '..G..G....G..GG.', 'GGGGGGGGGGGGGG..'];
     const DEER = [
       ['........A..A', '.........AA.', '........BBB.', '........BBBN', '.BBBBBBBBB..', 'BBBBBBBBB...', '.BBBBBBBB...', '.B.B...B.B..', '.B..B.B..B..'],
-      ['........A..A', '.........AA.', '........BBB.', '........BBBN', '.BBBBBBBBB..', 'BBBBBBBBB...', '.BBBBBBBB...', '..B.B.B.B...', '.B...B...B..']
+      ['........A..A', '.........AA.', '........BBB.', '........BBBN', '.BBBBBBBBB..', 'BBBBBBBBB...', '.BBBBBBBB...', '..B.B.B.B...', '.B...B...B..'],
+      // zaviranje: glava gor, noge uprte naprej
+      ['.......A..A.', '........AA..', '.......BBB..', '.......BBBN.', '.BBBBBBBBB..', 'BBBBBBBBB...', '.BBBBBBBB...', '..B.B...B.B.', '...B.B...B.B'],
+      // stoji
+      ['........A..A', '.........AA.', '........BBB.', '........BBBN', '.BBBBBBBBB..', 'BBBBBBBBB...', '.BBBBBBBB...', '.B.B...B.B..', '.B.B...B.B..']
     ];
     const PAL = { R: '#E3262F', W: '#FFFFFF', F: '#F2C9A0', S: '#C81E3A', G: '#FFD25A', A: '#C8A06A', B: '#8B5A2B', N: '#FF3B3B' };
     const sprite = (map, x, y, k) => { for (let r = 0; r < map.length; r++) for (let c = 0; c < map[r].length; c++) { const col = PAL[map[r][c]]; if (col) { ctx.fillStyle = col; ctx.fillRect(x + c * k, y + r * k, k, k); } } };
     let sl = null, slWait = 6;
-    const stepSleigh = (dt) => {
-      if (h.k !== 'bozic' || RM) return;
-      if (!sl) { if ((slWait -= dt) > 0) return; const k = W < 600 ? 2 : W < 1200 ? 3 : 4; sl = { x: -60 * k, y: W < 600 ? 10 : Math.round(Math.min(Hh * 0.08, 80)), k, t: 0 }; }
-      sl.t += dt; sl.x += (W < 600 ? 90 : 150) * dt;
-      const k = sl.k, bob = Math.round(Math.sin(sl.t * 3) * 3), fr = Math.floor(sl.t * 6) % 2;
-      const sx = Math.round(sl.x), sy = sl.y + bob;
-      ctx.globalAlpha = 0.92;
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const tunePile = () => piles && piles.find((p) => p.el.matches('.tune'));
+    // površina snega pod točko x (ali vrh vrstice, če tam ni kupa)
+    const ground = (s, x) => { const i = Math.floor((x - s.x0) / COL); return i >= 0 && i < s.n ? s.top - s.h[i] : s.top; };
+    // sneg pred drsalico odrine naprej (ostane ohranjen: oblački spet pristanejo na kupu)
+    const plow = (s, x, v, dt, n) => {
+      const i = Math.floor((x - s.x0) / COL); if (i < 0 || i >= s.n) return;
+      const take = Math.min(Math.max(0, s.h[i] - 2.5), 26 * dt);
+      if (take > 0) s.h[i] -= take;
+      for (let q = 0; q < n; q++) puffs.push({ x: x + rnd(-2, 3), y: s.top - s.h[i] - rnd(0, 3), vx: v * rnd(0.6, 1.3) + rnd(10, 50), vy: -rnd(60, 170), s: Math.random() < 0.5 ? 2 : 3 });
+    };
+    const drawTrain = (sx, sy, k, dy1, dy2, f1, f2) => {
       sprite(SLEIGH, sx, sy, k);
       ctx.fillStyle = PAL.G;
-      const d1 = sx + 19 * k, d2 = d1 + 14 * k, dy = sy - 2 * k + Math.round(Math.sin(sl.t * 3 + 0.6) * 2);
+      const d1 = sx + 19 * k, d2 = d1 + 14 * k;
       ctx.fillRect(sx + 13 * k, sy + 5 * k, d1 - (sx + 13 * k) + k, k);
-      ctx.fillRect(d1 + 9 * k, dy + 5 * k, 5 * k, k);
-      sprite(DEER[fr], d1, dy, k);
-      sprite(DEER[1 - fr], d2, dy + Math.round(Math.sin(sl.t * 3 + 1.2) * 2), k);
+      ctx.fillRect(d1 + 9 * k, Math.min(dy1, dy2) + 5 * k, 5 * k, k);
+      sprite(DEER[f1], d1, dy1, k);
+      sprite(DEER[f2], d2, dy2, k);
+    };
+    const stepSleigh = (dt) => {
+      if (h.k !== 'bozic' || RM) return;
+      if (!sl) {
+        if ((slWait -= dt) > 0) return;
+        const k = W < 600 ? 2 : W < 1200 ? 3 : 4, mob = W < 600;
+        sl = { x: -60 * k, y: mob ? 10 : Math.round(Math.min(Hh * 0.08, 80)), k, t: 0, st: 'in', v: mob ? 110 : 170, cruise: mob ? 110 : 170 };
+        const s = tunePile();
+        if (s) {
+          const L = 45 * k, right = s.x0 + s.n * COL - 6;
+          sl.stop = Math.max(s.x0 + 30, right - L);
+          sl.slide = mob ? 22 : 34; sl.brake = mob ? 130 : 230; sl.desc = mob ? 260 : 460;
+          sl.touch = sl.stop - sl.slide;
+        } else sl.st = 'pass';
+      }
+      const k = sl.k, s = tunePile();
+      if (sl.st !== 'pass' && !s) sl.st = 'pass';
+      sl.t += dt;
+      const fr = Math.floor(sl.t * (sl.st === 'out' ? 10 : 6)) % 2;
+      ctx.globalAlpha = 0.95;
+      // tla za sani in oba jelena (spodnja vrstica sprita = 9k, rahlo pogreznjeno v sneg)
+      const gS = (sx) => ground(s, sx + 7 * k) - 9 * k + Math.round(k * 0.6);
+      const gD = (x) => ground(s, x + 6 * k) - 9 * k + Math.round(k * 0.6);
+      if (sl.st === 'pass') {
+        sl.x += sl.cruise * dt;
+        const bob = Math.round(Math.sin(sl.t * 3) * 3), sy = sl.y + bob, dy = sy - 2 * k;
+        drawTrain(Math.round(sl.x), sy, k, dy + Math.round(Math.sin(sl.t * 3 + 0.6) * 2), dy + Math.round(Math.sin(sl.t * 3 + 1.2) * 2), fr, 1 - fr);
+      } else if (sl.st === 'in') {
+        const dist = sl.touch - sl.x;
+        sl.v = dist < sl.brake ? Math.max(sl.cruise * 0.38, sl.cruise * dist / sl.brake) : sl.cruise;
+        sl.x = Math.min(sl.touch, sl.x + sl.v * dt);
+        let fz = Math.min(1, Math.max(0, 1 - dist / sl.desc)); fz = fz * fz * (3 - 2 * fz);
+        const sx = Math.round(sl.x), d1 = sx + 19 * k, d2 = d1 + 14 * k, air = 1 - fz;
+        const bob = Math.sin(sl.t * 3) * 3 * air, syA = sl.y + bob;
+        const sy = Math.round(lerp(syA, gS(sx), fz));
+        const dy1 = Math.round(lerp(syA - 2 * k + Math.sin(sl.t * 3 + 0.6) * 2 * air, gD(d1), fz));
+        const dy2 = Math.round(lerp(syA - 2 * k + Math.sin(sl.t * 3 + 1.2) * 2 * air, gD(d2), fz));
+        const braking = dist < sl.brake * 1.1;
+        drawTrain(sx, sy, k, dy1, dy2, braking ? 2 : fr, braking ? 2 : 1 - fr);
+        if (fz > 0.92) { plow(s, d1 + 11 * k, sl.v, dt, Math.random() < 0.5 ? 1 : 0); plow(s, d2 + 11 * k, sl.v, dt, Math.random() < 0.5 ? 1 : 0); }
+        if (sl.x >= sl.touch) { sl.st = 'slide'; sl.v = Math.max(sl.v, sl.cruise * 0.38); sl.dec = sl.v * sl.v / (2 * sl.slide); for (let q = 0; q < 3; q++) plow(s, sx + 13 * k, sl.v, 0.03, 4); }
+      } else if (sl.st === 'slide') {
+        sl.v = Math.max(0, sl.v - sl.dec * dt); sl.x += sl.v * dt;
+        const sx = Math.round(sl.x), d1 = sx + 19 * k, d2 = d1 + 14 * k;
+        plow(s, sx + 14 * k, sl.v, dt, sl.v > 20 ? 2 : 0); plow(s, d1 + 11 * k, sl.v, dt, sl.v > 20 ? 1 : 0); plow(s, d2 + 11 * k, sl.v, dt, sl.v > 20 ? 1 : 0);
+        drawTrain(sx, gS(sx), k, gD(d1), gD(d2), 2, 2);
+        if (sl.v <= 0) { sl.st = 'rest'; sl.t = 0; }
+      } else if (sl.st === 'rest') {
+        const sx = Math.round(sl.x), d1 = sx + 19 * k, d2 = d1 + 14 * k;
+        // jelena zadihano poskakujeta z glavo
+        const nod1 = Math.sin(sl.t * 5) > 0.6 ? k : 0, nod2 = Math.sin(sl.t * 5 + 2) > 0.6 ? k : 0;
+        drawTrain(sx, gS(sx), k, gD(d1) + nod1 * 0, gD(d2), 3, 3);
+        if (nod1) sprite(['A..A'], d1 + 8 * k, gD(d1) - k, k);
+        if (nod2) sprite(['A..A'], d2 + 8 * k, gD(d2) - k, k);
+        if (sl.t > 3) { sl.st = 'out'; sl.t = 0; sl.v = 0; sl.x0 = sl.x; }
+      } else if (sl.st === 'out') {
+        sl.v = Math.min(sl.cruise * 2.2, sl.v + (W < 600 ? 160 : 260) * dt); sl.x += sl.v * dt;
+        const sx = Math.round(sl.x), d1 = sx + 19 * k, d2 = d1 + 14 * k, run = sl.x - sl.x0;
+        const lift = Math.pow(Math.max(0, run - 10 * k), 1.25) * 0.35;
+        const lD = (dk) => Math.pow(Math.max(0, run + dk - 10 * k), 1.25) * 0.35;
+        if (sl.t < 0.7) { plow(s, d1 + 2 * k, -sl.v * 0.4, dt, 1); plow(s, d2 + 2 * k, -sl.v * 0.4, dt, 1); if (lift < 2) plow(s, sx + 2 * k, -sl.v * 0.3, dt, 1); }
+        drawTrain(sx, Math.round(gS(sx) - lift), k, Math.round(gD(d1) - lD(19 * k) - (lD(19 * k) > 0 ? 2 * k * Math.min(1, lD(19 * k) / 40) : 0)), Math.round(gD(d2) - lD(33 * k) - (lD(33 * k) > 0 ? 2 * k * Math.min(1, lD(33 * k) / 40) : 0)), fr, 1 - fr);
+        if (sx > W + 20 || gS(sx) - lift < -20 * k) { sl = null; slWait = 30 + Math.random() * 15; }
+      }
+      if (sl && sl.st === 'pass' && sl.x > W + 20) { sl = null; slWait = 30 + Math.random() * 15; }
       ctx.globalAlpha = 1;
-      if (sx > W + 20) { sl = null; slWait = 30 + Math.random() * 15; }
     };
     const reset = () => { size(); measure(); P = Array.from({ length: h.fx === 'fireworks' ? 0 : count() }, () => spawn(rnd(0, Hh))); };
     const frame = (t) => {
