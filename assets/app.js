@@ -1083,8 +1083,9 @@
       sprite(SLEIGH, sx, sy, k);
       ctx.fillStyle = PAL.G;
       const d1 = sx + 19 * k, d2 = d1 + 14 * k;
-      ctx.fillRect(sx + 13 * k, sy + 5 * k, d1 - (sx + 13 * k) + k, k);
-      ctx.fillRect(d1 + 9 * k, Math.min(dy1, dy2) + 5 * k, 5 * k, k);
+      const rein = (x0, y0, x1, y1) => { const n = Math.max(1, Math.round((x1 - x0) / k)); for (let i = 0; i <= n; i++) ctx.fillRect(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), k, k); };
+      rein(sx + 13 * k, sy + 5 * k, d1 + k, dy1 + 6 * k);
+      rein(d1 + 9 * k, dy1 + 5 * k, d2 + k, dy2 + 6 * k);
       sprite(DEER[f1], d1, dy1, k);
       sprite(DEER[f2], d2, dy2, k);
     };
@@ -1141,15 +1142,18 @@
         drawTrain(sx, gS(sx), k, gD(d1) + nod1 * 0, gD(d2), 3, 3);
         if (nod1) sprite(['A..A'], d1 + 8 * k, gD(d1) - k, k);
         if (nod2) sprite(['A..A'], d2 + 8 * k, gD(d2) - k, k);
-        if (sl.t > 3) { sl.st = 'out'; sl.t = 0; sl.v = 0; sl.x0 = sl.x; }
+        if (sl.t > 3) { sl.st = 'out'; sl.t = 0; sl.v = 0; sl.x0 = sl.x; sl.g0 = gS(Math.round(sl.x)); sl.g1 = gD(Math.round(sl.x) + 19 * k); sl.g2 = gD(Math.round(sl.x) + 33 * k); }
       } else if (sl.st === 'out') {
         sl.v = Math.min(sl.cruise * 2.2, sl.v + (W < 600 ? 160 : 260) * dt); sl.x += sl.v * dt;
         const sx = Math.round(sl.x), d1 = sx + 19 * k, d2 = d1 + 14 * k, run = sl.x - sl.x0;
-        const lift = Math.pow(Math.max(0, run - 10 * k), 1.25) * 0.35;
-        const lD = (dk) => Math.pow(Math.max(0, run + dk - 10 * k), 1.25) * 0.35;
+        const lift = Math.pow(Math.max(0, run - 6 * k), 1.25) * 0.35, af = Math.min(1, lift / (12 * k));
         if (sl.t < 0.7) { plow(s, d1 + 2 * k, -sl.v * 0.4, dt, 1); plow(s, d2 + 2 * k, -sl.v * 0.4, dt, 1); if (lift < 2) plow(s, sx + 2 * k, -sl.v * 0.3, dt, 1); }
-        drawTrain(sx, Math.round(gS(sx) - lift), k, Math.round(gD(d1) - lD(19 * k) - (lD(19 * k) > 0 ? 2 * k * Math.min(1, lD(19 * k) / 40) : 0)), Math.round(gD(d2) - lD(33 * k) - (lD(33 * k) > 0 ? 2 * k * Math.min(1, lD(33 * k) / 40) : 0)), fr, 1 - fr);
-        if (sx > W + 20 || gS(sx) - lift < -20 * k) { sl = null; slWait = 30 + Math.random() * 15; }
+        // v zraku vsi sledijo isti osnovi (sani), jelena malo višje kot med letom
+        const base = sl.g0 - lift, bob = Math.sin(sl.t * 3) * 3 * af;
+        const y1 = Math.round(lerp(sl.g1 - lift, base - 2 * k + Math.sin(sl.t * 3 + 0.6) * 2, af));
+        const y2 = Math.round(lerp(sl.g2 - lift, base - 2 * k + Math.sin(sl.t * 3 + 1.2) * 2, af));
+        drawTrain(sx, Math.round(base + bob), k, y1, y2, fr, 1 - fr);
+        if (sx > W + 20 || base < -20 * k) { sl = null; slWait = 30 + Math.random() * 15; }
       }
       if (sl && sl.st === 'pass' && sl.x > W + 20) { sl = null; slWait = 30 + Math.random() * 15; }
       ctx.globalAlpha = 1;
