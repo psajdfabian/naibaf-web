@@ -44,7 +44,7 @@ const NASTAVITVE = {
 const sl = {
   lang: 'sl', locale: 'sl_SI',
   title: 'Izdelava spletnih strani za mala podjetja | Naibaf Web Studio',
-  desc: 'Izdelava spletnih strani za mala podjetja in obrtnike po Sloveniji, od 440 €. Hitre strani, prilagojene telefonom, z domeno, gostovanjem in vzdrževanjem.',
+  desc: 'Izdelava spletnih strani za mala podjetja in obrtnike, v Sloveniji in tujini, od 440 €. Hitre strani, prilagojene telefonom, z domeno, gostovanjem in vzdrževanjem.',
   ids: { top: '', services: 'storitve', work: 'projekti', process: 'postopek', pricing: 'cenik', faq: 'vprasanja', about: 'o-meni', contact: 'kontakt' },
   nav: { services: 'Storitve', work: 'Projekti', process: 'Postopek', pricing: 'Cenik', faq: 'Vprašanja', about: 'O meni', cta: 'Povpraševanje' },
   skip: 'Preskoči', skipMain: 'Preskoči na vsebino',
@@ -148,8 +148,8 @@ const sl = {
 
 const en = {
   lang: 'en', locale: 'en_GB',
-  title: 'Naibaf Web Studio – website design and development',
-  desc: 'Websites for small businesses, tradespeople and freelancers. Fast, clear websites with domain, hosting and maintenance in one place.',
+  title: 'Website Design for Small Businesses | Naibaf Web Studio',
+  desc: 'Website design for small businesses, tradespeople and freelancers worldwide, from 440 €. Fast, clear websites with domain, hosting and maintenance in one place.',
   ids: { top: '', services: 'services', work: 'work', process: 'process', pricing: 'pricing', faq: 'faq', about: 'about', contact: 'contact' },
   nav: { services: 'Services', work: 'Work', process: 'Process', pricing: 'Pricing', faq: 'FAQ', about: 'About', cta: 'Get in touch' },
   skip: 'Skip', skipMain: 'Skip to content',
@@ -252,8 +252,8 @@ const en = {
 
 const de = {
   lang: 'de', locale: 'de_DE',
-  title: 'Naibaf Web Studio – Webdesign und Webentwicklung',
-  desc: 'Websites für kleine Unternehmen, Handwerker und Selbstständige. Schnelle, übersichtliche Websites mit Domain, Hosting und Wartung aus einer Hand.',
+  title: 'Webdesign für kleine Unternehmen | Naibaf Web Studio',
+  desc: 'Webdesign für kleine Unternehmen, Handwerker und Selbstständige, ab 440 €. Schnelle, übersichtliche Websites mit Domain, Hosting und Wartung aus einer Hand.',
   ids: { top: '', services: 'leistungen', work: 'projekte', process: 'ablauf', pricing: 'preise', faq: 'faq', about: 'ueber-mich', contact: 'kontakt' },
   nav: { services: 'Leistungen', work: 'Projekte', process: 'Ablauf', pricing: 'Preise', faq: 'FAQ', about: 'Über mich', cta: 'Anfrage' },
   skip: 'Überspringen', skipMain: 'Zum Inhalt springen',

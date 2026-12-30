@@ -80,7 +80,7 @@ function page(t) {
 <meta property="og:type" content="website">
 <link rel="canonical" href="${absUrl(t.lang)}">
 ${jeziki.map((j) => `<link rel="alternate" hreflang="${j.lang}" href="${absUrl(j.lang)}">`).join('\n')}
-<link rel="alternate" hreflang="x-default" href="${absUrl(ROOT_LANG)}">
+<link rel="alternate" hreflang="x-default" href="${absUrl('en')}">
 <link rel="icon" href="${base}favicon.ico" sizes="48x48">
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
@@ -90,7 +90,7 @@ ${jeziki.map((j) => `<link rel="alternate" hreflang="${j.lang}" href="${absUrl(j
 <link rel="preload" href="${base}assets/fonts/inter-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}assets/fonts/space-grotesk-500-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/style.css?v=${VER}">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://' + dom + '/#studio', name: 'Naibaf Web Studio', alternateName: 'Naibaf', url: absUrl(t.lang), slogan: t.desc.split('.')[0], knowsAbout: ['izdelava spletnih strani', 'spletno oblikovanje', 'SEO', 'spletne strani za mala podjetja', 'web design', 'website development'], serviceType: 'Izdelava spletnih strani', workExample: { '@type': 'WebSite', name: 'Frizerski studio Nova', url: 'https://frizerskistudionova.si/' }, logo: 'https://' + dom + '/android-chrome-512x512.png', image: 'https://' + dom + '/img/og.png', description: t.desc, founder: { '@type': 'Person', '@id': 'https://' + dom + '/#fabian', name: 'Fabian Pšajd', jobTitle: 'Spletni razvijalec', url: 'https://' + dom + '/', worksFor: { '@id': 'https://' + dom + '/#studio' } }, knowsLanguage: ['sl', 'en', 'de'], areaServed: { '@type': 'Country', name: 'Slovenia' }, priceRange: t.pricing.cur(N.cene.vizitka) + ' – ' + t.pricing.cur(N.cene.meri) + '+', hasOfferCatalog: { '@type': 'OfferCatalog', name: t.pricing.h, itemListElement: t.pricing.plans.map(([h, d, key]) => ({ '@type': 'Offer', name: h, description: d, priceCurrency: 'EUR', price: N.cene[key], priceSpecification: { '@type': 'PriceSpecification', minPrice: N.cene[key], priceCurrency: 'EUR' } })) }, ...(N.email ? { email: N.email } : {}) }).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://' + dom + '/#studio', name: 'Naibaf Web Studio', alternateName: 'Naibaf', url: absUrl(t.lang), slogan: t.desc.split('.')[0], knowsAbout: ['izdelava spletnih strani', 'spletno oblikovanje', 'SEO', 'web design', 'website development', 'small business websites', 'websites for tradespeople', 'Webdesign', 'Webseiten für kleine Unternehmen'], serviceType: 'Izdelava spletnih strani', workExample: { '@type': 'WebSite', name: 'Frizerski studio Nova', url: 'https://frizerskistudionova.si/' }, logo: 'https://' + dom + '/android-chrome-512x512.png', image: 'https://' + dom + '/img/og.png', description: t.desc, founder: { '@type': 'Person', '@id': 'https://' + dom + '/#fabian', name: 'Fabian Pšajd', jobTitle: 'Spletni razvijalec', url: 'https://' + dom + '/', worksFor: { '@id': 'https://' + dom + '/#studio' } }, knowsLanguage: ['sl', 'en', 'de'], areaServed: 'Worldwide', priceRange: t.pricing.cur(N.cene.vizitka) + ' – ' + t.pricing.cur(N.cene.meri) + '+', hasOfferCatalog: { '@type': 'OfferCatalog', name: t.pricing.h, itemListElement: t.pricing.plans.map(([h, d, key]) => ({ '@type': 'Offer', name: h, description: d, priceCurrency: 'EUR', price: N.cene[key], priceSpecification: { '@type': 'PriceSpecification', minPrice: N.cene[key], priceCurrency: 'EUR' } })) }, ...(N.email ? { email: N.email } : {}) }).replace(/</g, '\\u003c')}</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://' + dom + '/#web', name: 'Naibaf Web Studio', url: 'https://' + dom + '/', inLanguage: ['sl', 'en', 'de'], publisher: { '@id': 'https://' + dom + '/#studio' } }).replace(/</g, '\\u003c')}</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }).replace(/</g, '\\u003c')}</script>
 <script>
@@ -511,37 +511,37 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'), `# Iskalniki in AI asistenti so 
   const pre = (l) => `https://${N.domena}/${l === ROOT_LANG ? '' : l + '/'}`;
   const skup = [(l) => pre(l), (l) => pre(l) + CASE[l].slug + '/', (l) => pre(l) + PRIV[l].slug + '/'];
   const pri = ['1.0', '0.8', '0.2'];
-  const urls = skup.flatMap((fn, k) => jeziki.map((j) => `  <url>\n    <loc>${fn(j.lang)}</loc>\n    <lastmod>${danes}</lastmod>\n    <priority>${pri[k]}</priority>\n${jeziki.map((o) => `    <xhtml:link rel="alternate" hreflang="${o.lang}" href="${fn(o.lang)}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${fn(ROOT_LANG)}"/>\n  </url>`));
+  const urls = skup.flatMap((fn, k) => jeziki.map((j) => `  <url>\n    <loc>${fn(j.lang)}</loc>\n    <lastmod>${danes}</lastmod>\n    <priority>${pri[k]}</priority>\n${jeziki.map((o) => `    <xhtml:link rel="alternate" hreflang="${o.lang}" href="${fn(o.lang)}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${fn('en')}"/>\n  </url>`));
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
   if (N.indexnow) fs.writeFileSync(path.join(ROOT, N.indexnow + '.txt'), N.indexnow);
 }
 {
-  const t = jeziki.find((j) => j.lang === 'sl'), c = (n) => t.pricing.cur(n);
+  const t = jeziki.find((j) => j.lang === 'en'), c = (n) => t.pricing.cur(n);
   const llms = [
     '# Naibaf Web Studio',
     '',
     '> ' + t.desc,
     '',
-    'Studio vodi Fabian Pšajd, spletni razvijalec iz Slovenije. Dela sam: stranka se vedno pogovarja z osebo, ki stran izdela. Stranke so mala podjetja, obrtniki in samostojni podjetniki v Sloveniji. Spletnih trgovin ne izdeluje.',
+    'Naibaf Web Studio is run by Fabian Pšajd, a web developer based in Slovenia (EU). He works alone, so clients always talk to the person who builds their site. He works remotely with small businesses, tradespeople and freelancers worldwide, in English, German and Slovenian. Prices are in EUR. He does not build online shops.',
     '',
-    '## Storitve',
+    '## Services',
     ...t.services.items.map(([h, p]) => '- ' + h + ': ' + p),
     '',
-    '## Cenik (končne cene za stranko)',
-    ...t.pricing.plans.map(([h, d, key, li]) => '- ' + h + ', od ' + c(N.cene[key]) + ': ' + d + ' Vključeno: ' + li.join(', ') + '.'),
-    '- Domena in gostovanje: od ' + c(N.cene.gostovanje) + ' na leto',
-    '- Vzdrževanje: od ' + c(N.cene.vzdrzevanje) + ' na mesec',
-    '- Plačilo: polovica pred objavo, polovica po objavi strani.',
+    '## Pricing (final prices for the client)',
+    ...t.pricing.plans.map(([h, d, key, li]) => '- ' + h + ', from ' + c(N.cene[key]) + ': ' + d + ' Included: ' + li.join(', ') + '.'),
+    '- Domain and hosting: from ' + c(N.cene.gostovanje) + ' per year',
+    '- Maintenance: from ' + c(N.cene.vzdrzevanje) + ' per month',
+    '- Payment: half before launch, half after the site goes live.',
     '',
-    '## Pogosta vprašanja',
+    '## FAQ',
     ...t.faq.items.map(([q, a]) => '- ' + q + ' ' + a),
     '',
-    '## Povezave',
-    '- [Domača stran](https://' + N.domena + '/)',
-    '- [Projekt: Frizerski studio Nova, Ptuj](https://' + N.domena + '/projekti/nova/)',
+    '## Links',
+    '- [Home (Slovenian)](https://' + N.domena + '/)',
+    '- [Case study: Frizerski studio Nova hair salon](https://' + N.domena + '/en/work/nova/)',
     '- [English](https://' + N.domena + '/en/)',
     '- [Deutsch](https://' + N.domena + '/de/)',
-    '- Kontakt: ' + N.email,
+    '- Contact: ' + N.email,
     ''
   ].join('\n');
   fs.writeFileSync(path.join(ROOT, 'llms.txt'), llms);
