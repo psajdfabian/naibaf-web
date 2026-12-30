@@ -269,6 +269,75 @@ module.exports = {
         ['Do tradespeople really need a website?', 'If you want work from people who do not know you yet, it helps a lot. Customers check before they call, and a website with real photos and clear services wins over a business they cannot find.'],
         ['Is a one-page website enough for a tradesperson?', 'Usually yes: services, work area, photos of jobs, a few words about you and a call button. With me that starts at {vizitka}.']
       ]
+    },
+    {
+      slug: 'domain-and-hosting-explained',
+      date: '2026-12-31',
+      title: 'Domain and hosting explained for small business owners',
+      short: 'What a domain is, what hosting is, who should own them, and what they cost every year.',
+      desc: 'Domain and hosting explained in plain words: what each one is, how to choose a domain name, why it must be registered in your name, HTTPS, email and yearly costs.',
+      intro: 'Every website needs two things before anyone can visit it: an address and a place to live. The address is the domain, the place is the hosting. Neither is complicated, but a few decisions here matter for years, so it is worth five minutes to understand them.',
+      sections: [
+        ['The short version', `<ul>
+<li><b>Domain</b>: the address people type, such as <i>yourbusiness.com</i>. You rent it by the year.</li>
+<li><b>Hosting</b>: the computer (server) that stores your website and sends it to visitors. You also pay for it by the year or month.</li>
+<li><b>HTTPS</b>: the padlock in the browser. It encrypts the connection between the visitor and your site. Today every site should have it.</li>
+</ul>
+<p>A useful picture: the domain is your street address, the hosting is the building, and the website is what is inside.</p>`],
+        ['Choosing a domain name', `<ul>
+<li>Use your business name, or as close to it as is free. People who hear your name should be able to guess the address.</li>
+<li>Keep it short and easy to spell out loud. Avoid hyphens and numbers if you can.</li>
+<li>Pick the ending that fits your customers: your country ending (such as .si, .de or .co.uk) if you work locally, .com if you work internationally. Some businesses register both.</li>
+<li>Check that the name is not someone else’s trademark before you register it.</li>
+</ul>`],
+        ['Register the domain in your own name', `<p>This is the single most important point in this guide. The domain should be registered to you or your company, not to the person who builds your site. If it is in their name and you later part ways, getting your address back can be slow or impossible, and everything printed with that address (business cards, vans, invoices) points somewhere you do not control.</p>
+<p>It is fine for your web developer to manage the technical settings for you. Ownership is a different thing: ask whose name is on the registration, and ask for it in writing.</p>`],
+        ['What hosting does', `<p>Hosting keeps your website online day and night, delivers it quickly to visitors, and keeps it secure. For a small business site with a few pages, you do not need anything powerful. What matters is that it is reliable, has HTTPS, and that someone keeps it up to date.</p>
+<p>Simple, fast sites without a heavy content system need very little server power, which keeps hosting cheap and leaves fewer things that can break or be hacked.</p>`],
+        ['Email on your own domain', `<p>An address like <i>info@yourbusiness.com</i> looks more trustworthy than a free webmail address. Email usually runs as a separate service from the website, with its own small yearly or monthly fee. You can add it at any time, even years after the site launches.</p>`],
+        ['What it costs every year', `<p>Domain prices depend on the ending and the registrar, and hosting depends on the provider. Watch for offers that are cheap in the first year and renew at a much higher price. With me, domain and hosting together are from {gostovanje} a year, including HTTPS, and the domain is registered in your name.</p>`],
+        ['When you already have a domain', `<p>Keep it. An existing domain can be pointed to a new website without changing the address, so old business cards and links keep working. You only need access to the account where it is registered, or someone who has it.</p>`]
+      ],
+      faq: [
+        ['Do I own my domain forever?', 'No. You rent it for a period, usually one year at a time, and renew it. If you forget to renew, it can expire and someone else can register it, so turn on automatic renewal.'],
+        ['Can I move my website to another host later?', 'Yes. The domain stays yours and can be pointed to a different host. That is another reason to keep the domain registered in your own name.'],
+        ['Is a free subdomain good enough?', 'An address like yourbusiness.some-builder.com works, but it looks less professional and is tied to that builder. A real domain costs little and stays with you.']
+      ]
+    },
+    {
+      slug: 'website-builder-vs-web-designer',
+      date: '2026-12-31',
+      title: 'Website builder or web designer: which is right for your business?',
+      short: 'An honest comparison of doing it yourself with a builder and hiring someone, and when each one makes sense.',
+      desc: 'Website builder or web designer? An honest comparison of cost, time, results and ownership for small businesses, with a simple way to decide which is right for you.',
+      intro: 'I build websites for a living, so you might expect me to say you should always hire someone. You should not, always. For some businesses a website builder is the right call. This guide compares both options honestly so you can decide.',
+      sections: [
+        ['What a website builder is', `<p>A website builder is an online service where you pick a template, drag in your text and photos, and publish. You pay a monthly or yearly subscription, which usually includes hosting. You do the work yourself.</p>`],
+        ['What hiring a web designer means', `<p>A web designer or freelancer plans, designs and builds the site for you, usually for a one-off price plus a small yearly amount for domain and hosting. You provide information about your business and give feedback. They handle the rest.</p>`],
+        ['Cost: money versus time', `<ul>
+<li><b>Builder</b>: lower cost up front, but a subscription for as long as the site exists. The biggest cost is your own time: learning the tool, writing, choosing photos, fixing the layout on phones.</li>
+<li><b>Designer</b>: a higher one-off cost, then low running costs. With me a one-page site starts at {vizitka}, and domain and hosting from {gostovanje} a year.</li>
+</ul>
+<p>A fair comparison counts your hours too. If an evening of your time is worth more than an hour of a designer’s, hiring usually wins.</p>`],
+        ['Result: template versus made for you', `<p>Builders have good templates, but thousands of other businesses use the same ones, and they are made to fit everyone. A designer builds around your business: what customers need to see first, how they contact you, what makes you different. The difference shows most on phones and in how quickly the site loads.</p>`],
+        ['Ownership and moving later', `<p>On most builders, the site lives inside that service. If you stop paying or want to move, you usually cannot take the design with you, only your text and photos. With a hand-built site you can ask for the files, and the domain should be in your name either way.</p>`],
+        ['When a builder is the better choice', `<ul>
+<li>You enjoy doing it yourself and have the time.</li>
+<li>Your budget is very small right now and you need something online this week.</li>
+<li>You want to change the site daily, for example a shop with stock that changes constantly.</li>
+</ul>`],
+        ['When hiring someone is the better choice', `<ul>
+<li>You would rather spend your time on your actual work.</li>
+<li>You want the site to bring in customers, not just exist.</li>
+<li>You care how you look next to competitors.</li>
+<li>You want one person to call when something needs changing.</li>
+</ul>`]
+      ],
+      faq: [
+        ['Can I start with a builder and switch later?', 'Yes. Many businesses do. Keep your domain in your own name from the start so you can point it to the new site without changing the address.'],
+        ['Is a website builder bad for Google?', 'Not by itself. What matters more is clear content, correct business information, a fast site and a linked Google Business Profile. Those can be done well or badly with either option.']
+      ]
     }
+
   ]
 };

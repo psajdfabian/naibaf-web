@@ -37,5 +37,7 @@ Naibaf Web Studio is run by Fabian Pšajd, a web developer based in Slovenia (EU
 - [How to get your business on Google Maps: a Google Business Profile guide](https://naibafweb.com/en/guides/google-business-profile-guide/): Set up your free Google profile step by step, and the details that help customers choose you.
 - [Website for a hair salon: what it needs to bring in clients](https://naibafweb.com/en/guides/hair-salon-website/): What clients look for on a salon website, how to handle bookings, and a real salon example.
 - [Website for tradespeople and builders: what actually brings calls](https://naibafweb.com/en/guides/website-for-tradespeople/): What customers check before they call a tradesperson, and how a simple site turns visits into calls.
+- [Domain and hosting explained for small business owners](https://naibafweb.com/en/guides/domain-and-hosting-explained/): What a domain is, what hosting is, who should own them, and what they cost every year.
+- [Website builder or web designer: which is right for your business?](https://naibafweb.com/en/guides/website-builder-vs-web-designer/): An honest comparison of doing it yourself with a builder and hiring someone, and when each one makes sense.
 - [Deutsch](https://naibafweb.com/de/)
 - Contact: fabian@naibafweb.com
