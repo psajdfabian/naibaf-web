@@ -974,3 +974,20 @@ p{text-wrap:pretty}
 .kapa{left:1px;top:-24%;height:46%;aspect-ratio:16/9}
 .kapa.party{left:9px;top:-44%;height:52%;aspect-ratio:9/10}
 @media (max-width:600px){.kapa{left:1px;top:-24%;height:46%;width:auto}.kapa.party{left:9px;top:-44%;height:52%;width:auto}}
+
+/* vodniki */
+.guide ul{margin:6px 0 4px;padding-left:22px;color:#C9CDD6;font-size:17px;max-width:68ch}
+.guide li{margin:8px 0;line-height:1.6}
+.guide li b{color:#fff}
+.guide h3{font-size:18px;margin:26px 0 6px}
+.guide .crumbs,.guide .byline{color:var(--mut2);font-size:14px;margin:0 0 14px}
+.guide .crumbs a,.guide .byline a{color:var(--mut2)}
+.guide .byline{margin-top:14px}
+.guide .glist{list-style:none;padding:0;display:grid;gap:12px;margin:22px 0 34px}
+.guide .glist li{margin:0}
+.guide .glist a{display:block;padding:18px 20px;border:1px solid rgba(255,255,255,.12);border-radius:12px;text-decoration:none;transition:border-color .2s ease}
+.guide .glist a:hover{border-color:var(--blue2)}
+.guide .glist b{display:block;color:#fff;font-size:18px;margin-bottom:4px}
+.guide .glist span{color:#C9CDD6;font-size:15px}
+.guide .gcta{margin:48px 0 10px;padding:24px;border:1px solid rgba(47,91,255,.5);border-radius:14px;background:rgba(47,91,255,.08)}
+.guide .gcta p{margin:0 0 16px}

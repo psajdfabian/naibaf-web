@@ -29,5 +29,9 @@ Naibaf Web Studio is run by Fabian Pšajd, a web developer based in Slovenia (EU
 - [Home (Slovenian)](https://naibafweb.com/)
 - [Case study: Frizerski studio Nova hair salon](https://naibafweb.com/en/work/nova/)
 - [English](https://naibafweb.com/en/)
+- [Guides for small businesses](https://naibafweb.com/en/guides/)
+- [How much does a small business website cost in 2027?](https://naibafweb.com/en/guides/small-business-website-cost/): What drives the price, what you pay every year, and the questions to ask before you sign anything.
+- [What should a small business website include? A checklist](https://naibafweb.com/en/guides/small-business-website-checklist/): The things customers look for in the first seconds, and the things you can safely skip.
+- [Do I need a website if I have Facebook, Instagram or a Google profile?](https://naibafweb.com/en/guides/do-i-need-a-website/): What social profiles do well, where they fall short, and when a simple site is enough.
 - [Deutsch](https://naibafweb.com/de/)
 - Contact: fabian@naibafweb.com

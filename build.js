@@ -9,6 +9,8 @@ const PRIV = require('./src/zasebnost.js');
 for (const m of ['./src/projekt-nova.js', './src/stran-projekt.js']) delete require.cache[require.resolve(m)];
 const CASE = require('./src/projekt-nova.js');
 const casePage = require('./src/stran-projekt.js');
+delete require.cache[require.resolve('./src/vodniki.js')];
+const VOD = require('./src/vodniki.js');
 
 const ROOT = __dirname;
 // Jezik na korenu domene (glavni trg: tujina, angleščina). Ostali jeziki so v /sl/ in /de/.
@@ -409,6 +411,7 @@ ${t.lang === ROOT_LANG ? `(function(){try{if(localStorage.getItem('naibaf-lang')
       ${social.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}
       ${jeziki.filter((j) => j.lang !== t.lang).map((j) => `<a href="${href[j.lang]}" hreflang="${j.lang}">${j.lang.toUpperCase()}</a>`).join('')}
       <button type="button" class="devbtn" id="dev" aria-pressed="false" title="${esc(t.dev.title)}"><code>&lt;/&gt;</code><span>${esc(t.dev.btn)}</span></button>
+      ${t.lang === 'en' ? `<a href="${VOD.index.slug}/">Guides</a>` : ''}
       <a href="${PRIV[t.lang].slug}/">${esc(PRIV[t.lang].link)}</a>
       <a href="#vrh">${esc(t.footer.top)} ↑</a>
     </nav>
@@ -503,6 +506,89 @@ for (const t of jeziki) {
   fs.writeFileSync(path.join(dir, 'index.html'), privacyPage(t));
   console.log('✓', path.relative(ROOT, path.join(dir, 'index.html')));
 }
+
+/* ---------- vodniki (samo EN) ---------- */
+{
+  const t = jeziki.find((j) => j.lang === 'en'), dom = N.domena, cur = t.pricing.cur;
+  const gUrl = (s) => 'https://' + dom + '/' + lp('en') + VOD.index.slug + '/' + (s ? s + '/' : '');
+  const fillP = (s) => s.replace(/\{(\w+)\}/g, (m, k) => (N.cene[k] != null ? cur(N.cene[k]) : m));
+  const ld = (o) => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
+  const shell = ({ base, title, desc, url, body, schema }) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} | Naibaf Web Studio</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="https://${dom}/img/og.png">
+<link rel="icon" href="${base}favicon.ico" sizes="48x48">
+<link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0B0C0F">
+<link rel="stylesheet" href="${base}assets/style.css?v=${VER}">
+${schema.map(ld).join('\n')}
+</head>
+<body>
+<div class="frame">
+<header class="chrome simple">
+  <div class="navbar">
+    <a class="logo" href="${base}en/" aria-label="Naibaf Web Studio"><img src="${base}img/logo-temna.svg" alt="Naibaf Web Studio" width="120" height="42"></a>
+    <a class="btn b1" href="${base}en/#${t.ids.contact}">${esc(t.nav.cta)}</a>
+  </div>
+</header>
+<main class="band" id="main">
+${body}
+</main>
+<footer><div class="frow"><img src="${base}img/logo-temna.svg" alt="Naibaf Web Studio" width="120" height="42"><span>© 2026 Naibaf Web Studio</span></div></footer>
+</div>
+</body>
+</html>
+`;
+  const author = { '@type': 'Person', '@id': 'https://' + dom + '/#fabian', name: 'Fabian Pšajd', url: 'https://' + dom + '/' + lp('en') };
+  const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) });
+  const card = (g, base) => `<li><a href="${base}${g.slug}/"><b>${esc(g.title)}</b><span>${esc(g.short)}</span></a></li>`;
+  // seznam
+  {
+    const dir = path.join(ROOT, lp('en'), VOD.index.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    const body = `  <article class="wrap doc guide">
+    <h1>${esc(VOD.index.title)}</h1>
+    <p class="lead">${esc(VOD.index.intro)}</p>
+    <ul class="glist">${VOD.guides.map((g) => card(g, '')).join('')}</ul>
+    <a class="btn b2" href="../">← Back to home</a>
+  </article>`;
+    fs.writeFileSync(path.join(dir, 'index.html'), shell({ base: '../../', title: VOD.index.title, desc: VOD.index.desc, url: gUrl(), body, schema: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: VOD.index.title, url: gUrl(), inLanguage: 'en', hasPart: VOD.guides.map((g) => ({ '@type': 'Article', headline: g.title, url: gUrl(g.slug) })) },
+      crumbs([['Home', 'https://' + dom + '/' + lp('en')], ['Guides', gUrl()]])] }));
+    console.log('✓', path.relative(ROOT, path.join(dir, 'index.html')));
+  }
+  for (const g of VOD.guides) {
+    const dir = path.join(ROOT, lp('en'), VOD.index.slug, g.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    const others = VOD.guides.filter((o) => o !== g);
+    const d = new Date(VOD.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const body = `  <article class="wrap doc guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Guides</a></nav>
+    <h1>${esc(g.title)}</h1>
+    <p class="byline">By <a href="../../#${t.ids.about}">Fabian Pšajd</a>, web developer · <time datetime="${VOD.date}">${d}</time></p>
+    <p class="lead">${esc(g.intro)}</p>
+    ${g.sections.map(([h, html]) => `<h2>${esc(h)}</h2>\n${fillP(html)}`).join('\n    ')}
+    ${g.faq.length ? `<h2>Questions people ask</h2>\n${g.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(fillP(a))}</p>`).join('\n')}` : ''}
+    <div class="gcta"><p><b>Want a straight answer for your business?</b> Send a short message about what you do. You get a written quote with price and timeline, no obligation.</p><a class="btn b1" href="../../#${t.ids.contact}">Send an enquiry${I.arrow}</a></div>
+    <h2>More guides</h2>
+    <ul class="glist">${others.map((o) => card(o, '../')).join('')}</ul>
+  </article>`;
+    fs.writeFileSync(path.join(dir, 'index.html'), shell({ base: '../../../', title: g.title, desc: g.desc, url: gUrl(g.slug), body, schema: [
+      { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, url: gUrl(g.slug), mainEntityOfPage: gUrl(g.slug), inLanguage: 'en', datePublished: VOD.date, dateModified: VOD.date, image: 'https://' + dom + '/img/og.png', author, publisher: { '@type': 'Organization', '@id': 'https://' + dom + '/#studio', name: 'Naibaf Web Studio', logo: { '@type': 'ImageObject', url: 'https://' + dom + '/android-chrome-512x512.png' } } },
+      ...(g.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: fillP(a) } })) }] : []),
+      crumbs([['Home', 'https://' + dom + '/' + lp('en')], ['Guides', gUrl()], [g.title, gUrl(g.slug)]])] }));
+    console.log('✓', path.relative(ROOT, path.join(dir, 'index.html')));
+  }
+}
 if (!N.email) console.log('! Opozorilo: v src/besedila.js ni e-poštnega naslova (obrazec in stran o zasebnosti ga potrebujeta).');
 const AIBOTS = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'DuckAssistBot'];
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `# Iskalniki in AI asistenti so dobrodošli.\nUser-agent: *\nAllow: /\n\n${AIBOTS.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nSitemap: https://${N.domena}/sitemap.xml\n`);
@@ -512,6 +598,8 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'), `# Iskalniki in AI asistenti so 
   const skup = [(l) => pre(l), (l) => pre(l) + CASE[l].slug + '/', (l) => pre(l) + PRIV[l].slug + '/'];
   const pri = ['1.0', '0.8', '0.2'];
   const urls = skup.flatMap((fn, k) => jeziki.map((j) => `  <url>\n    <loc>${fn(j.lang)}</loc>\n    <lastmod>${danes}</lastmod>\n    <priority>${pri[k]}</priority>\n${jeziki.map((o) => `    <xhtml:link rel="alternate" hreflang="${o.lang}" href="${fn(o.lang)}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${fn('en')}"/>\n  </url>`));
+  const vod = [VOD.index.slug + '/', ...VOD.guides.map((g) => VOD.index.slug + '/' + g.slug + '/')].map((p) => `  <url>\n    <loc>${pre('en')}${p}</loc>\n    <lastmod>${danes}</lastmod>\n    <priority>0.7</priority>\n  </url>`);
+  urls.push(...vod);
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
   if (N.indexnow) fs.writeFileSync(path.join(ROOT, N.indexnow + '.txt'), N.indexnow);
 }
@@ -540,6 +628,8 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'), `# Iskalniki in AI asistenti so 
     '- [Home (Slovenian)](https://' + N.domena + '/)',
     '- [Case study: Frizerski studio Nova hair salon](https://' + N.domena + '/en/work/nova/)',
     '- [English](https://' + N.domena + '/en/)',
+    '- [Guides for small businesses](https://' + N.domena + '/en/' + VOD.index.slug + '/)',
+    ...VOD.guides.map((g) => '- [' + g.title + '](https://' + N.domena + '/en/' + VOD.index.slug + '/' + g.slug + '/): ' + g.short),
     '- [Deutsch](https://' + N.domena + '/de/)',
     '- Contact: ' + N.email,
     ''

@@ -81,4 +81,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://naibafweb.com/de/datenschutz/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://naibafweb.com/en/privacy/"/>
   </url>
+  <url>
+    <loc>https://naibafweb.com/en/guides/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://naibafweb.com/en/guides/small-business-website-cost/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://naibafweb.com/en/guides/small-business-website-checklist/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://naibafweb.com/en/guides/do-i-need-a-website/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
 </urlset>
