@@ -570,11 +570,11 @@ ${body}
     const dir = path.join(ROOT, lp('en'), VOD.index.slug, g.slug);
     fs.mkdirSync(dir, { recursive: true });
     const others = VOD.guides.filter((o) => o !== g);
-    const d = new Date(VOD.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const gd = g.date || VOD.date, d = new Date(gd).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     const body = `  <article class="wrap doc guide">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Guides</a></nav>
     <h1>${esc(g.title)}</h1>
-    <p class="byline">By <a href="../../#${t.ids.about}">Fabian Pšajd</a>, web developer · <time datetime="${VOD.date}">${d}</time></p>
+    <p class="byline">By <a href="../../#${t.ids.about}">Fabian Pšajd</a>, web developer · <time datetime="${gd}">${d}</time></p>
     <p class="lead">${esc(g.intro)}</p>
     ${g.sections.map(([h, html]) => `<h2>${esc(h)}</h2>\n${fillP(html)}`).join('\n    ')}
     ${g.faq.length ? `<h2>Questions people ask</h2>\n${g.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(fillP(a))}</p>`).join('\n')}` : ''}
@@ -583,7 +583,7 @@ ${body}
     <ul class="glist">${others.map((o) => card(o, '../')).join('')}</ul>
   </article>`;
     fs.writeFileSync(path.join(dir, 'index.html'), shell({ base: '../../../', title: g.title, desc: g.desc, url: gUrl(g.slug), body, schema: [
-      { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, url: gUrl(g.slug), mainEntityOfPage: gUrl(g.slug), inLanguage: 'en', datePublished: VOD.date, dateModified: VOD.date, image: 'https://' + dom + '/img/og.png', author, publisher: { '@type': 'Organization', '@id': 'https://' + dom + '/#studio', name: 'Naibaf Web Studio', logo: { '@type': 'ImageObject', url: 'https://' + dom + '/android-chrome-512x512.png' } } },
+      { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, url: gUrl(g.slug), mainEntityOfPage: gUrl(g.slug), inLanguage: 'en', datePublished: gd, dateModified: gd, image: 'https://' + dom + '/img/og.png', author, publisher: { '@type': 'Organization', '@id': 'https://' + dom + '/#studio', name: 'Naibaf Web Studio', logo: { '@type': 'ImageObject', url: 'https://' + dom + '/android-chrome-512x512.png' } } },
       ...(g.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: fillP(a) } })) }] : []),
       crumbs([['Home', 'https://' + dom + '/' + lp('en')], ['Guides', gUrl()], [g.title, gUrl(g.slug)]])] }));
     console.log('✓', path.relative(ROOT, path.join(dir, 'index.html')));

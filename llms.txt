@@ -33,5 +33,9 @@ Naibaf Web Studio is run by Fabian Pšajd, a web developer based in Slovenia (EU
 - [How much does a small business website cost in 2027?](https://naibafweb.com/en/guides/small-business-website-cost/): What drives the price, what you pay every year, and the questions to ask before you sign anything.
 - [What should a small business website include? A checklist](https://naibafweb.com/en/guides/small-business-website-checklist/): The things customers look for in the first seconds, and the things you can safely skip.
 - [Do I need a website if I have Facebook, Instagram or a Google profile?](https://naibafweb.com/en/guides/do-i-need-a-website/): What social profiles do well, where they fall short, and when a simple site is enough.
+- [How long does it take to build a small business website?](https://naibafweb.com/en/guides/how-long-to-build-a-website/): Realistic timelines for a one-pager, a business site and a custom site, and what slows projects down.
+- [How to get your business on Google Maps: a Google Business Profile guide](https://naibafweb.com/en/guides/google-business-profile-guide/): Set up your free Google profile step by step, and the details that help customers choose you.
+- [Website for a hair salon: what it needs to bring in clients](https://naibafweb.com/en/guides/hair-salon-website/): What clients look for on a salon website, how to handle bookings, and a real salon example.
+- [Website for tradespeople and builders: what actually brings calls](https://naibafweb.com/en/guides/website-for-tradespeople/): What customers check before they call a tradesperson, and how a simple site turns visits into calls.
 - [Deutsch](https://naibafweb.com/de/)
 - Contact: fabian@naibafweb.com

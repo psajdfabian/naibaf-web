@@ -143,6 +143,132 @@ module.exports = {
         ['Is a Facebook page enough for a small business?', 'It can be a start, but you do not own it, not everyone has an account, and your key information gets buried under posts. A simple website alongside it fixes those problems.'],
         ['What is the cheapest proper website for a small business?', 'A one-page site: one clear page with your services, prices, photos and contact, built to work on phones. With me that starts at {vizitka}.']
       ]
+    },
+    {
+      slug: 'how-long-to-build-a-website',
+      title: 'How long does it take to build a small business website?',
+      short: 'Realistic timelines for a one-pager, a business site and a custom site, and what slows projects down.',
+      desc: 'How long it takes to build a small business website: realistic timelines by size, the steps involved, and the most common reasons projects get delayed.',
+      intro: 'Building the site is rarely the slow part. Waiting for text, photos and decisions usually is. Here is how long each type of site takes with me, what happens in each step, and how to get yours online sooner.',
+      sections: [
+        ['Typical timelines', `<p>These are my own timelines, counted from the moment I have all the materials:</p>
+<ul>
+<li><b>One-pager</b>: about 1 to 2 weeks.</li>
+<li><b>Business site</b> with up to 5 subpages: about 2 to 4 weeks.</li>
+<li><b>Custom site</b> with bookings, a blog or animations: about 4 to 6 weeks.</li>
+</ul>
+<p>The exact timeline goes into the written quote, so you know the date before any work starts.</p>`],
+        ['What happens in those weeks', `<ul>
+<li><b>Enquiry and quote.</b> You describe your business, I send a written quote with scope, price and timeline.</li>
+<li><b>Materials.</b> You send text, prices, photos and a logo if you have one. I help with whatever is missing.</li>
+<li><b>Design and build.</b> I build the site and send you a private preview link.</li>
+<li><b>Changes.</b> You tell me what to change. Rounds of changes are included in every plan.</li>
+<li><b>Launch.</b> I publish the site on your domain and show you how things work.</li>
+</ul>`],
+        ['What slows projects down', `<ul>
+<li><b>Missing text.</b> The most common delay by far. Writing about your own business is harder than it looks.</li>
+<li><b>Photos.</b> Waiting for “the perfect photos” can take months. Good phone photos in daylight are often enough to start.</li>
+<li><b>Too many decision makers.</b> When three people must approve every colour, each round takes longer.</li>
+<li><b>Changing the plan halfway.</b> Adding an online booking system after the design is done means redoing parts of it.</li>
+</ul>`],
+        ['How to get online faster', `<ul>
+<li>Prepare a list of services with prices before you get in touch.</li>
+<li>Take 10 to 20 photos of your work, premises or team.</li>
+<li>Collect two or three websites you like and say what you like about them.</li>
+<li>Start with a one-pager and grow later. A good small site online this month beats a perfect big one next year.</li>
+</ul>`]
+      ],
+      faq: [
+        ['Can a website be built in a few days?', 'A simple one-pager can be, if all the text and photos are ready and decisions are quick. Most projects take longer because gathering materials takes time, not the building itself.'],
+        ['When does the timeline start?', 'When I have the materials I need: text, prices, photos and a logo if you have one. If something is missing, I help you put it together.']
+      ]
+    },
+    {
+      slug: 'google-business-profile-guide',
+      title: 'How to get your business on Google Maps: a Google Business Profile guide',
+      short: 'Set up your free Google profile step by step, and the details that help customers choose you.',
+      desc: 'How to put your small business on Google Maps with a free Google Business Profile: setup, verification, what to fill in, reviews, and how it works with your website.',
+      intro: 'When someone searches for a hair salon, a plumber or a café nearby, Google often shows a map with a few businesses before any website. Those listings come from Google Business Profiles. Creating one is free, and this guide walks you through it.',
+      sections: [
+        ['What a Google Business Profile is', `<p>It is your free business listing on Google Search and Google Maps. It can show your opening hours, phone number, address or service area, photos, reviews and a link to your website. You manage it yourself, from a browser or the Google Maps app.</p>`],
+        ['Setting it up', `<ul>
+<li>Go to google.com/business and sign in with a Google account. Use one you will keep, ideally a business account.</li>
+<li>Enter your business name exactly as customers know it. Do not add keywords or city names that are not part of the real name.</li>
+<li>Choose a main category that describes what you do, such as “Hair salon” or “Electrician”. You can add more categories later.</li>
+<li>Add your address if customers come to you. If you visit customers instead, choose a service area and hide your address.</li>
+<li>Add your phone number and website.</li>
+</ul>`],
+        ['Verification', `<p>Google has to confirm that the business is real and that you run it. Depending on your business and country, it may ask for a phone or email code, a short video showing your premises or tools, or a postcard with a code. Follow the steps it offers you. Until the profile is verified, it may not appear publicly.</p>`],
+        ['What to fill in properly', `<ul>
+<li><b>Opening hours</b>, including holidays. Wrong hours lead to angry reviews.</li>
+<li><b>Photos</b>: outside, inside, your work and your team. Real photos beat stock images.</li>
+<li><b>Services and prices</b>, if Google offers these fields for your category.</li>
+<li><b>Description</b>: what you do, for whom, and what makes you different, in plain words.</li>
+<li><b>The same name, address and phone number</b> as on your website and social profiles.</li>
+</ul>`],
+        ['Reviews', `<p>Ask happy customers for a review, for example with a short link or QR code from your profile. Reply to reviews, good and bad, calmly and briefly. Never buy reviews or write them yourself: it breaks Google’s rules and can get the profile suspended.</p>`],
+        ['Why it works best with a website', `<p>The profile is great for being found nearby. The website is where people go next to see your full price list, examples of work and details that do not fit in a listing. Link the two to each other and keep the information identical in both places.</p>`]
+      ],
+      faq: [
+        ['Is a Google Business Profile free?', 'Yes. Creating and managing the profile is free.'],
+        ['Can I have a profile without a shop or office?', 'Yes. Businesses that visit their customers can set a service area and hide their address.'],
+        ['Does the profile replace a website?', 'No. It helps people find you nearby, while a website holds your full information and examples of your work. They work best together.']
+      ]
+    },
+    {
+      slug: 'hair-salon-website',
+      title: 'Website for a hair salon: what it needs to bring in clients',
+      short: 'What clients look for on a salon website, how to handle bookings, and a real salon example.',
+      desc: 'What a hair salon website needs: services and prices, booking options, photos, opening hours, reviews and Google basics, with a real salon website as an example.',
+      intro: 'People choosing a new hairdresser want to see your work, know roughly what it costs and book without hassle. A salon website does not need to be big. It needs to answer those three things quickly, on a phone.',
+      sections: [
+        ['Services and prices', `<p>List your services in groups (cuts, colour, styling, treatments) with prices or “from” prices. Clients compare salons, and a clear price list removes the most common reason people hesitate to call.</p>`],
+        ['Booking: pick what you will actually manage', `<ul>
+<li><b>Call or text.</b> The simplest option. Big buttons that start a call or a text message on the phone are enough for many salons.</li>
+<li><b>Booking request form.</b> The client picks a service and preferred time, and you confirm.</li>
+<li><b>Full online booking system.</b> Useful for busy salons with several stylists, but only if someone keeps the calendar up to date.</li>
+</ul>
+<p>Choose the one that fits how you work today. A booking system you do not check is worse than a phone number.</p>`],
+        ['Photos of your real work', `<p>Show cuts, colours and your salon space. Clients want to see your style, not stock photos of models. Ask clients for permission before you post photos of them.</p>`],
+        ['Opening hours that are always right', `<p>Show opening hours clearly, and keep them current over holidays. A website can show whether you are open right now and handle special days, so clients do not stand in front of a closed door.</p>`],
+        ['Trust and Google', `<ul>
+<li>Real reviews from your clients, copied from Google with their names as shown there.</li>
+<li>A Google Business Profile linked to the website, with the same hours and phone number.</li>
+<li>Your address and a map, so new clients find you on the first visit.</li>
+</ul>`],
+        ['A real example', `<p>I built the website for <a href="../../work/nova/">Frizerski studio Nova</a>, a hair salon in Slovenia. The owner wanted an elegant site that matches her business card and bookings by phone or text only. The site shows services, a gallery, opening hours that know about holidays, and big call and text buttons on phones.</p>`]
+      ],
+      faq: [
+        ['Does a hair salon need online booking?', 'Not always. Many salons do well with call and text buttons. Online booking helps when there are several stylists and someone keeps the calendar current.'],
+        ['What is the best website size for a salon?', 'For most salons a one-page site is enough: services and prices, photos, hours, reviews and contact. With me that starts at {vizitka}.']
+      ]
+    },
+    {
+      slug: 'website-for-tradespeople',
+      title: 'Website for tradespeople and builders: what actually brings calls',
+      short: 'What customers check before they call a tradesperson, and how a simple site turns visits into calls.',
+      desc: 'What a website for tradespeople and builders needs to bring in calls: services, work area, photos of real jobs, easy contact on phones, trust signals and Google basics.',
+      intro: 'Someone with a leaking roof or a renovation plan wants to know three things: do you do this kind of job, do you work in my area, and can I trust you. A tradesperson’s website should answer all three before they finish scrolling.',
+      sections: [
+        ['Say exactly what you do', `<p>List your services in plain words, the way customers search for them: “roof repairs”, “bathroom renovation”, “prefab houses”. If one service brings most of your income, give it its own section or page.</p>`],
+        ['Show where you work', `<p>State your work area clearly: the towns or region you cover. Customers outside your area save a call, and customers inside it know they are in the right place.</p>`],
+        ['Photos of real jobs', `<p>Before and after photos of your own work are the strongest proof you can show. Phone photos are fine. Take them in daylight, keep the site tidy in the shot, and ask the customer before you publish photos of their home.</p>`],
+        ['Make calling easy', `<ul>
+<li>A call button that is always visible on phones, since most customers browse on one.</li>
+<li>A text message option for people who prefer not to call.</li>
+<li>A short line on what happens if you miss a call, for example that you call back the same day.</li>
+</ul>`],
+        ['Trust signals', `<ul>
+<li>Your real name and a short story: who you are and how long you have done the work.</li>
+<li>Company details if you are a registered business, which many countries require on a business website anyway.</li>
+<li>Real reviews, copied from Google with permission. Never invented ones.</li>
+</ul>`],
+        ['Google basics', `<p>Set up a free Google Business Profile with a service area, link it to your site, and keep the same name and phone number everywhere. See the <a href="../google-business-profile-guide/">Google Business Profile guide</a> for the steps.</p>`]
+      ],
+      faq: [
+        ['Do tradespeople really need a website?', 'If you want work from people who do not know you yet, it helps a lot. Customers check before they call, and a website with real photos and clear services wins over a business they cannot find.'],
+        ['Is a one-page website enough for a tradesperson?', 'Usually yes: services, work area, photos of jobs, a few words about you and a call button. With me that starts at {vizitka}.']
+      ]
     }
   ]
 };
