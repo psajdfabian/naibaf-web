@@ -473,6 +473,8 @@ function privacyPage(t) {
 ${jeziki.map((j) => `<link rel="alternate" hreflang="${j.lang}" href="https://${dom}/${pathFor(j.lang)}">`).join('\n')}
 <link rel="icon" href="${base}favicon.ico" sizes="48x48">
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
+<link rel="manifest" href="${base}site.webmanifest">
 <meta name="theme-color" content="#0B0C0F">
 <link rel="stylesheet" href="${base}assets/style.css?v=${VER}">
 </head>
@@ -528,6 +530,8 @@ for (const t of jeziki) {
 <meta property="og:image" content="https://${dom}/img/og.png">
 <link rel="icon" href="${base}favicon.ico" sizes="48x48">
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
+<link rel="manifest" href="${base}site.webmanifest">
 <meta name="theme-color" content="#0B0C0F">
 <link rel="stylesheet" href="${base}assets/style.css?v=${VER}">
 ${schema.map(ld).join('\n')}
